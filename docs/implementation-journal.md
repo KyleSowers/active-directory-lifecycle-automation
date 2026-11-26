@@ -140,3 +140,60 @@ $0 to date.
 
 
 ---
+
+
+## November 26, 2026
+
+**SDLC Phase:** Infrastructure Setup (Development)
+
+
+### Activities Completed
+
+- Installed Oracle VirtualBox on the HP virtualization host.
+- Successfully launched VirtualBox Manager.
+- Verified the installed software version.
+
+
+### Installed Software
+
+| Component | Configuration |
+|---|---|
+| Hypervisor | Oracle VirtualBox |
+| Version | 7.2.22 |
+| Revision | r175245 |
+| GUI Framework | Qt 6.8.0 |
+| Host Operating System | Windows 11 Home 25H2 |
+
+
+### Configuration Management Decision
+
+The Windows 11 26H2 feature upgrade was deferred until after project completion to maintain a consistent host operating system configuration throughout implementation and testing.
+
+Routine security updates will continue to be applied.
+
+This decision reduces the potential for unexpected virtualization, networking, and driver compatibility issues during the project.
+
+
+### Validation Results
+
+- VirtualBox installation: Passed
+- VirtualBox Manager launch: Passed
+- Software version verification: Passed
+- Virtual machine creation: Pending
+- Guest operating system installation: Pending
+
+
+### Additional Implementation Cost
+
+$0 to date.
+
+
+### Nest Steps
+
+- Download Windows Server 2022 Evaluation installation media.
+- Create the Windows Server virtual machine.
+- Configure virtual hardware and networking.
+- Install and validate the guest operating system.
+
+
+---

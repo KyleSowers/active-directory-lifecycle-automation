@@ -1,0 +1,93 @@
+# =====================================
+# Credentials and Sensitive Information
+# =====================================
+
+
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+passwords.txt
+credentials.json
+secrets.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+
+
+# =======================================
+# Virtual Machines and Installation Media
+# =======================================
+
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.vbox
+*.vbox-prev
+*.sav
+*.ova
+*.ovf
+*.iso
+Snapshots/
+VirtualBox VMs/
+
+
+# ==================================
+# PoweShell Logs and Temporary Files
+# ==================================
+
+*.log
+*.tmp
+*.bak
+*.pslxml.tmp
+logs/*
+!logs/README.md
+
+
+# =======================
+# Sensitive Employee Data
+# =======================
+
+data/private/
+data/production/
+data/real-employees.csv
+
+
+# ====================
+# Windows System Files
+# ====================
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# ==================
+# macOS System Files
+# ==================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# ============================
+# IDE and Editor Configuration
+# ============================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ========================
+# Temporary Testing Output
+# ========================
+
+testing/temp/
+testing/raw/

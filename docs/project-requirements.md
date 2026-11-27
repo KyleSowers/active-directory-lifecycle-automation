@@ -109,7 +109,13 @@ The virtual machine memory allocation was reduced from 4096 MB to 3072 MB follow
 
 The revised configuration was validated through successful operating system installation, Administrator login, and PowerShell system information verification.
 
-Sustained performance under Active Directory workloads remains pending validation.
+A controlled operational stability assessment was completed following host power management adjustments.
+
+The Windows Server virtual machine remained accessible, retained its original boot time during the observation period, and reported no new unexpected shutdown events within the queried validation window.
+
+The virtual machine is considered operationally acceptable for continued infrastructure configuration.
+
+Sustained performance under Active Directory and PowerShell automation workloads remains pending validation.
 
 
 ### 5.4 Required Server Roles and Administration Tools
@@ -214,6 +220,34 @@ Two historical Kernel-Power Event ID 41 entries and an Event ID 6008 entry were 
 
 Graceful operating system shutdown and restart procedures will be used during routine administration. Historical system events will be retained, and the environment will be monitored for recurring unexpected shutdowns.
 
+
+### Host Power Management
+
+The physical host was configured to enter sleep after 10 minutes of inactivity while connected to AC power.
+
+Host power management settings and supported sleep states were investigated using Windows Settings, PowerShell, and Windows system event logs.
+
+The investigation identified Modern Standby activity within the host operating system.
+
+The following configuration changes were implemented:
+
+- Changed the plugged-in power mode from Best Power Efficiency to Balanced.
+- Disabled automatic sleep while connected to AC power.
+- Retained the 10-minute display timeout while connected to AC power.
+- Retained existing battery-powered sleep and display settings.
+
+The revised power configuration was independently verified using the Windows powercfg command-line utility.
+
+A controlled virtual machine stability assessment confirmed that the guest operating system remained accessible and retained its original boot time throughout the observation period.
+
+No new guest Event ID 41 or Event ID 6008 entries were identified within the queried validation window.
+
+Subsequent host event log review identified additional Modern Standby activity. However, no corresponding guest interruption was established.
+
+The infrastructure was accepted for continued project implementation. The underlying cause of the original unexpected shutdown remains unconfirmed.
+
+Host power management and resource utilization will continue to be monitored during subsequent implementation activities.
+
 Supporting evidence and detailed troubleshooting activities are documented in the implementation journal.
 
 
@@ -304,6 +338,7 @@ Actual results will be compared against the established acceptance criteria to d
 | Passed | Implementation and applicable validation have been completed successfully. |
 | Failed | Validation did not satisfy the established requirement. |
 
+
 ### 10.2 Business Requirements Status
 
 | ID | Status | Validation Method |
@@ -314,6 +349,7 @@ Actual results will be compared against the established acceptance criteria to d
 | BR-04 | Pending | Employee account disabling and status verification |
 | BR-05 | Met to Date | Implementation cost tracking |
 | BR-06 | Pending | Active Directory and PowerShell compatibility testing |
+
 
 ### 10.3 Functional Requirements Status
 
@@ -328,6 +364,7 @@ Actual results will be compared against the established acceptance criteria to d
 | FR-07 | Pending | Error handling and failure testing |
 | FR-08 | Pending | Account configuration and status verification |
 
+
 ### 10.4 Nonfunctional Requirements Status
 
 | ID | Status | Validation Method |
@@ -341,9 +378,10 @@ Actual results will be compared against the established acceptance criteria to d
 | NFR-07 | Met to Date | Implementation cost tracking |
 | NFR-08 | In Progress | Technical documentation and configuration review |
 
+
 ### 10.5 Infrastructure Validation Status
 
-| Validation Activity | Status |
+| **Validation Activity** | **Status** |
 |---|---|
 | Host Processor Compatibility | Passed |
 | Hardware Virtualization Availability | Passed |
@@ -360,9 +398,12 @@ Actual results will be compared against the established acceptance criteria to d
 | Server Manager Accessibility | Passed |
 | PowerShell Availability | Passed |
 | Operating System Configuration Validation | Passed |
-| Initial Service Health Assessment | In Progress |
+| Initial Service Health Assessment | Passed |
 | Critical System Event Investigation | In Progress |
-| Host Power Management Review | Pending |
+| Host Power Management Review | Passed |
+| Host Power Configuration Validation | Passed |
+| Controlled Guest Stability Assessment | Passed |
+| Unexpected Shutdown Event Validation | Passed |
 | Operating System Update Verification | Pending |
 | Sustained Guest Performance | Pending |
 | Server Hostname Configuration | Pending |
@@ -372,6 +413,13 @@ Actual results will be compared against the established acceptance criteria to d
 | DNS Configuration | Pending |
 | Organizational Unit Configuration | Pending |
 | Active Directory PowerShell Module Validation | Pending |
+
+The initial infrastructure stability assessment satisfied the operational requirements necessary to proceed with server configuration.
+
+Historical unexpected shutdown events remain documented. Their underlying cause has not been conclusively established, and recurrence will be monitored.
+
+Successful initial infrastructure validation does not establish performance or reliability under the planned Active Directory and automation workloads. These conditions will be evaluated during subsequent implementation and testing activities.
+
 
 ### 10.6 Deliverable Status
 
@@ -388,6 +436,7 @@ Actual results will be compared against the established acceptance criteria to d
 | D-09 | In Progress |
 | D-10 | Pending |
 
+
 ### 10.7 Acceptance Criteria Status
 
 | ID | Target | Actual Result | Status |
@@ -395,6 +444,7 @@ Actual results will be compared against the established acceptance criteria to d
 | AC-01 | At least 50% | Not measured | Pending |
 | AC-02 | 100% | Not measured | Pending |
 | AC-03 | 100% | Not measured | Pending |
+
 
 ## 11. Configuration Change History
 
@@ -404,7 +454,8 @@ Actual results will be compared against the established acceptance criteria to d
 | CHG-02 | November 26, 2026 | Virtual Machine Memory | 4096 MB | 3072 MB | Reduce host memory pressure. |
 | CHG-03 | November 26, 2026 | Host Operating System Upgrade | Available Windows 11 feature upgrade | Retain Windows 11 Home 25H2 | Maintain a consistent implementation and testing environment. |
 | CHG-04 | November 26, 2026 | Host Startup Applications | Nonessential startup applications enabled | Selected nonessential startup applications disabled | Improve physical memory availability for virtualization. |
-
+| CHG-05 | November 27, 2026 | Host AC Power Mode | Best Power Efficiency | Balanced | Support consistent host performance during virtualization. |
+| CHG-06 | November 27, 2026 | Host AC Sleep Timeout | 10 minutes | Never | Reduce the risk of inactivity-related virtual machine interruptions. |
 
 These configuration changes do not modify the project's business requirements, functional requirements, nonfunctional requirements, acceptance criteria, or functional scope.
 

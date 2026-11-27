@@ -3,9 +3,9 @@
 
 ## 1. Purpose
 
-The purpose of this project is to develop and evaluate an automated employee onboarding and off-boarding solution using PowerShell and Active Directory Domain Services (AD DS).
+The purpose of this project is to develop and evaluate an automated employee onboarding and offboarding solution using PowerShell and Active Directory Domain Services (AD DS).
 
-The solution will reduce repetitive administrative tasks, improve account management consistency, and reduce security risks associated with manual account managment.
+The solution will reduce repetitive administrative tasks, improve account management consistency, and reduce security risks associated with manual account management.
 
 
 ## 2. Business Requirements
@@ -17,7 +17,7 @@ The solution will reduce repetitive administrative tasks, improve account manage
 | BR-03 | Improve account management accuracy and consistency. |
 | BR-04 | Reduce security risks associated with active accounts belonging to former employees. |
 | BR-05 | Implement the solution without additional software or hardware expenses. |
-| BR-06 | Maintain compatibility with an existing Widows-based Active Directory environment. |
+| BR-06 | Maintain compatibility with an existing Windows-based Active Directory environment. |
 
 
 ## 3. Functional Requirements
@@ -40,9 +40,9 @@ Nonfunctional requirements define how the solution should operate.
 
 | ID | Category | Requirement |
 |---|---|---|
-| NFR-01 | Performance | Reduce average processing time by at least 50% compared to manual proceedures. |
+| NFR-01 | Performance | Reduce average processing time by at least 50% compared to manual procedures. |
 | NFR-02 | Accuracy | Correctly create and assign 100% of valid onboarding test records. |
-| NFR-03 | Reliability | Correctly disable 100% of valid off-boarding requests. |
+| NFR-03 | Reliability | Correctly disable 100% of valid offboarding requests. |
 | NFR-04 | Security | Prevent credentials and sensitive information from being stored in the repository. |
 | NFR-05 | Maintainability | Use readable, documented PowerShell scripts. |
 | NFR-06 | Usability | Provide clear execution instructions and operation results. |
@@ -58,7 +58,7 @@ Nonfunctional requirements define how the solution should operate.
 |---|---|
 | Physical Host | HP Laptop |
 | Processor |  Intel Core i3-1125G4 |
-| Procesor Architecture | x64 |
+| Processor Architecture | x64 |
 | Physical Cores | 4 |
 | Logical Processors | 8 |
 | Physical Memory | 8 GB DDR4 |
@@ -87,6 +87,7 @@ Nonfunctional requirements define how the solution should operate.
 | Component | Configuration |
 |---|---|
 | Virtual Machine Name | DC01 |
+| Guest Hostname | Automatically generated; DC01 configuration pending |
 | Guest Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
 | Architecture | x64 |
@@ -104,7 +105,7 @@ Nonfunctional requirements define how the solution should operate.
 | EFI | Disabled |
 | Shared Folders | None |
 
-The virtual machine memory allocation was reduced from 4096 MB to 3072 MB following host resource assesments.
+The virtual machine memory allocation was reduced from 4096 MB to 3072 MB following host resource assessments.
 
 The revised configuration was validated through successful operating system installation, Administrator login, and PowerShell system information verification.
 
@@ -128,7 +129,7 @@ Sustained performance under Active Directory workloads remains pending validatio
 
 The Active Directory environment must support the following:
 
-- A functioning Active directory domain.
+- A functioning Active Directory domain.
 - A configured domain controller.
 - DNS functionality required for Active Directory operations.
 - Static IP addressing appropriate for the lab network.
@@ -164,7 +165,7 @@ The final lab network configuration remains pending implementation and validatio
 - Departmental organizational unit creation
 - Fictional employee CSV data
 - PowerShell onboarding automation
-- PowerShell off-boarding automation
+- PowerShell offboarding automation
 - Basic error handling
 - Account management validation
 - Manual and automated performance testing
@@ -197,7 +198,7 @@ The final lab network configuration remains pending implementation and validatio
 
 ### Identified Infrastructure Limitations
 
-Host memory assessments indentified limited physical memory availability while operating Windows Server within VirtualBox.
+Host memory assessments identified limited physical memory availability while operating Windows Server within VirtualBox.
 
 Following resource optimization, the virtual machine memory allocation was reduced from 4096 MB to 3072 MB.
 
@@ -209,6 +210,12 @@ Host and guest resource utilization will continue to be monitored during Active 
 
 Additional hardware purchases have been deferred to maintain the zero-dollar implementation budget.
 
+Two historical Kernel-Power Event ID 41 entries and an Event ID 6008 entry were identified during the initial server health assessment. These events indicate previous unexpected shutdowns but do not establish the underlying cause.
+
+Graceful operating system shutdown and restart procedures will be used during routine administration. Historical system events will be retained, and the environment will be monitored for recurring unexpected shutdowns.
+
+Supporting evidence and detailed troubleshooting activities are documented in the implementation journal.
+
 
 ## 8. Project Deliverables
 
@@ -217,7 +224,7 @@ Additional hardware purchases have been deferred to maintain the zero-dollar imp
 | D-01 | Configured Windows Server virtual machine |
 | D-02 | Documented Active Directory organizational unit structure |
 | D-03 | Employee onboarding PowerShell script |
-| D-04 | Employee off-boarding PowerShell script |
+| D-04 | Employee offboarding PowerShell script |
 | D-05 | Sample employee CSV files |
 | D-06 | Account management test results |
 | D-07 | Manual versus automated performance comparison |
@@ -232,11 +239,11 @@ Additional hardware purchases have been deferred to maintain the zero-dollar imp
 |---|---|---|
 | AC-01 | Reduction in average account management processing time | At least 50% |
 | AC-02 | Valid employee accounts created with correct usernames and organizational unit placement | 100% |
-| AC-03 | Valid off-boarding requests resulting in the correct accounts being disabled | 100% |
+| AC-03 | Valid offboarding requests resulting in the correct accounts being disabled | 100% |
 
 ### 9.1 Evaluation Method
 
-Manual onboarding and off-boarding operations will be timed to establish baseline measurements.
+Manual onboarding and offboarding operations will be timed to establish baseline measurements.
 
 Comparable operations will then be performed using the automated PowerShell scripts.
 
@@ -249,9 +256,9 @@ Processing time reduction will be calculated using the following formula:
 
 Time Reduction (%) = ((Manual Time - Automated Time) / Manual Time) * 100
 
-Manual and automated procesing times will be recorded using consistent units of measurement.
+Manual and automated processing times will be recorded using consistent units of measurement.
 
-Onboarding and off-boarding performance results will be documented separately.
+Onboarding and offboarding performance results will be documented separately.
 
 
 ### 9.3 Accuracy Measurement
@@ -266,7 +273,7 @@ Onboarding validation will verify:
 - Correct username assignment.
 - Correct departmental organizational unit placement.
 
-Off-boarding validation will verify:
+offboarding validation will verify:
 
 - Correct identification of the requested employee account.
 - Successful disabling of the requested account.
@@ -284,7 +291,7 @@ Actual results will be compared against the established acceptance criteria to d
 
 ## 10. Requirements Status
 
-**Last Updated:** November 27,2026
+**Last Updated:** November 27, 2026
 
 
 ### 10.1 Status Definitions
@@ -344,13 +351,19 @@ Actual results will be compared against the established acceptance criteria to d
 | Virtual Machine Creation | Passed |
 | Dynamic Virtual Disk Allocation | Passed |
 | Virtual Disk Capacity | Passed |
+| Host Memory Optimization | Passed |
 | Revised Virtual Memory Configuration | Passed |
 | Virtual CPU Configuration | Passed |
+| Controlled Virtual Machine Startup | Passed |
 | Windows Server Installation | Passed |
 | Administrator Login | Passed |
 | Server Manager Accessibility | Passed |
 | PowerShell Availability | Passed |
 | Operating System Configuration Validation | Passed |
+| Initial Service Health Assessment | In Progress |
+| Critical System Event Investigation | In Progress |
+| Host Power Management Review | Pending |
+| Operating System Update Verification | Pending |
 | Sustained Guest Performance | Pending |
 | Server Hostname Configuration | Pending |
 | Isolated Lab Network Configuration | Pending |
@@ -390,6 +403,8 @@ Actual results will be compared against the established acceptance criteria to d
 | CHG-01 | November 25, 2026 | Virtualization Host | Apple MacBook Pro | HP laptop | Eliminate x64 processor emulation requirements. |
 | CHG-02 | November 26, 2026 | Virtual Machine Memory | 4096 MB | 3072 MB | Reduce host memory pressure. |
 | CHG-03 | November 26, 2026 | Host Operating System Upgrade | Available Windows 11 feature upgrade | Retain Windows 11 Home 25H2 | Maintain a consistent implementation and testing environment. |
+| CHG-04 | November 26, 2026 | Host Startup Applications | Nonessential startup applications enabled | Selected nonessential startup applications disabled | Improve physical memory availability for virtualization. |
+
 
 These configuration changes do not modify the project's business requirements, functional requirements, nonfunctional requirements, acceptance criteria, or functional scope.
 

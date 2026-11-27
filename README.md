@@ -18,6 +18,9 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 - Windows Server infrastructure provisioning and virtualization.
 - Command-line system administration and configuration validation.
 - Host resource optimization and technical troubleshooting.
+- Host power management configuration and command-line verification.
+- Windows system event log analysis and incident investigation.
+- Controlled virtual machine operational stability testing.
 - CSV-driven employee account automation (planned).
 - Quantitative performance and accuracy testing (planned).
 - Zero-dollar additional implementation budget.
@@ -159,6 +162,12 @@ The virtual machine memory allocation was reduced from 4096 MB to 3072 MB follow
 
 Windows Server installation and initial operation have been successfully validated using the revised configuration.
 
+Host power management settings were subsequently optimized to reduce the risk of inactivity-related virtual machine interruptions.
+
+A controlled operational stability assessment confirmed continued guest accessibility, an unchanged operating system boot time, and no new unexpected shutdown events within the queried validation window.
+
+The infrastructure has been accepted for continued server configuration. Sustained performance under Active Directory and automation workloads remains pending validation.
+
 
 ## Technologies
 
@@ -214,7 +223,13 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [x] Assess initial server service alerts.
 - [x] Review unexpected shutdown events.
 - [x] Validate operating system configuration using PowerShell.
-- [ ] Review host power management settings.
+- [x] Review host power management settings.
+- [x] Investigate supported host sleep states and power events.
+- [x] Optimize host power management configuration.
+- [x] Validate revised power settings using PowerShell.
+- [x] Conduct controlled virtual machine stability testing.
+- [x] Validate unexpected shutdown event status.
+- [x] Document infrastructure operational acceptance.
 - [ ] Verify operating system update status.
 - [ ] Configure server hostname.
 - [ ] Configure and validate isolated lab networking.
@@ -301,6 +316,42 @@ The cause of the initial unexpected shutdown remains unconfirmed.
 Supporting evidence and detailed investigation results are maintained in the implementation journal.
 
 
+### Host Power Management and Operational Stability
+
+The physical host was originally configured to enter sleep after 10 minutes of inactivity while connected to AC power.
+
+Windows power settings, supported sleep states, and historical system events were investigated using Windows Settings and PowerShell.
+
+The investigation identified Modern Standby activity within the host operating system.
+
+The following configuration changes were implemented:
+
+| Configuration | Original Setting | Revised Setting |
+|---|---|---|
+| Plugged-In Power Mode | Best Power Efficiency | Balanced |
+| Plugged-In Sleep Timeout | 10 minutes | Never |
+| Plugged-In Display Timeout | 10 minutes | 10 minutes |
+| Battery Sleep Timeout | 3 minutes | 3 minutes |
+
+The revised configuration was verified using the Windows powercfg command-line utility.
+
+A controlled virtual machine stability assessment was subsequently performed.
+
+| Validation Activity | Result |
+|---|---|
+| Guest Operating System Accessibility | Passed |
+| Guest Boot Time Consistency | Passed |
+| New Guest Unexpected Shutdown Events Within Test Window | None detected |
+| Host Power Configuration Verification | Passed |
+| Initial Infrastructure Operational Acceptance | Passed |
+
+Additional Modern Standby events were identified during subsequent host event log review. However, no corresponding guest interruption was established.
+
+The underlying cause of the original unexpected shutdown remains unconfirmed.
+
+The infrastructure was accepted for continued implementation, with ongoing monitoring planned during Active Directory deployment and automation testing.
+
+
 ### Infrastructure Performance
 
 | Metric | Before VM Startup | After Windows Server Installation |
@@ -359,6 +410,10 @@ The final isolated lab network configuration remains pending implementation and 
 - Configuration Management
 - System Validation
 - Incident Investigation
+- Windows Event Log Analysis
+- Host Power Management
+- Operational Stability Testing
+- Infrastructure Configuration Verification
 - Risk Management
 - Technical Documentation
 - Version Control
@@ -386,16 +441,33 @@ The following resources document the project's technical requirements, implement
 |---|---|
 | [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
-| [Infrastructure Setup Evidence](screenshots/01-infrastructure-setup/README.md) | Indexed collection of 22 screenshots documenting infrastructure provisioning, resource optimization, Windows Server deployment, and system health assessment. |
+| [Infrastructure Setup Evidence](screenshots/01-infrastructure-setup/README.md) | Indexed collection of 31 screenshots documenting infrastructure provisioning, resource optimization, Windows Server deployment, system health assessment, host power management, and operational stability validation. |
 
 Additional documentation and implementation evidence will be added as Active Directory deployment, PowerShell automation, and functional testing are completed.
 
 
-### Implementation Evidence
+## Implementation Evidence
 
-22 screenshots have been captured to document infrastructure provisioning, configuration changes, resource monitoring, troubleshooting, Windows Server installation, and system validation.
+A total of 31 screenshots have been captured and uploaded to document infrastructure implementation and validation activities.
 
-The screenshots are pending repository upload and sensitive information review.
+Evidence includes:
+
+- VirtualBox installation and configuration.
+- Virtual machine provisioning.
+- Dynamic virtual storage verification.
+- Host memory assessment and optimization.
+- Virtual hardware configuration changes.
+- Windows Server installation and initial operation.
+- Server service health assessment.
+- Windows system event investigation.
+- Command-line operating system validation.
+- Host power management investigation and configuration.
+- Controlled virtual machine stability testing.
+- Unexpected shutdown event validation.
+
+Screenshot numbering preserves the original implementation sequence. Screenshots 18 and 19 were not captured during installation and have not been recreated.
+
+Sensitive information review and appropriate redaction were incorporated into the evidence preparation process.
 
 Additional architecture diagrams, automation scripts, sample datasets, and testing documentation will be added throughout implementation.
 
@@ -419,10 +491,22 @@ The project currently remains within its original zero-dollar additional impleme
 
 **In Development — Infrastructure Deployment and Validation**
 
-Windows Server has been successfully installed and its initial operating system configuration has been validated.
+Windows Server has been successfully installed, and its initial operating system configuration has been validated.
 
-The next implementation activities include host power management review, server hostname configuration, lab networking, and Active Directory Domain Services deployment.
+Host resource optimization, power management configuration, system event investigation, and controlled operational stability testing have been completed.
 
-Automation scripts, architecture diagrams, testing results, and final project evaluation will be added as the project progresses.
+The infrastructure has been accepted for continued server configuration.
 
-This project is intended for educational purposes and controlled infrastructure experimentation. It is not intended for direct production deployment without additional security, operational, and organizational review.
+The next implementation activities include:
+
+- Server hostname configuration.
+- Operating system update verification.
+- Isolated lab network configuration.
+- Static IP address configuration.
+- Active Directory Domain Services deployment.
+- DNS configuration.
+- Organizational unit configuration.
+
+Sustained infrastructure performance under Active Directory and automation workloads remains pending validation.
+
+Automation scripts, finalized architecture diagrams, testing results, and final project evaluation will be added as the project progresses.

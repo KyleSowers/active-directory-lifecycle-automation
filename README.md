@@ -1,15 +1,31 @@
-# active-directory-lifecycle-automation
+# Active Directory Lifecycle Automation
 
-PowerShell-based employee onboarding and off-boarding automation using Windows Server, Active Directory Domain Services, and CSV-driven identity lifecycle management.
+PowerShell-based identity lifecycle automation for employee onboarding and offboarding in a simulated enterprise Windows Server environment.
 
-**Project Status:** In Development - Infrastructure Deployment and Validation
+![Project Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![PowerShell](https://img.shields.io/badge/PowerShell-Automation-blue)
+![Windows Server](https://img.shields.io/badge/Windows%20Server-2022-blue)
+![Active Directory](https://img.shields.io/badge/Active%20Directory-AD%20DS-blue)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-7.2.22-blue)
+
+**Current Phase:** Infrastructure Deployment and Validation
 
 **Last Updated:** November 27, 2026
+
+## Project Highlights
+
+- Enterprise identity lifecycle management using Active Directory and PowerShell.
+- Windows Server infrastructure provisioning and virtualization.
+- Command-line system administration and configuration validation.
+- Host resource optimization and technical troubleshooting.
+- CSV-driven employee account automation (planned).
+- Quantitative performance and accuracy testing (planned).
+- Zero-dollar additional implementation budget.
 
 
 ## Project Overview
 
-This project focuses on automating employee onboarding and off-boarding within a simulated enterprise Windows environment using PowerShell and Active Directory Domain Services (AD DS).
+This project focuses on automating employee onboarding and offboarding within a simulated enterprise Windows environment using PowerShell and Active Directory Domain Services (AD DS).
 
 The solution is designed to reduce repetitive administrative tasks, improve account management consistency, and strengthen identity lifecycle management through standardized automation.
 
@@ -38,7 +54,69 @@ The proposed solution uses CSV-driven PowerShell automation to standardize emplo
 - Reduce repetitive administrative workload.
 - Compare manual and automated processing times.
 - Validate account management accuracy.
-- Maintain a zero-dollar additional implementation budget
+- Maintain a zero-dollar additional implementation budget.
+
+
+## Planned System Architecture
+
+The following diagram represents the intended lab architecture. Active Directory, DNS, and automation components remain pending implementation.
+
+```mermaid
+flowchart TD
+    A["HP Physical Host<br/>Windows 11 Home"]
+    B["Oracle VirtualBox"]
+    C["DC01 Virtual Machine<br/>Windows Server 2022"]
+    D["Active Directory Domain Services"]
+    E["DNS"]
+    F["PowerShell Automation"]
+    G["Employee CSV Data"]
+    H["IT Organizational Unit"]
+    I["HR Organizational Unit"]
+    J["Sales Organizational Unit"]
+    K["Operation Results and Validation"]
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    G --> F
+    F --> D
+    D --> H
+    D --> I
+    D --> J
+    F --> K
+```
+
+
+## Planned Automation Workflow
+
+```mermaid
+flowchart TD
+    A["Import Employee CSV"]
+    B["Validate Employee Information"]
+    C{"Lifecycle Operation"}
+    D["Create Employee Account"]
+    E["Assign Departmental OU"]
+    F["Locate Existing Account"]
+    G["Disable Employee Account"]
+    H["Verify Account Configuration"]
+    I["Report Operation Results"]
+    J["Report Validation Error"]
+
+    A --> B
+    B -->|Valid| C
+    B -->|Invalid| J
+    C -->|Onboarding| D
+    D --> E
+    E --> H
+    C -->|Offboarding| F
+    F --> G
+    G --> H
+    H --> I
+```
+
+These diagrams describe the planned solution rather than a completed production environment. Final architecture and workflow documentation will reflect the validated implementation.
 
 
 ## Lab Environment
@@ -65,7 +143,7 @@ The proposed solution uses CSV-driven PowerShell automation to standardize emplo
 | Component | Specification |
 |---|---|
 | Hypervisor | Oracle VirtualBox 7.2.22 |
-| Virtual Machine | DC01 |
+| Virtual Machine Name | DC01 |
 | Guest Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
 | OS Build | 20348 |
@@ -102,7 +180,7 @@ Active Directory, DNS, and employee lifecycle automation remain pending implemen
 
 ## Project Methodology
 
-This project follows a simplfied Systems Development Life Cycle (SDLC):
+This project follows a simplified Systems Development Life Cycle (SDLC):
 
 1. Planning
 2. Analysis
@@ -210,11 +288,17 @@ Windows Server installation and initial operation were successfully validated us
 
 Initial Server Manager service alerts and critical system events were investigated before proceeding with Active Directory deployment.
 
+Two historical Kernel-Power Event ID 41 entries and an Event ID 6008 entry were identified during the investigation.
+
 Service configurations were retained where no immediate corrective action was required.
 
-Unexpected shutdown events were reviewed, and graceful virtual machine shutdown procedures were established.
+Graceful operating system shutdown and restart procedures were established to reduce the risk of future unexpected shutdowns.
+
+Historical system events were retained for troubleshooting and documentation purposes.
 
 The cause of the initial unexpected shutdown remains unconfirmed.
+
+Supporting evidence and detailed investigation results are maintained in the implementation journal.
 
 
 ### Infrastructure Performance
@@ -247,7 +331,7 @@ Initial test results, corrective actions, and retest results will be documented 
 
 ## Security Considerations
 
-- Isolated virtual lab environment.
+- Isolated virtual lab environment (pending final configuration and validation).
 - Fictional employee information.
 - No production systems or organizational data.
 - No credentials stored in the repository.
@@ -260,6 +344,7 @@ The final isolated lab network configuration remains pending implementation and 
 
 
 ## Technical Competencies
+
 
 ### Demonstrated During Implementation
 
@@ -278,6 +363,7 @@ The final isolated lab network configuration remains pending implementation and 
 - Technical Documentation
 - Version Control
 
+
 ### Planned Through Remaining Implementation
 
 - Active Directory Administration
@@ -291,6 +377,7 @@ The final isolated lab network configuration remains pending implementation and 
 - Performance Benchmarking
 - Error Handling and Validation
 
+
 ## Project Documentation
 
 | Document | Description |
@@ -298,7 +385,15 @@ The final isolated lab network configuration remains pending implementation and 
 | [Project Requirements](docs/project-requirements.md) | Business requirements, functional requirements, technical specifications, acceptance criteria, and requirements tracking. |
 | [Implementation Journal](docs/implementation-journal.md) | Implementation activities, technical decisions, troubleshooting procedures, configuration changes, and validation results. |
 
-Additional architecture diagrams, automation scripts, sample datasets, screenshots, and testing documentation will be added throughout implementation.
+
+### Implementation Evidence
+
+22 screenshots have been captured to document infrastructure provisioning, configuration changes, resource monitoring, troubleshooting, Windows Server installation, and system validation.
+
+The screenshots are pending repository upload and sensitive information review.
+
+Additional architecture diagrams, automation scripts, sample datasets, and testing documentation will be added throughout implementation.
+
 
 ## Project Cost
 
@@ -313,6 +408,7 @@ Additional architecture diagrams, automation scripts, sample datasets, screensho
 | Total Additional Implementation Cost | $0 |
 
 The project currently remains within its original zero-dollar additional implementation budget.
+
 
 ## Current Project Status
 

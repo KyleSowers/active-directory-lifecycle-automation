@@ -570,6 +570,16 @@ Neither event was conclusively attributed to insufficient memory, hardware failu
 
 Historical event records were retained for troubleshooting and documentation purposes.
 
+
+Supporting evidence was captured on November 27, 2026, at 12:14 PM and retained as 24-kernel-power-event-assessment.png.
+
+This evidence confirms two historical Kernel-Power Event ID entries and an Event ID 6008 entry.
+
+These records were retained to support incident investigation and future troubleshooting.
+
+No additional unexpected shutdown was intentionally initiated to reproduce the events.
+
+
 ### Corrective Procedure: Virtual Machine Shutdown
 
 Appropriate virtual machine shutdown procedures were established to reduce the risk of future unexpected shutdown events.

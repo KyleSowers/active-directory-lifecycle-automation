@@ -666,6 +666,84 @@ The operating system retained its automatically generated hostname. Renaming the
 
 These changes affected the technical implementation environment but did not expand or reduce the project's functional scope.
 
+
+
+### Host Power Management Assessment
+
+Following the identification of unexpected shutdown events, I evaluated the host operating system's power management configuration to identify potential sources of virtual machine interruption.
+
+PowerShell diagnostics confirmed that the HP laptop supported Modern Standby (S0 Low Power Idle).
+
+The host was configured to enter sleep after 10 minutes of inactivity while connected to AC power.
+
+### Power Management Configuration Changes
+
+| Configuration | Previous Setting | Revised Setting |
+|---|---|---|
+| AC Power Mode | Best Power Efficiency | Balanced |
+| AC Sleep Timeout | 10 minutes | Never |
+| AC Display Timeout | 10 minutes | 10 minutes |
+| Battery Sleep Timeout | 3 minutes | 3 minutes |
+| Battery Display Timeout | 3 minutes | 3 minutes |
+
+The revised configuration was validated using the Windows powercfg command-line utility.
+
+Battery power settings were retained to preserve normal laptop functionality when disconnected from AC power.
+
+### Infrastructure Stability Testing
+
+A controlled observation test was conducted to evaluate Windows Server availability and responsiveness following the host power management configuration changes.
+
+The minimum observation period was established at 30 minutes.
+
+| Measurement | Result |
+|---|---|
+| Test Date | November 27, 2026 |
+| Guest Test Start Time | 11:38:52 AM |
+| Guest Test End Time | 12:16:43 PM |
+| Observation Duration | 37 minutes, 51 seconds |
+| Initial Server Boot Time | 8:54:47 AM |
+| Final Server Boot Time | 8:54:47 AM |
+| Initial Reported Uptime | 2 hours, 44 minutes, 5 seconds |
+| Final Reported Uptime | 3 hours, 21 minutes, 56 seconds |
+
+
+### Stability Validation Results
+
+| Validation Criteria | Result |
+|---|---|
+| Minimum Observation Period | Passed |
+| Unchanged Server Boot Time | Passed |
+| Windows Server Responsiveness | Passed |
+| PowerShell Functionality | Passed |
+| No New Guest Kernel-Power Event ID 41 | Passed |
+| No New Guest Unexpected Shutdown Event ID 6008 | Passed |
+| Host Modern Standby Prevention | Not Achieved |
+| Uninterrupted Virtual Machine Operation | Not Confirmed |
+
+Windows Server event logs were queried using PowerShell to identify unexpected shutdown events recorded after the test began. No matching events were returned.
+
+A subsequent review of the host operating system's event logs identified continued Modern Standby activity despite the revised sleep configuration.
+
+The most recent recorded Modern Standby session lasted 20 minutes and 38 seconds.
+
+The host and guest displayed different system times. Therefore, the precise correlation between the host standby events and the guest observation period was not independently verified.
+
+### Scope Management and Risk Acceptance
+
+Further investigation into host power management behavior was deferred because it was not directly required to satisfy the project's functional requirements.
+
+Despite the remaining infrastructure limitations, Windows Server remained accessible, retained its original boot time throughout the observation period, and successfully executed administrative PowerShell commands.
+
+The infrastructure was accepted as operational and suitable for continued project development.
+
+Additional infrastructure troubleshooting will be performed if identified limitations interfere with Active Directory deployment, automation development, or functional testing.
+
+This decision prevents unnecessary scope expansion while maintaining documentation of known technical risks.
+
+**Infrastructure Status:** Operational - Accepted for Continued Development.
+
+
 ### Remaining Risks
 
 | Risk | Mitigation |
@@ -677,6 +755,9 @@ These changes affected the technical implementation environment but did not expa
 | Mouse capture behavior | Monitor recurrence and evaluate Guest Additions if necessary. |
 | Temporary NAT networking | Establish and validate the intended lab network before Active Directory deployment. |
 | Credential exposure | Exclude passwords and sensitive information from version control. |
+| Continued host Modern Standby activity | Maintain AC power during testing and monitor for operational interruptions. |
+| Unverified uninterrupted virtual machine availability | Monitor server responsiveness and validate functionality during representative project workloads. |
+
 
 ### Current Validation Status
 
@@ -697,8 +778,15 @@ These changes affected the technical implementation environment but did not expa
 | Initial Service Alert Assessment | Completed |
 | Critical System Event Assessment | Reviewed |
 | Operating System Configuration Validation | Passed |
-| Sustained Operational Performance | Pending |
-| Host Power Management Review | Pending |
+| Host Power Management Review | Completed |
+| Host Power Management Optimization | Partially Resolved |
+| Controlled Infrastructure Stability Test | Completed |
+| Server Boot Time Validation | Passed |
+| Guest Unexpected Shutdown Event Validation | Passed |
+| Host Modern Standby Prevention | Not Achieved |
+| Uninterrupted Virtual Machine Availability | Not Confirmed |
+| Sustained Operational Performance | Pending Representative Workload Testing |
+| Infrastructure Readiness | Accepted for Continued Development |
 | Server Hostname Configuration | Pending |
 | Lab Network Configuration | Pending |
 | Active Directory Domain Services | Pending |
@@ -712,19 +800,13 @@ $0 to date.
 
 ### Next Steps
 
-- Update repository technical requirements.
-- Update the project README.
-- Organize and upload implementation evidence.
-- Review host power management settings.
-- Verify operating system update status.
 - Configure the Windows Server hostname.
-- Establish the intended isolated lab network.
+- Establish the lab network configuration.
 - Configure static IP addressing.
-- Install Active Directory Domain Services.
-- Configure DNS.
-- Promote the server to a domain controller.
-- Create departmental organizational units.
-- Validate the Active Directory environment.
+- Deploy Active Directory Domain Services.
+- Configure DNS services.
+- Establish the organizational unit structure.
+
 
 
 ---

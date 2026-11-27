@@ -5,7 +5,7 @@
 
 This journal documents the implementation of the Active Directory Lifecycle Automation project throughout the Systems Development Life Cycle (SDLC).
 
-Entries will record technical activities, implementation decisions, challenges, resolutions, and validation results.
+Entries record technical activities, implementation decisions, challenges, corrective actions, configuration changes, and validation results.
 
 
 ---
@@ -144,14 +144,25 @@ $0 to date.
 
 ## November 26, 2026
 
-**SDLC Phase:** Infrastructure Setup (Development)
+**SDLC Phase:** Development - Infrastructure Setup
 
 
 ### Activities Completed
 
-- Installed Oracle VirtualBox on the HP virtualization host.
-- Successfully launched VirtualBox Manager.
-- Verified the installed software version.
+- Installed and validated Oracle VirtualBox.
+- Downloaded Windows Server 2022 Evaluation installation media.
+- Created the DC01 virtual machine.
+- Configured virtual hardware.
+- Validated dynamic virtual disk allocation using VBoxManage.
+- Identified host memory constraints.
+- Performed host resource optimization.
+- Revised virtual machine memory allocation.
+- Successfully booted the Windows Server installation media.
+- Installed Windows Server 2022 Standard Evaluation with Desktop Experience.
+- Configured the built-in Administrator account.
+- Successfully logged into Windows Server.
+- Captured post-installation host performance measurements.
+- Reviewed initial Server Manager service alerts.
 
 
 ### Installed Software
@@ -174,13 +185,331 @@ Routine security updates will continue to be applied.
 This decision reduces the potential for unexpected virtualization, networking, and driver compatibility issues during the project.
 
 
-### Validation Results
+### Windows Server Installation Media
 
-- VirtualBox installation: Passed
-- VirtualBox Manager launch: Passed
-- Software version verification: Passed
-- Virtual machine creation: Pending
-- Guest operating system installation: Pending
+Windows Server 2022 Evaluation installation media was downloaded from the Microsoft Evaluation Center.
+
+| Property | Value |
+|---|---|
+| Filename | SERVER_EVAL_x64FRE_en-us.iso |
+| File Size | 4.69 GB as reported by Windows |
+| File Size in Bytes | 5,044,094,976 |
+| Architecture | x64 |
+| Language | English (United States) |
+| Source | Microsoft Evaluation Center |
+| Additional Cost | $0 |
+
+The installation media was initially stored in a OneDrive-managed directory.
+
+To reduce potential synchronization and file availability issues during installation, the ISO was relocated to a local directory outside OneDrive.
+
+
+### Virtual Machine Provisioning
+
+A virtual machine named DC01 was created using Oracle VitualBox.
+
+| Component | Initial Configuration |
+|---|---|
+| Virtual Machine Name | DC01 |
+| Guest Operating System | Windows Server 2022 (64-bit) |
+| Installation Method | Manual |
+| Virtual CPUs | 2 |
+| Virtual Memory | 4096 MB |
+| Virtual Disk capacity | 80 GB |
+| Disk Format | VDI |
+| Storage Controller | SATA |
+| Network Adapter | Intel PRO/1000 MT Desktop |
+| Network Mode | NAT |
+| EFI | Disabled |
+| Graphics Controller | VBoxSVGA |
+| Video Memory | 128 MB |
+| Shared Folders | None|
+
+The virtual machine name follows a conventional infrastructure naming approach, with DC representing the Domain Controller and 01 identifying the first server of this type.
+
+The virtual machine name does not automatically configure the guest operating system hostname.
+
+
+### Command-Line Storage Validation
+
+The VirtualBox command-line administration utility, VBoxManage, was used through Windows PowerShell to validate the virtual storage configuration.
+
+The following command listed registered virtual hard disks:
+
+```powershell
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" list hdds
+```
+
+A detailed inspection was performed using the showmediuminfo command:
+
+```powershell
+& "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe" showmediuminfo disk <disk-uuid>
+```
+
+The disk UUID placeholder represents the actual disk identifier obtained from the initial command output.
+
+
+### Storage Validation Results
+
+| Property | Result |
+|---|---|
+| Storage Format | VDI |
+| Format Variant | Dynamic Default |
+| Virtual Capacity | 81920 MB |
+| Initial Size on Disk | 2 MB |
+| Disk Type | Normal (Base) |
+| Allocation Block Size | 1 MB |
+| Attached Virtual Machine | DC01 |
+
+The results confirmed that the virtual disk was dynamically allocated and did not immediately consume its entire configured capacity.
+
+The disk will expand as additional data is written to the guest operating system, up to its configured capacity.
+
+
+### Technical Challenges: Host  Memory Utilization
+
+During virtual machine preparation, elevated physical memory utilization was identified on the Windows 11 host.
+
+Initial Task Manager measurements indicated approximately 81% memory utilization while the virtual machine remained powered off.
+
+This introduced a potential resource constraint because the virtual machine was originally configured to use 4096 MB of physical memory.
+
+A detailed memory assessment was performed before attempting to start the virtual machine.
+
+
+### Host Memory Hardware Assessment
+
+| Property | Result |
+|---|---|
+| Installed Physical Memory | 8 GB |
+| Usable Physical Memory | Approximately 7.7 GB |
+| Memory Speed | 3200 MT/s |
+| Memory Form Factor | SODIMM |
+| Memory Slots Used | 1 of 2 |
+| Hardware Reserved Memory | 358 MB |
+
+The host's physical memory was identified as the primary resource constraint.
+
+Additional memory purchases were considered but deferred until the existing hardware could be evaluated under actual virtual workloads.
+
+
+### Troubleshooting and Corrective Actions
+
+The following corrective actions were performed:
+
+1. Reviewed running processes using Windows Task Manager.
+2. Closed unnecessary user applications.
+3. Restarted the host operating system.
+4. Reviewed detailed physical memory statistics.
+5. Identified unnecessary enabled startup applications.
+6. Disabled selected nonessential startup applications.
+7. Restarted the host operating system.
+8. Reassessed physical memory availability.
+
+The following startup applications were disabled:
+
+- HP System Tray
+- Microsoft Teams
+- Mobile devices
+- msedge
+- ms-teams
+- OneDrive
+
+Essential Windows security services and hardware-related startup components were retained.
+
+
+### Memory Optimization Results
+
+| Metric | Before Optimization | After Optimization |
+|---|---|---|
+| Installed Memory | 8 GB | 8 GB |
+| Memory in Use | 5.9 GB | 4.5 GB |
+| Available Memory | 1.7 GB | 3.1 GB |
+| Compressed Memory | 329 MB | 53.7 MB |
+| Committed Memory | 6.5 GB | 4.6 GB |
+| Cached Memory | 1.5 GB | 2.2 GB |
+| Paged Pool | 346 MB | 262 MB |
+| Non-paged Pool | 690 MB | 650 MB |
+
+Available physical memory increased by approximately 1.4 GB, representing an 82.4% increase compared to the detailed pre-optimization measurement.
+
+The optimization improved resource availability without requiring additional hardware purchases.
+
+However, available physical memory remained below the original virtual machine memory allocation.
+
+
+### Configuration Change: Virtual Machine Memory
+
+Following the host memory assessment, the virtual machine memory allocation was reduced from 4096 MB to 3072 MB.
+
+| Component | Original Configuration | Revised Configuration |
+|---|---|---|
+| Virtual Memory | 4096 MB | 3072 MB |
+| Virtual CPUs | 2 | 2 |
+| Virtual Disk Capacity. | 80 GB | 80 GB |
+| Storage Allocation | Dynamic | Dynamic |
+| Network Mode | NAT | NAT |
+
+The revised configuration reduced the planned guest memory allocation by 25%.
+
+This adjustment was intended to reduce host memory pressure while retaining sufficient guest memory to attempt the Windows Server Desktop Experience installation.
+
+Changing the configured memory allocation while the virtual machine was powered off did not directly reduce current host memory consumption.
+
+
+### Pre-Startup Memory Reassessment
+
+Additional host memory assessments were performed because available physical memory fluctuated during normal Windows operation.
+
+| Assessment | Memory in Use | Available Memory |
+|---|---|---|
+| Detailed Pre-Optimization Baseline | 5.9 GB | 1.7 GB |
+| Post-Optimization Assessment | 4.5 GB | 3.1 GB |
+| Subsequent Assessment | 5.0 GB | 2.5 GB |
+| Final Pre-Startup Assessment | 4.5 GB | 3.2 GB |
+
+A controlled virtual machine startup test was selected after the final assessment indicated approximately 3.2 GB of available physical memory.
+
+
+### Controlled Virtual Machine Startup
+
+DC01 was started using the revised virtual hardware configuration.
+
+The virtual machine successfully booted from the Windows Server installation media and displayed the operating system setup interface.
+
+Host resource utilization was monitored using Windows Task Manager.
+
+| Metric Before Startup | Initial VM Boot |
+|---|---|---|
+| CPU Utilization | 1% | 5% |
+| Memory Utilization | 58% | 87% |
+| Memory in Use | 4.5 GB | 6.7 GB |
+| Available Memory | 3.2 GB | 1018 MB |
+| Compressed Memory | 55.9 MB | 88.9 MB |
+| Committed Memory | 4.5 GB | 8.2 GB |
+| Disk Utilization | 1% | 3% |
+
+The successful startup demonstrated that the existing host could launch the virtual machine using the revised configuration.
+
+However, sustained guest performance remained unverified.
+
+
+### Windows Server Installation
+
+Windows Server was installed manually using the following configuration:
+
+| Property | Selection |
+|---|---|
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Installation Type | Desktop Experience |
+| Architecture | x64 |
+| Language | English (United States) |
+| Time and Currency Format | English (United States) |
+| Keyboard Layout | US |
+| Installation Method | Clean installation |
+| Installation Destination | Drive 0 |
+| Virtual Disk Capacity | 80 GB |
+
+Desktop Experience was selected to support both graphical and commend-line server administration.
+
+The Standard edition provides the functionality required for the planned Active Directory and DNS services without requiring Datacenter-specific capabilities.
+
+Windows Server Setup automatically created the necessary partitions on the virtual disk.
+
+
+### Installation Interruption
+
+The installation was left unattended for a period of time.
+
+Upon returning to the host computer, DC01 was observed in a powered-off state.
+
+The cause of this interruption was not established.
+
+DC01 was subsequently started without initiating another operating system installation.
+
+Windows Server successfully reached the Customize Settings interface, indicating that installation had progressed to the final configuration stage.
+
+
+### Post-Installation Performance Assessment
+
+Host resource utilization was measured after Windows Server installation and the initial Administrator login.
+
+| Metric | Initial VM Boot | Post-Installation |
+|---|---|---|
+| CPU Utilization | 5% | 4% |
+| Memory Utilization | 87% | 87% |
+| Memory in Use | 6.7 GB | 6.7 GB |
+| Available Memory | 1018 MB | 993 MB |
+| Compressed Memory | 88.9 MB | 1.3 GB |
+| Committed Memory | 8.2 GB | 8.1 GB |
+| Disk Utilization | 3% | 0% |
+
+The results demonstrated that the existing HP laptop could operate the installed Windows Server environment using 3072 MB of allocated guest memory.
+
+However, the increase in compressed memory indicated continued host memory pressure.
+
+Additional performance validation will be required after Active Directory Domain Services and DNS are installed.
+
+
+### Initial Server Service Health Assessment
+
+Server Manager displayed two service alerts following the initial Administrator login.
+
+| Service | Service Name | Status | Startup Type |
+|---|---|---|---|
+| Clipboard User Service | cbdhsvc_141197 | Stopped | Automatic (Delayed Start) |
+| Microsoft Edge Update Service | edgeupdate | Stopped | Automatic |
+
+Neither service is directly required for the planned Active Directory Domain Services or PowerShell automation functionality.
+
+The stopped service states were reviewed, and no immediate configuration changes were made.
+
+Operating system and browser update functionality will be reviewed separately.
+
+
+### Evidence Collection Limitation
+
+The following planned screenshots were not captured because the installation was left unattended:
+
+- 18-windows-server-installation-progress.png
+- 19-host-memory-during-installation.png
+
+The original screenshot numbering was retained to preserve documentation consistency.
+
+The successful installation was subsequently documented through the first Administrator login, Sever Manager accessibility, and post-installation performance measurements.
+
+No installation evidence was recreated or fabricated.
+
+
+### Project Impact
+
+The reduction in virtual machine memory represents a deviation from the original technical configuration.
+
+The project scope, functional requirements, business objectives, acceptance criteria, and intended deliverables remain unchanged.
+
+No additional hardware or software purchases were required.
+
+
+
+### Validation status
+
+| Validation Activity | Status|
+|---|---|
+| VirtualBox installation | Passed |
+| Windows Server ISO Download | Completed |
+| Virtual Machine Creation | Passed |
+| Virtual CPU Configuration | Passed |
+| Dynamic Storage Allocation | Passed |
+| Virtual Disk Capacity | Passed |
+| Host Memory Optimization | Improved |
+| Revised Memory Configuration | Passed |
+| Controlled Virtual Machine Startup | Passed |
+| Windows Server Installation | Passed |
+| Administrator Login | Passed |
+| Server Manager Accessibility | Passed |
+| Initial Service Alert Assessment | Completed |
+| Sustained Guest Performance | Pending |
+| Active Directory Configuration | Pending |
 
 
 ### Additional Implementation Cost
@@ -188,12 +517,204 @@ This decision reduces the potential for unexpected virtualization, networking, a
 $0 to date.
 
 
-### Nest Steps
+---
 
-- Download Windows Server 2022 Evaluation installation media.
-- Create the Windows Server virtual machine.
-- Configure virtual hardware and networking.
-- Install and validate the guest operating system.
+
+## November 27, 2026
+
+**SDLC Phase:** Development — Infrastructure Validation
+
+### Activities Completed
+
+- Investigated VirtualBox mouse capture behavior.
+- Reviewed critical Windows system events.
+- Identified an improper shutdown procedure.
+- Established appropriate virtual machine shutdown procedures.
+- Validated the installed operating system using PowerShell.
+- Reviewed remaining infrastructure risks.
+
+### Technical Challenge: Virtual Machine Mouse Capture
+
+During Windows Server administration, the mouse pointer did not consistently respond within the virtual machine display.
+
+VirtualBox mouse capture behavior was investigated using the configured Host Key and mouse capture notification.
+
+The configured Host Key was Right Ctrl.
+
+The mouse capture notification confirmed that VirtualBox was attempting to capture keyboard and mouse input for the guest operating system.
+
+No additional guest software or virtual hardware changes were performed as part of this investigation.
+
+The underlying cause and permanent resolution of the mouse behavior were not independently established.
+
+### Critical System Event Assessment
+
+Server Manager reported two critical system events.
+
+| Property | Event 1 | Event 2 |
+|---|---|---|
+| Event ID | 41 | 41 |
+| Severity | Critical | Critical |
+| Source | Microsoft-Windows-Kernel-Power | Microsoft-Windows-Kernel-Power |
+| Event Log | System | System |
+| Recorded Date | November 26, 2026 | November 27, 2026 |
+| Recorded Time | 9:01:11 PM | 12:17:32 AM |
+
+Kernel-Power Event ID 41 indicates that Windows detected a previous shutdown that did not complete normally.
+
+The first event may be associated with the interruption observed during installation. However, its root cause was not established.
+
+A manual shutdown performed while attempting to clear Server Manager alerts provided a plausible explanation for the second event.
+
+Neither event was conclusively attributed to insufficient memory, hardware failure, or an operating system defect.
+
+Historical event records were retained for troubleshooting and documentation purposes.
+
+### Corrective Procedure: Virtual Machine Shutdown
+
+Appropriate virtual machine shutdown procedures were established to reduce the risk of future unexpected shutdown events.
+
+| Shutdown Method | Intended Use |
+|---|---|
+| Windows Start Menu Shutdown | Preferred routine shutdown |
+| Windows Start Menu Restart | Preferred routine restart |
+| VirtualBox ACPI Shutdown | Graceful shutdown request |
+| VirtualBox Save State | Temporary suspension |
+| VirtualBox Power Off | Emergency use only |
+| VirtualBox Reset | Emergency use only |
+
+Routine server administration will use graceful operating system shutdown and restart procedures.
+
+Historical critical events will not be cleared solely to remove Server Manager warning indicators.
+
+### Command-Line Operating System Validation
+
+Windows PowerShell was launched with administrative privileges inside the Windows Server virtual machine.
+
+The following read-only command was executed to validate the installed operating system and virtual hardware:
+
+```powershell
+Get-ComputerInfo | Select-Object CsName,
+WindowsProductName, WindowsEditionId,
+WindowsInstallationType, WindowsVersion,
+OsBuildNumber, OsArchitecture,
+CsNumberOfLogicalProcessors, CsTotalPhysicalMemory
+```
+
+The Get-ComputerInfo cmdlet retrieved system information, while Select-Object restricted the output to the properties required for validation.
+
+### Operating System Validation Results
+
+| Property | Actual Result |
+|---|---|
+| Computer Name | WIN-4K3OIVN2H6O |
+| Windows Product Name | Windows Server 2022 Standard Evaluation |
+| Windows Edition ID | ServerStandardEval |
+| Windows Installation Type | Server |
+| Windows Version | 2009 |
+| OS Build Number | 20348 |
+| OS Architecture | 64-bit |
+| Logical Processors | 2 |
+| Total Physical Memory | 3220754432 bytes |
+
+The operating system build and product information confirmed that Windows Server 2022 Standard Evaluation was installed.
+
+The installation type and successful graphical desktop login confirmed that the Desktop Experience environment was available.
+
+The reported Windows version value of 2009 is an internal version identifier and does not represent the operating system release year.
+
+The reported physical memory was approximately 3 GiB, confirming that the guest operating system recognized the revised virtual memory allocation.
+
+The operating system retained its automatically generated hostname. Renaming the operating system to DC01 remains a pending configuration activity.
+
+### Current Infrastructure Configuration
+
+| Component | Actual Configuration |
+|---|---|
+| Physical Host | HP laptop |
+| Host Operating System | Windows 11 Home 25H2 |
+| Host Processor | Intel Core i3-1125G4 |
+| Host Physical Memory | 8 GB DDR4 |
+| Hypervisor | Oracle VirtualBox 7.2.22 |
+| Virtual Machine Name | DC01 |
+| Guest Operating System | Windows Server 2022 Standard Evaluation |
+| Installation Type | Desktop Experience |
+| Virtual CPUs | 2 |
+| Virtual Memory | 3072 MB |
+| Virtual Disk Capacity | 80 GB |
+| Disk Format | VDI |
+| Storage Allocation | Dynamic |
+| Current Network Mode | NAT |
+| Planned Server Roles | AD DS and DNS |
+
+### Implementation Deviations
+
+| Component | Original Plan | Actual Configuration | Justification |
+|---|---|---|---|
+| Virtualization Host | Apple MacBook Pro | HP laptop | Native x64 virtualization |
+| Virtual Machine Memory | 4096 MB | 3072 MB | Reduce host memory pressure |
+
+These changes affected the technical implementation environment but did not expand or reduce the project's functional scope.
+
+### Remaining Risks
+
+| Risk | Mitigation |
+|---|---|
+| Limited host physical memory | Monitor host and guest performance during server role deployment and automation testing. |
+| Increased memory compression | Assess responsiveness and resource utilization under representative workloads. |
+| Unexpected virtual machine shutdown | Use graceful shutdown procedures and review host power settings. |
+| Unresolved cause of initial shutdown | Monitor for recurring unexpected shutdown events. |
+| Mouse capture behavior | Monitor recurrence and evaluate Guest Additions if necessary. |
+| Temporary NAT networking | Establish and validate the intended lab network before Active Directory deployment. |
+| Credential exposure | Exclude passwords and sensitive information from version control. |
+
+### Current Validation Status
+
+| Validation Activity | Status |
+|---|---|
+| Virtualization Host Compatibility | Passed |
+| VirtualBox Installation | Passed |
+| Virtual Machine Provisioning | Passed |
+| Dynamic Virtual Storage | Passed |
+| Host Memory Optimization | Improved |
+| Revised Virtual Hardware Configuration | Passed |
+| Controlled Virtual Machine Startup | Passed |
+| Windows Server Installation | Passed |
+| Administrator Account Configuration | Passed |
+| Initial Administrator Login | Passed |
+| Server Manager Accessibility | Passed |
+| Post-Installation Performance Assessment | Completed |
+| Initial Service Alert Assessment | Completed |
+| Critical System Event Assessment | Reviewed |
+| Operating System Configuration Validation | Passed |
+| Sustained Operational Performance | Pending |
+| Host Power Management Review | Pending |
+| Server Hostname Configuration | Pending |
+| Lab Network Configuration | Pending |
+| Active Directory Domain Services | Pending |
+| DNS Configuration | Pending |
+| Organizational Unit Configuration | Pending |
+| PowerShell Automation Development | Pending |
+
+### Additional Implementation Cost
+
+$0 to date.
+
+### Next Steps
+
+- Update repository technical requirements.
+- Update the project README.
+- Organize and upload implementation evidence.
+- Review host power management settings.
+- Verify operating system update status.
+- Configure the Windows Server hostname.
+- Establish the intended isolated lab network.
+- Configure static IP addressing.
+- Install Active Directory Domain Services.
+- Configure DNS.
+- Promote the server to a domain controller.
+- Create departmental organizational units.
+- Validate the Active Directory environment.
 
 
 ---

@@ -439,7 +439,7 @@ The following resources document the project's technical requirements, implement
 | [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
 | [Infrastructure Setup Evidence](screenshots/01-infrastructure-setup/README.md) | Indexed collection of 31 screenshots documenting infrastructure provisioning, resource optimization, Windows Server deployment, system health assessment, host power management, and operational stability validation. |
-- [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/) Evidence documenting the desktop hardware transition, system specifications, virtualization availability, and subsequent infrastructure deployment and validation. |
+| [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/) Evidence documenting the desktop hardware transition, system specifications, virtualization availability, and subsequent infrastructure deployment and validation. |
 
 Historical implementation evidence is retained to demonstrate the project's development, infrastructure decisions, and configuration changes.
 

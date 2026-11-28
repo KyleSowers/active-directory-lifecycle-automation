@@ -6,24 +6,24 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 ![PowerShell](https://img.shields.io/badge/PowerShell-Automation-blue)
 ![Windows Server](https://img.shields.io/badge/Windows%20Server-2022-blue)
 ![Active Directory](https://img.shields.io/badge/Active%20Directory-AD%20DS-blue)
-![VirtualBox](https://img.shields.io/badge/VirtualBox-7.2.22-blue)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-blue)
 
-**Current Phase:** Infrastructure Deployment and Validation
+**Project Status:** In Development
 
-**Last Updated:** November 27, 2026
+**Current Phase:** Desktop Infrastructure Deployment and Validation
+
+**Last Updated:** November 28, 2026
 
 ## Project Highlights
 
 - Enterprise identity lifecycle management using Active Directory and PowerShell.
-- Windows Server infrastructure provisioning and virtualization.
+- Windows Server 2022 infrastructure provisioning and virtualization.
+- Isolated enterprise lab network configuration.
 - Command-line system administration and configuration validation.
-- Host resource optimization and technical troubleshooting.
-- Host power management configuration and command-line verification.
-- Windows system event log analysis and incident investigation.
-- Controlled virtual machine operational stability testing.
-- CSV-driven employee account automation (planned).
-- Quantitative performance and accuracy testing (planned).
-- Zero-dollar additional implementation budget.
+- Infrastructure resource planning and hardware transition management.
+- CSV-driven employee account provisioning and deactivation (Planned).
+- Automated account management validation and error handling (Planned).
+- Manual versus automated workflow performance analysis (Planned).
 
 
 ## Project Overview
@@ -129,44 +129,41 @@ These diagrams describe the planned solution rather than a completed production 
 
 | Component | Specification |
 |---|---|
-| Host | HP laptop |
-| Host Operating System | Windows 11 Home 25H2 |
-| Processor | Intel Core i3-1125G4 |
-| Processor Architecture | x64 |
-| Physical Cores | 4 |
-| Logical Processors | 8 |
-| Physical Memory | 8 GB DDR4 |
-| Memory Speed | 3200 MT/s |
-| Storage | 256 GB NVMe SSD |
+| System | Desktop Workstation |
+| Processor | Intel Core Ultra 5 225F |
+| Physical Cores | 10 |
+| Logical Processors | 10 |
+| Memory | 16 GB DDR5 |
+| Memory Speed | 5600 MT/s |
+| Storage | 1 TB NVMe SSD |
+| Operating System | Windows 11 Home |
 | Hardware Virtualization | Enabled |
 
 
 ### Virtual Environment
 
-| Component | Specification |
+| Component | Configuration |
 |---|---|
-| Hypervisor | Oracle VirtualBox 7.2.22 |
-| Virtual Machine Name | DC01 |
-| Guest Operating System | Windows Server 2022 Standard Evaluation |
+| Hypervisor | Oracle VirtualBox |
+| Virtual Machine | DC01 |
+| Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
-| OS Build | 20348 |
-| Virtual CPUs | 2 |
-| Virtual Memory | 3072 MB |
-| Virtual Storage | 80 GB |
-| Disk Format | VDI |
-| Storage Allocation | Dynamically allocated |
-| Current Network Mode | NAT |
-| Planned Server Roles | AD DS and DNS |
+| Virtual CPUs | 4 |
+| Virtual Memory | 6144 MB |
+| Virtual Disk | 100 GB Dynamic VDI |
+| Network Mode | Internal Network |
+| Network Name | CorpLab |
+| Static IPv4 Address | 192.168.50.10/24 |
+| Preferred DNS | 192.168.50.10 |
+| Active Directory Domain | corp.example.test |
 
-The virtual machine memory allocation was reduced from 4096 MB to 3072 MB following host resource assessments and performance troubleshooting.
+The project transitioned from an HP laptop to a desktop workstation acquired through a separately planned personal hardware upgrade.
 
-Windows Server installation and initial operation have been successfully validated using the revised configuration.
+The revised infrastructure configuration provides increased processing, memory, and storage capacity for continued project implementation.
 
-Host power management settings were subsequently optimized to reduce the risk of inactivity-related virtual machine interruptions.
+Virtual machine deployment and operational validation on the new host remain pending.
 
-A controlled operational stability assessment confirmed continued guest accessibility, an unchanged operating system boot time, and no new unexpected shutdown events within the queried validation window.
-
-The infrastructure has been accepted for continued server configuration. Sustained performance under Active Directory and automation workloads remains pending validation.
+Direct additional project implementation costs remain $0.
 
 
 ## Technologies
@@ -442,8 +439,9 @@ The following resources document the project's technical requirements, implement
 | [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
 | [Infrastructure Setup Evidence](screenshots/01-infrastructure-setup/README.md) | Indexed collection of 31 screenshots documenting infrastructure provisioning, resource optimization, Windows Server deployment, system health assessment, host power management, and operational stability validation. |
+- [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/) Evidence documenting the desktop hardware transition, system specifications, virtualization availability, and subsequent infrastructure deployment and validation. |
 
-Additional documentation and implementation evidence will be added as Active Directory deployment, PowerShell automation, and functional testing are completed.
+Historical implementation evidence is retained to demonstrate the project's development, infrastructure decisions, and configuration changes.
 
 
 ## Implementation Evidence

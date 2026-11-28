@@ -808,5 +808,135 @@ $0 to date.
 - Establish the organizational unit structure.
 
 
+---
+
+
+## November 28, 2026 — Desktop Infrastructure Transition
+
+### Implementation Activities
+
+- Transitioned project implementation to a newly available desktop computer.
+- Performed command-line hardware and operating system assessments.
+- Verified processor specifications and hardware virtualization availability.
+- Validated physical memory capacity and configuration.
+- Verified NVMe storage capacity and health.
+- Established a separate repository directory for desktop infrastructure evidence.
+
+### Implementation Deviation: Physical Virtualization Host
+
+The original HP laptop demonstrated limited resource availability while operating the Windows Server virtual machine.
+
+A desktop computer acquired as part of a separately planned personal hardware upgrade was selected for continued project implementation.
+
+The transition provides increased processing capacity, physical memory, and storage availability while maintaining compatibility with the original project architecture.
+
+### Hardware Configuration Comparison
+
+| Component | Previous Host | New Host |
+|---|---|---|
+| System Model | HP Laptop | GamingPC |
+| Processor | Intel Core i3-1125G4 | Intel Core Ultra 5 225F |
+| Architecture | x64 | x64 |
+| Physical Cores | 4 | 10 |
+| Logical Processors | 8 | 10 |
+| Physical Memory | 8 GB DDR4 | 16 GB DDR5 |
+| Memory Speed | 3200 MT/s | 5600 MT/s |
+| Memory Slots Used | 1 of 2 | 1 of 4 |
+| Storage Capacity | 256 GB | 1 TB |
+| Storage Technology | NVMe SSD | NVMe SSD |
+| Operating System | Windows 11 Home | Windows 11 Home |
+| Hardware Virtualization | Enabled | Enabled |
+
+### Hardware Capacity Improvements
+
+The transition provides the following hardware capacity improvements:
+
+- 150% increase in physical processor core count.
+- 100% increase in physical memory capacity.
+- Approximately 291% increase in storage capacity.
+
+These figures represent hardware capacity improvements rather than measured application or virtualization performance improvements.
+
+### Initial Desktop Resource Assessment
+
+| Metric | Observed Result |
+|---|---|
+| CPU Utilization | 4% |
+| Physical Memory Installed | 16 GB |
+| Physical Memory In Use | 6.8 GB |
+| Available Physical Memory | 8.9 GB |
+| Compressed Memory | 27.8 MB |
+| Available Storage | Approximately 937 GB |
+| Storage Health | Healthy |
+| Hardware Virtualization | Enabled |
+
+These measurements represent individual observations collected before virtual machine provisioning.
+
+### Proposed Virtual Machine Configuration
+
+| Component | Previous Configuration | Proposed Configuration |
+|---|---|---|
+| Virtual Machine Name | DC01 | DC01 |
+| Operating System | Windows Server 2022 Standard Evaluation | Windows Server 2022 Standard Evaluation |
+| Virtual CPUs | 2 | 4 |
+| Virtual Memory | 3072 MB | 6144 MB |
+| Virtual Disk Capacity | 80 GB | 100 GB |
+| Storage Allocation | Dynamic | Dynamic |
+| Network Mode | Internal Network | Internal Network |
+| Internal Network Name | CorpLab | CorpLab |
+| Planned Static IPv4 Address | 192.168.50.10 | 192.168.50.10 |
+| Planned Active Directory Domain | corp.example.test | corp.example.test |
+
+The proposed configuration remains subject to implementation and operational validation.
+
+### Project Budget Assessment
+
+The desktop computer was acquired as part of a separately planned personal hardware upgrade and was not purchased specifically for the capstone project.
+
+The newly available hardware will be utilized as an existing personal computing resource.
+
+No additional hardware or software was purchased specifically to fulfill the capstone requirements.
+
+Total direct additional project implementation cost remains $0.
+
+### Project Scope Assessment
+
+The physical host transition does not modify the original project objectives, functional requirements, nonfunctional requirements, or acceptance criteria.
+
+Previously collected implementation evidence will be retained to preserve the project's development history.
+
+### Supporting Evidence
+
+- [Desktop Hardware Validation](../screenshots/02-desktop-infrastructure/01-desktop-hardware-validation.png)
+- [Desktop CPU and Virtualization Validation](../screenshots/02-desktop-infrastructure/02-desktop-cpu-virtualization-validation.png)
+- [Desktop Memory Validation](../screenshots/02-desktop-infrastructure/03-desktop-memory-validation.png)
+
+### Current Validation Status
+
+| Validation Activity | Status |
+|---|---|
+| Desktop Hardware Identification | Passed |
+| Processor Specification Verification | Passed |
+| Physical Memory Verification | Passed |
+| Storage Capacity Verification | Passed |
+| Storage Health Verification | Passed |
+| Operating System Verification | Passed |
+| Hardware Virtualization Availability | Passed |
+| VirtualBox Installation | Pending |
+| Virtual Machine Provisioning | Pending |
+| Virtual Machine Operational Validation | Pending |
+
+### Next Steps
+
+- Update project requirements and configuration change history.
+- Update the main repository README.
+- Install Oracle VirtualBox.
+- Obtain Windows Server 2022 installation media.
+- Provision and configure the Windows Server virtual machine.
+- Validate infrastructure functionality.
+- Resume Active Directory deployment.
+
 
 ---
+
+

@@ -52,83 +52,99 @@ Nonfunctional requirements define how the solution should operate.
 
 ## 5. Technical Requirements
 
+
 ### 5.1 Host Environment
 
-| Component | Configuration |
+| **Component** | **Configuration** |
 |---|---|
-| Physical Host | HP Laptop |
-| Processor |  Intel Core i3-1125G4 |
+| Physical Host | Desktop Workstation |
+| System Model | GamingPC |
+| Processor | Intel Core Ultra 5 225F |
 | Processor Architecture | x64 |
-| Physical Cores | 4 |
-| Logical Processors | 8 |
-| Physical Memory | 8 GB DDR4 |
-| Memory Speed | 3200 MT/s |
-| Memory Form Factor | SODIMM |
-| Memory Slots Used | 1 of 2 |
-| Storage | 256 GB Samsung NVMe SSD |
-| Initial Available Storage | 147 GB |
-| Operating System | Windows 11 Home 25H2 |
+| Physical Cores | 10 |
+| Logical Processors | 10 |
+| Base Clock Speed | 3.30 GHz |
+| Physical Memory | 16 GB DDR5 |
+| Memory Speed | 5600 MT/s |
+| Memory Form Factor | DIMM |
+| Memory Slots Used | 1 of 4 |
+| Storage | 1 TB ADATA LEGEND 860 NVMe SSD |
+| Initial Available Storage | Approximately 937 GB |
+| Operating System | Windows 11 Home |
 | Hardware Virtualization | Enabled |
+
+The original HP laptop was replaced with a desktop computer acquired as part of a separately planned personal hardware upgrade.
+
+The desktop provides increased processing, memory, and storage capacity for continued virtualization and infrastructure development.
+
+Hardware specifications and virtualization availability have been verified through PowerShell and Windows Task Manager.
+
+Actual virtualization functionality and sustained workload performance remain pending validation on the new host.
 
 
 ### 5.2 Virtualization Platform
 
-| Component | Configuration |
+| **Component** | **Configuration** |
 |---|---|
 | Hypervisor | Oracle VirtualBox |
-| Version | 7.2.22 |
-| Revision | r175245 |
-| GUI Framework | Qt 6.8.0 |
+| Version | Pending installation |
+| Revision | Pending verification |
+| GUI Framework | Pending verification |
+| Installation Status | Pending |
 | Additional Software Cost | $0 |
+
+Oracle VirtualBox remains the selected virtualization platform.
+
+The previous installation was successfully validated on the HP laptop. A new installation will be performed and validated on the desktop workstation.
 
 
 ### 5.3 Virtual Machine Environment
 
-| Component | Configuration |
+| **Component** | **Planned Configuration** |
 |---|---|
 | Virtual Machine Name | DC01 |
-| Guest Hostname | Automatically generated; DC01 configuration pending |
+| Guest Hostname | DC01 |
 | Guest Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
 | Architecture | x64 |
-| OS Build | 20348 |
-| Virtual CPUs | 2 |
-| Virtual Memory | 3072 MB |
-| Virtual Disk Capacity | 80 GB |
+| OS Build | Pending validation |
+| Virtual CPUs | 4 |
+| Virtual Memory | 6144 MB |
+| Virtual Disk Capacity | 100 GB |
 | Virtual Disk Format | VDI |
 | Storage Allocation | Dynamically allocated |
 | Storage Controller | SATA |
 | Network Adapter | Intel PRO/1000 MT Desktop |
-| Current Network Mode | NAT |
+| Network Mode | Internal Network |
+| Internal Network Name | CorpLab |
 | Graphics Controller | VBoxSVGA |
 | Video Memory | 128 MB |
 | EFI | Disabled |
 | Shared Folders | None |
 
-The virtual machine memory allocation was reduced from 4096 MB to 3072 MB following host resource assessments.
+The revised virtual machine configuration increases allocated memory, virtual processor count, and storage capacity compared to the previous implementation.
 
-The revised configuration was validated through successful operating system installation, Administrator login, and PowerShell system information verification.
+The configuration is intended to reduce resource constraints and improve the development environment for Active Directory administration and PowerShell automation.
 
-A controlled operational stability assessment was completed following host power management adjustments.
+All proposed settings remain subject to implementation and validation on the new desktop host.
 
-The Windows Server virtual machine remained accessible, retained its original boot time during the observation period, and reported no new unexpected shutdown events within the queried validation window.
-
-The virtual machine is considered operationally acceptable for continued infrastructure configuration.
-
-Sustained performance under Active Directory and PowerShell automation workloads remains pending validation.
+Previous virtual machine configuration and validation results are retained in the implementation journal.
 
 
 ### 5.4 Required Server Roles and Administration Tools
 
-| Component | Purpose | Status |
+| **Component** | **Purpose** | **Status** |
 |---|---|---|
-| Windows Server 2022 | Server operating system | Installed |
-| Server Manager | Graphical server administration | Available |
-| Windows PowerShell | Command-line administration and automation | Available |
+| Windows Server 2022 | Server operating system | Pending deployment |
+| Server Manager | Graphical server administration | Pending validation |
+| Windows PowerShell | Command-line administration and automation | Pending guest validation |
 | Active Directory Domain Services | Centralized identity and account management | Pending |
 | Domain Name System (DNS) | Active Directory name resolution | Pending |
 | Active Directory PowerShell Module | Programmatic Active Directory administration | Pending |
 | Active Directory Users and Computers | Graphical directory administration and manual testing | Pending |
+| VirtualBox Guest Additions | Virtual machine integration and usability | Pending |
+| Visual Studio Code | PowerShell script development | Pending |
+| Git | Local repository version control | Pending |
 
 
 ### 5.5 Required Active Directory Configuration
@@ -156,9 +172,22 @@ The Active Directory environment must support the following:
 - External network access must be limited to legitimate lab requirements, such as operating system updates.
 - Network configuration must be documented and validated before automation testing.
 
-The virtual machine currently uses VirtualBox NAT networking. 
+The previous virtual machine was configured to use the VirtualBox Internal Network named CorpLab.
 
-The final lab network configuration remains pending implementation and validation.
+The same isolated network architecture will be implemented on the new desktop environment.
+
+| **Network Component** | **Planned Configuration** |
+|---|---|
+| Internal Network Name | CorpLab |
+| Network Address | 192.168.50.0/24 |
+| Domain Controller IPv4 Address | 192.168.50.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | None |
+| Preferred DNS Server | 192.168.50.10 |
+| Active Directory Domain | corp.example.test |
+| NetBIOS Domain Name | CORP |
+
+Network configuration and isolation remain pending implementation and validation on the new desktop host.
 
 
 ## 6. Project Scope
@@ -204,51 +233,27 @@ The final lab network configuration remains pending implementation and validatio
 
 ### Identified Infrastructure Limitations
 
-Host memory assessments identified limited physical memory availability while operating Windows Server within VirtualBox.
+The original HP laptop demonstrated limited physical memory availability and performance constraints while operating Windows Server within VirtualBox.
 
-Following resource optimization, the virtual machine memory allocation was reduced from 4096 MB to 3072 MB.
+A desktop computer with increased processing, memory, and storage capacity was subsequently selected for continued implementation.
 
-Post-installation host memory utilization was approximately 87%, with approximately 993 MB of available physical memory.
+The new desktop provides 16 GB of physical memory, ten processor cores, and a 1 TB NVMe SSD.
 
-Increased memory compression was also observed.
+Initial hardware assessments identified approximately 8.9 GB of available physical memory before virtual machine provisioning.
 
-Host and guest resource utilization will continue to be monitored during Active Directory deployment and automation testing.
+The revised virtual machine configuration will initially allocate 6144 MB of memory and four virtual CPUs.
 
-Additional hardware purchases have been deferred to maintain the zero-dollar implementation budget.
+Sustained infrastructure performance remains pending validation.
 
-Two historical Kernel-Power Event ID 41 entries and an Event ID 6008 entry were identified during the initial server health assessment. These events indicate previous unexpected shutdowns but do not establish the underlying cause.
+Historical infrastructure limitations, troubleshooting activities, and corrective actions are retained in the implementation journal.
 
-Graceful operating system shutdown and restart procedures will be used during routine administration. Historical system events will be retained, and the environment will be monitored for recurring unexpected shutdowns.
+### Project Budget Classification
 
+The desktop computer was acquired as part of a separately planned personal hardware upgrade rather than a purchase specifically required by the capstone project.
 
-### Host Power Management
+The desktop will be utilized as an available personal computing resource.
 
-The physical host was configured to enter sleep after 10 minutes of inactivity while connected to AC power.
-
-Host power management settings and supported sleep states were investigated using Windows Settings, PowerShell, and Windows system event logs.
-
-The investigation identified Modern Standby activity within the host operating system.
-
-The following configuration changes were implemented:
-
-- Changed the plugged-in power mode from Best Power Efficiency to Balanced.
-- Disabled automatic sleep while connected to AC power.
-- Retained the 10-minute display timeout while connected to AC power.
-- Retained existing battery-powered sleep and display settings.
-
-The revised power configuration was independently verified using the Windows powercfg command-line utility.
-
-A controlled virtual machine stability assessment confirmed that the guest operating system remained accessible and retained its original boot time throughout the observation period.
-
-No new guest Event ID 41 or Event ID 6008 entries were identified within the queried validation window.
-
-Subsequent host event log review identified additional Modern Standby activity. However, no corresponding guest interruption was established.
-
-The infrastructure was accepted for continued project implementation. The underlying cause of the original unexpected shutdown remains unconfirmed.
-
-Host power management and resource utilization will continue to be monitored during subsequent implementation activities.
-
-Supporting evidence and detailed troubleshooting activities are documented in the implementation journal.
+Total direct additional project implementation costs remain $0.
 
 
 ## 8. Project Deliverables
@@ -325,7 +330,7 @@ Actual results will be compared against the established acceptance criteria to d
 
 ## 10. Requirements Status
 
-**Last Updated:** November 27, 2026
+**Last Updated:** November 28, 2026
 
 
 ### 10.1 Status Definitions
@@ -383,29 +388,26 @@ Actual results will be compared against the established acceptance criteria to d
 
 | **Validation Activity** | **Status** |
 |---|---|
+| Desktop Hardware Identification | Passed |
 | Host Processor Compatibility | Passed |
 | Hardware Virtualization Availability | Passed |
-| VirtualBox Installation | Passed |
-| Virtual Machine Creation | Passed |
-| Dynamic Virtual Disk Allocation | Passed |
-| Virtual Disk Capacity | Passed |
-| Host Memory Optimization | Passed |
-| Revised Virtual Memory Configuration | Passed |
-| Virtual CPU Configuration | Passed |
-| Controlled Virtual Machine Startup | Passed |
-| Windows Server Installation | Passed |
-| Administrator Login | Passed |
-| Server Manager Accessibility | Passed |
-| PowerShell Availability | Passed |
-| Operating System Configuration Validation | Passed |
-| Initial Service Health Assessment | Passed |
-| Critical System Event Investigation | In Progress |
-| Host Power Management Review | Passed |
-| Host Power Configuration Validation | Passed |
-| Controlled Guest Stability Assessment | Passed |
-| Unexpected Shutdown Event Validation | Passed |
-| Operating System Update Verification | Pending |
-| Sustained Guest Performance | Pending |
+| Physical Memory Verification | Passed |
+| Storage Capacity Verification | Passed |
+| Storage Health Verification | Passed |
+| Host Operating System Verification | Passed |
+| VirtualBox Installation | Pending |
+| Virtual Machine Creation | Pending |
+| Dynamic Virtual Disk Allocation | Pending |
+| Virtual Disk Capacity | Pending |
+| Virtual Memory Configuration | Pending |
+| Virtual CPU Configuration | Pending |
+| Virtual Machine Startup | Pending |
+| Windows Server Installation | Pending |
+| Administrator Login | Pending |
+| Server Manager Accessibility | Pending |
+| PowerShell Availability | Pending |
+| Operating System Configuration Validation | Pending |
+| Guest Additions Installation | Pending |
 | Server Hostname Configuration | Pending |
 | Isolated Lab Network Configuration | Pending |
 | Static IP Configuration | Pending |
@@ -413,12 +415,11 @@ Actual results will be compared against the established acceptance criteria to d
 | DNS Configuration | Pending |
 | Organizational Unit Configuration | Pending |
 | Active Directory PowerShell Module Validation | Pending |
+| Sustained Guest Performance | Pending |
 
-The initial infrastructure stability assessment satisfied the operational requirements necessary to proceed with server configuration.
+Infrastructure validation statuses reflect the current desktop implementation environment.
 
-Historical unexpected shutdown events remain documented. Their underlying cause has not been conclusively established, and recurrence will be monitored.
-
-Successful initial infrastructure validation does not establish performance or reliability under the planned Active Directory and automation workloads. These conditions will be evaluated during subsequent implementation and testing activities.
+Previously completed infrastructure validation activities on the HP laptop are retained in the implementation journal and supporting evidence directory.
 
 
 ### 10.6 Deliverable Status

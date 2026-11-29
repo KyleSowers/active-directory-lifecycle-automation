@@ -6,7 +6,7 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 ![PowerShell](https://img.shields.io/badge/PowerShell-Automation-blue)
 ![Windows Server](https://img.shields.io/badge/Windows%20Server-2022-blue)
 ![Active Directory](https://img.shields.io/badge/Active%20Directory-AD%20DS-blue)
-![VirtualBox](https://img.shields.io/badge/VirtualBox-blue)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-7.2.22-blue)
 
 **Project Status:** In Development
 

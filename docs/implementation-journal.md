@@ -940,3 +940,284 @@ Previously collected implementation evidence will be retained to preserve the pr
 ---
 
 
+## November 28, 2026 — Desktop Infrastructure Deployment and Active Directory Implementation
+
+### Implementation Objectives
+
+- Deploy Windows Server 2022 on the desktop virtualization host.
+- Implement the revised virtual machine resource configuration.
+- Establish an isolated enterprise lab network.
+- Deploy Active Directory Domain Services and DNS.
+- Validate domain controller functionality.
+- Establish departmental organizational units for employee lifecycle automation.
+
+### Virtualization Platform Installation
+
+Oracle VirtualBox was successfully installed on the desktop workstation.
+
+The installation was verified using the VBoxManage command-line administration utility.
+
+| Component | Verified Configuration |
+|---|---|
+| Hypervisor | Oracle VirtualBox |
+| Version | 7.2.22 |
+| Revision | r175245 |
+| Command-Line Administration | Operational |
+| Installation Cost | $0 |
+
+### Virtual Machine Provisioning
+
+A new virtual machine named DC01 was provisioned using the revised hardware allocation established during the desktop infrastructure transition.
+
+| Component | Implemented Configuration |
+|---|---|
+| Virtual Machine | DC01 |
+| Virtual CPUs | 4 |
+| Virtual Memory | 6144 MB |
+| Virtual Disk Capacity | 100 GB |
+| Virtual Disk Format | VDI |
+| Storage Allocation | Dynamic |
+| Initial Virtual Disk Usage | 2 MB |
+| Storage Controller | SATA |
+| Graphics Controller | VBoxSVGA |
+| Video Memory | 128 MB |
+| EFI | Disabled |
+| Shared Folders | None |
+
+Virtual disk capacity, storage format, and dynamic allocation were verified using VBoxManage.
+
+The revised virtual machine configuration was successfully implemented without requiring additional host resource optimization.
+
+### Windows Server Deployment
+
+Windows Server 2022 Standard Evaluation with Desktop Experience was successfully installed and validated.
+
+| Component | Verified Result |
+|---|---|
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Edition Identifier | ServerStandardEval |
+| Installation Type | Server |
+| OS Build | 20348 |
+| Architecture | 64-bit |
+| Logical Processors | 4 |
+| Physical Memory | 6 GB |
+| Administrator Login | Successful |
+| Server Manager | Operational |
+| Windows PowerShell | Operational |
+
+### Guest Integration
+
+VirtualBox Guest Additions were installed to improve interaction between the physical host and virtual machine.
+
+Host-to-guest clipboard sharing was enabled and successfully verified through direct operational testing.
+
+Shared folders remained disabled.
+
+This configuration facilitates PowerShell command execution and script development without requiring direct network connectivity between the physical host and guest operating system.
+
+### Server Hostname Configuration
+
+The automatically generated Windows Server hostname was changed to DC01 using PowerShell.
+
+The server was restarted, and the hostname change was successfully validated.
+
+### Isolated Network Implementation
+
+The virtual machine network adapter was transitioned from temporary NAT networking to an isolated VirtualBox Internal Network.
+
+| Component | Implemented Configuration |
+|---|---|
+| Network Mode | Internal Network |
+| Network Name | CorpLab |
+| Network Adapter | Intel PRO/1000 MT Desktop |
+| Network Address | 192.168.50.0/24 |
+| Static IPv4 Address | 192.168.50.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | None |
+| Preferred DNS Server | 192.168.50.10 |
+| IPv4 DHCP | Disabled |
+| Promiscuous Mode | Deny |
+| Virtual Cable | Connected |
+
+The static IPv4 address and DNS client configuration were implemented using PowerShell.
+
+Network configuration was validated using Windows networking administration commands.
+
+The internal network configuration separates the lab environment from the physical network and external internet connectivity.
+
+### Active Directory Domain Services Installation
+
+The Active Directory Domain Services server role was installed using PowerShell.
+
+Associated management tools were included to support both graphical and command-line administration.
+
+| Component | Installation Result |
+|---|---|
+| Active Directory Domain Services | Installed |
+| Active Directory PowerShell Module | Installed |
+| AD DS Administration Tools | Installed |
+| Installation Success | True |
+| Restart Required for Role Installation | No |
+
+### Active Directory Forest and Domain Deployment
+
+DC01 was promoted to the first domain controller in a newly established Active Directory forest using PowerShell.
+
+The deployment included installation and configuration of the DNS Server role.
+
+| Component | Verified Configuration |
+|---|---|
+| Forest Root Domain | corp.example.test |
+| NetBIOS Domain Name | CORP |
+| Domain Controller | DC01 |
+| Fully Qualified Domain Name | DC01.corp.example.test |
+| Domain Controller IPv4 Address | 192.168.50.10 |
+| Forest Functional Level | Windows Server 2016 |
+| Domain Functional Level | Windows Server 2016 |
+| Global Catalog | Enabled |
+| Read-Only Domain Controller | No |
+| PDC Emulator | DC01.corp.example.test |
+| Domain Distinguished Name | DC=corp,DC=example,DC=test |
+
+Following promotion and restart, authentication using the CORP Administrator account was successful.
+
+The Active Directory forest, domain, and domain controller configuration were verified using the Active Directory PowerShell module.
+
+Recovery credentials were excluded from project documentation and repository evidence.
+
+### DNS Server Implementation and Validation
+
+The DNS Server role was successfully installed and configured during domain controller promotion.
+
+| Validation Activity | Observed Result |
+|---|---|
+| DNS Server Role | Installed |
+| DNS Service | Running |
+| Service Startup Type | Automatic |
+| Primary Domain Zone | corp.example.test |
+| Domain Controller Zone | _msdcs.corp.example.test |
+| Active Directory Integration | Enabled |
+| Domain Controller Hostname Resolution | 192.168.50.10 |
+| LDAP Service Discovery | Successful |
+| LDAP Service Target | dc01.corp.example.test |
+| LDAP Service Port | 389 |
+
+DNS hostname resolution and LDAP service discovery were successfully validated using PowerShell.
+
+### Domain Controller Health Assessment
+
+Essential domain controller services were verified before organizational unit creation.
+
+| Service | Status | Startup Type |
+|---|---|---|
+| Active Directory Domain Services | Running | Automatic |
+| DNS Server | Running | Automatic |
+| Netlogon | Running | Automatic |
+| Kerberos Key Distribution Center | Running | Automatic |
+| Active Directory Web Services | Running | Automatic |
+| DFS Replication | Running | Automatic |
+
+The SYSVOL and NETLOGON network shares were successfully verified.
+
+Targeted domain controller diagnostics were performed using the native dcdiag utility.
+
+| Diagnostic Test | Result |
+|---|---|
+| Connectivity | Passed |
+| Advertising | Passed |
+| Services | Passed |
+| SysVolCheck | Passed |
+| NetLogons | Passed |
+
+No failures were observed during the targeted diagnostic assessment.
+
+### Departmental Organizational Unit Implementation
+
+Three departmental organizational units were created using PowerShell to support the fictional organization's employee account structure.
+
+| Organizational Unit | Distinguished Name | Accidental Deletion Protection |
+|---|---|---|
+| IT | OU=IT,DC=corp,DC=example,DC=test | Enabled |
+| HR | OU=HR,DC=corp,DC=example,DC=test | Enabled |
+| Sales | OU=Sales,DC=corp,DC=example,DC=test | Enabled |
+
+All three departmental organizational units were successfully verified using PowerShell and Active Directory Users and Computers.
+
+The departmental distinguished names will be used by the onboarding automation to determine employee account placement.
+
+### Infrastructure Acceptance Assessment
+
+| Acceptance Activity | Result |
+|---|---|
+| Virtualization Platform Operational | Passed |
+| Virtual Machine Configuration | Passed |
+| Windows Server Installation | Passed |
+| Guest Integration | Passed |
+| Server Hostname Configuration | Passed |
+| Isolated Network Configuration | Passed |
+| Static IPv4 Configuration | Passed |
+| Active Directory Deployment | Passed |
+| DNS Functionality | Passed |
+| Targeted Domain Controller Diagnostics | Passed |
+| Departmental Organizational Unit Creation | Passed |
+| PowerShell Administration | Passed |
+| Graphical Active Directory Administration | Passed |
+
+The infrastructure satisfies the targeted functional prerequisites for employee lifecycle automation development.
+
+Long-term infrastructure stability has not been formally evaluated.
+
+Employee account automation, processing time improvements, and account management accuracy remain pending implementation and testing.
+
+### Technical Competencies Demonstrated
+
+- Virtualization platform installation and administration.
+- Virtual machine resource allocation.
+- Dynamic virtual storage provisioning.
+- Windows Server installation and configuration.
+- PowerShell-based system administration.
+- Isolated virtual network configuration.
+- Static IPv4 and DNS client configuration.
+- Active Directory forest and domain deployment.
+- Domain controller promotion.
+- DNS administration and service discovery.
+- Domain controller diagnostic testing.
+- Organizational unit administration.
+- Technical documentation and configuration validation.
+
+### Project Scope and Budget Assessment
+
+The desktop infrastructure deployment maintained the original project objectives, functional requirements, nonfunctional requirements, and acceptance criteria.
+
+No additional software licenses or project-specific hardware purchases were required.
+
+Total direct additional project implementation cost remains $0.
+
+### Supporting Evidence
+
+Implementation evidence is maintained in the desktop infrastructure evidence directory.
+
+[Desktop Infrastructure Evidence Index](../screenshots/02-desktop-infrastructure/README.md)
+
+Screenshots 04 through 17 document the completed virtualization, operating system, networking, Active Directory, DNS, diagnostic, and organizational unit implementation activities.
+
+### Implementation Status
+
+Infrastructure deployment and targeted functional validation are complete.
+
+The environment is ready for the development and evaluation of automated employee onboarding and offboarding workflows.
+
+### Next Steps
+
+- Complete infrastructure documentation updates.
+- Establish the PowerShell development environment.
+- Define the fictional employee dataset and CSV structure.
+- Establish manual onboarding and offboarding baseline procedures.
+- Develop employee onboarding automation.
+- Develop employee offboarding automation.
+- Implement input validation and error handling.
+- Perform functional and performance testing.
+- Evaluate results against project acceptance criteria.
+
+
+---

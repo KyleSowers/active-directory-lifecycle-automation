@@ -7,6 +7,8 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 ![Windows Server](https://img.shields.io/badge/Windows%20Server-2022-blue)
 ![Active Directory](https://img.shields.io/badge/Active%20Directory-AD%20DS-blue)
 ![VirtualBox](https://img.shields.io/badge/VirtualBox-7.2.22-blue)
+![Git](https://img.shields.io/badge/Git-2.56.1-orange)
+![VS Code](https://img.shields.io/badge/Editor-VS%20Code-blue)
 
 **Project Status:** In Development
 
@@ -16,7 +18,11 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 
 **Infrastructure Functional Validation:** Passed
 
-**Last Updated:** November 28, 2026
+**Development Environment:** Complete
+
+**Standard Employee Dataset Validation:** Passed
+
+**Last Updated:** November 29, 2026
 
 ---
 
@@ -31,6 +37,9 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 - Departmental organizational unit implementation.
 - Domain controller health assessment and diagnostic testing.
 - Infrastructure resource planning and hardware transition management.
+- Local PowerShell development environment and Git repository configuration.
+- Six fictional CSV datasets and PowerShell-based data integrity validation.
+- Comparable manual and automated benchmark datasets.
 - CSV-driven employee account provisioning and deactivation (Planned).
 - Automated account management validation and error handling (Planned).
 - Manual versus automated workflow performance analysis (Planned).
@@ -45,7 +54,7 @@ The solution is designed to reduce repetitive administrative tasks, improve acco
 
 The project encompasses infrastructure provisioning, Windows Server administration, Active Directory configuration, PowerShell automation, performance testing, troubleshooting, and technical documentation.
 
-The underlying Active Directory infrastructure has been successfully deployed and functionally validated. Employee lifecycle automation development and performance evaluation represent the next implementation milestones.
+The underlying Active Directory infrastructure has been successfully deployed and functionally validated. The development environment and employee datasets are complete. Manual benchmarking, script development, and performance evaluation represent the next implementation milestones.
 
 ---
 
@@ -91,7 +100,7 @@ flowchart TD
     D["Active Directory Domain Services<br/>corp.example.test"]
     E["Active Directory-Integrated DNS"]
     F["PowerShell Automation<br/>Planned"]
-    G["Employee CSV Data<br/>Planned"]
+    G["Employee CSV Data<br/>Prepared and Validated"]
     H["IT Organizational Unit"]
     I["HR Organizational Unit"]
     J["Sales Organizational Unit"]
@@ -114,13 +123,13 @@ flowchart TD
     classDef implemented fill:#dcfce7,stroke:#15803d,color:#14532d
     classDef planned fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-dasharray:5 5
 
-    class A,B,N,C,D,E,H,I,J implemented
-    class F,G,K planned
+    class A,B,N,C,D,E,H,I,J,G implemented
+    class F,K planned
 ```
 
 **Diagram Legend**
 
-- Green: Implemented and validated infrastructure.
+- Green: Implemented and validated infrastructure or prepared standard input data.
 - Yellow: Planned automation components.
 
 The architecture diagram represents the intended complete solution. Infrastructure components are operational, while employee lifecycle automation components remain under development.
@@ -281,11 +290,67 @@ Direct additional project implementation costs remain $0.
 | Active Directory Users and Computers | Graphical directory administration |
 | DNS | Active Directory name resolution and service discovery |
 | DCDiag | Domain controller diagnostic testing |
-| CSV | Structured employee account information (Planned) |
+| CSV | Structured employee account information and test datasets |
+| Visual Studio Code | PowerShell development and documentation |
+| Microsoft PowerShell Extension 2025.4.0 | PowerShell development support |
+| Git for Windows 2.56.1.windows.1 | Local version control |
+| Git Credential Manager | GitHub authentication |
 | Git and GitHub | Version control and technical documentation |
 | Windows Task Manager | Resource monitoring and performance assessment |
 | Server Manager | Server administration and health monitoring |
 | Windows Event Viewer | System event analysis and troubleshooting |
+
+---
+
+## Development Environment
+
+| Component | Configuration |
+|---|---|
+| Host | Windows 11 Home |
+| Editor | Visual Studio Code |
+| PowerShell Extension | 2025.4.0 |
+| Windows PowerShell | 5.1.26100.9818 (Desktop) |
+| Git | 2.56.1.windows.1 |
+| Default Branch | main |
+| Remote Transport | HTTPS |
+| Repository Clone and Initial Synchronization | Passed |
+| GitHub Push Validation | Pending |
+
+Windows PowerShell 5.1 is the script compatibility target. Execution compatibility on DC01 remains pending testing.
+
+## Employee Test Datasets
+
+| Dataset | Records | Purpose |
+|---|---:|---|
+| employees-onboarding.csv | 9 | Automated onboarding |
+| employees-offboarding.csv | 9 | Automated offboarding |
+| employees-manual-baseline.csv | 9 | Manual onboarding benchmark |
+| employees-manual-offboarding.csv | 9 | Manual offboarding benchmark |
+| employees-onboarding-errors.csv | 5 | Onboarding error handling |
+| employees-offboarding-errors.csv | 5 | Offboarding error handling |
+| **Total** | **46** | **Lifecycle test requests** |
+
+### Standard Dataset Validation
+
+| Validation | Actual | Status |
+|---|---:|---|
+| Standard employee records | 18 | Passed |
+| Unique employee IDs | 18 | Passed |
+| Unique usernames | 18 | Passed |
+| IT employees | 6 | Passed |
+| HR employees | 6 | Passed |
+| Sales employees | 6 | Passed |
+| Standard offboarding requests | 18 | Passed |
+| Automated matching records | 9 | Passed |
+| Manual matching records | 9 | Passed |
+| Invalid departments | 0 | Passed |
+| Incomplete employee records | 0 | Passed |
+
+Manual and automated datasets each contain nine employees with equivalent attribute requirements and three employees per department. Distinct identifiers prevent account conflicts. Intentionally invalid records are maintained separately. An initial username mismatch was corrected and the offboarding matching validation passed on retest.
+
+No passwords are stored in the datasets. Dataset validation does not establish account provisioning, deactivation, error-handling functionality, or performance improvement.
+
+[Dataset documentation](data/README.md) | [Dataset inventory evidence](screenshots/03-automation-development/01-employee-dataset-inventory.png) | [Dataset integrity evidence](screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
 
 ---
 
@@ -378,9 +443,14 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 
 ### Automation Development
 
-- [ ] Establish the PowerShell development environment.
-- [ ] Create fictional employee CSV datasets.
-- [ ] Define employee account configuration standards.
+- [x] Establish the PowerShell development environment.
+- [x] Configure Git and clone the GitHub repository.
+- [x] Establish local project directory structure.
+- [x] Create fictional employee CSV datasets.
+- [x] Define employee account configuration standards.
+- [x] Validate standard employee dataset integrity.
+- [x] Prepare equivalent benchmark datasets and error-handling scenarios.
+- [ ] Validate GitHub push functionality.
 - [ ] Develop employee onboarding script.
 - [ ] Develop employee offboarding script.
 - [ ] Implement input validation.
@@ -624,6 +694,8 @@ Infrastructure validation does not constitute successful completion of the emplo
 ### Project Security Requirements
 
 - Use fictional employee information.
+- Keep passwords out of CSV datasets.
+- Verify employee identity before offboarding.
 - Exclude production systems and organizational data.
 - Do not store credentials in the repository.
 - Implement controlled employee account creation and deactivation.
@@ -689,6 +761,16 @@ A final repository security review remains pending.
 - Configuration change tracking.
 - GitHub repository management.
 - Version control through GitHub commits.
+- Local Git configuration and repository cloning.
+
+#### PowerShell Development and Data Validation
+
+- Visual Studio Code and PowerShell extension configuration.
+- CSV import and PowerShell object processing.
+- Employee identifier and username uniqueness validation.
+- Departmental distribution and required field validation.
+- Employee identity matching.
+- Benchmark dataset and error-handling test design.
 
 ### Planned Through Remaining Implementation
 
@@ -715,19 +797,22 @@ The following resources document the project's technical requirements, implement
 | [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, configuration history, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
 | [Original Infrastructure Evidence](screenshots/01-infrastructure-setup/README.md) | Historical HP laptop infrastructure provisioning, resource optimization, Windows Server deployment, troubleshooting, and operational stability evidence. |
+| [Employee Test Datasets](data/README.md) | CSV schemas, benchmark design, error scenarios, and data integrity results. |
+| [Automation Development Evidence](screenshots/03-automation-development/README.md) | Development environment and dataset validation evidence. |
 | [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/README.md) | Desktop hardware assessment, virtualization deployment, Windows Server configuration, networking, Active Directory, DNS, and infrastructure validation evidence. |
 
 Historical implementation evidence is retained to demonstrate the project's development, infrastructure decisions, and configuration changes.
 
 ### Implementation Evidence
 
-A total of 48 screenshots have been captured and uploaded across the original and desktop infrastructure evidence directories.
+A total of 50 screenshots have been captured across the infrastructure and automation development evidence collections. The two new dataset screenshots are prepared for the next repository commit.
 
 | Evidence Collection | Screenshots |
 |---|---|
 | Original Infrastructure Setup | 31 |
 | Desktop Infrastructure Deployment | 17 |
-| **Total** | **48** |
+| Automation Development | 2 |
+| **Total** | **50** |
 
 #### Original Infrastructure Evidence
 
@@ -764,9 +849,14 @@ Original screenshot numbering preserves the implementation sequence. Screenshots
 - Departmental organizational unit creation.
 - Graphical Active Directory structure verification.
 
+#### Automation Development Evidence
+
+- Employee dataset inventory and record counts.
+- Consolidated employee dataset integrity validation.
+
 Sensitive information review and appropriate redaction are incorporated into the evidence preparation process.
 
-Additional architecture diagrams, automation scripts, sample datasets, and testing documentation will be added throughout implementation.
+Additional architecture diagrams, automation scripts, and testing documentation will be added throughout implementation.
 
 ---
 
@@ -779,6 +869,8 @@ Additional architecture diagrams, automation scripts, sample datasets, and testi
 | Windows Server Evaluation | $0 |
 | Windows PowerShell | $0 |
 | GitHub Repository | $0 |
+| Visual Studio Code and PowerShell Extension | $0 |
+| Git for Windows | $0 |
 | Project-Specific Hardware Purchases | $0 |
 | **Total Additional Implementation Cost** | **$0** |
 
@@ -804,13 +896,18 @@ The project currently remains within its original zero-dollar additional impleme
 - Targeted domain controller health diagnostics.
 - Departmental organizational unit implementation.
 - Infrastructure documentation and evidence collection.
+- PowerShell development environment configuration.
+- Git installation, configuration, and repository cloning.
+- Six fictional employee datasets and standard data integrity validation.
+- Manual and automated benchmark dataset preparation.
+- Error-handling test scenario preparation.
 
 The infrastructure satisfies the targeted functional prerequisites for employee lifecycle automation development.
 
 ### Next Implementation Activities
 
-1. Establish the PowerShell development environment.
-2. Define fictional employee account data and CSV structure.
+1. Review, commit, and push the development checkpoint.
+2. Establish consistent benchmarking procedures and timing boundaries.
 3. Establish manual employee onboarding and offboarding performance baselines.
 4. Develop the employee onboarding PowerShell script.
 5. Develop the employee offboarding PowerShell script.

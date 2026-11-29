@@ -133,7 +133,7 @@ Windows Server installation, virtual hardware configuration, dynamic storage all
 Historical HP laptop configuration and infrastructure limitations are retained in the implementation journal and original infrastructure evidence directory.
 
 
-### 5.4 Required Server Roles
+### 5.4 Required Server Roles and Administration Tools
 
 | Component | Purpose | Implementation Status |
 |---|---|---|
@@ -144,6 +144,12 @@ Historical HP laptop configuration and infrastructure limitations are retained i
 | DNS Server | Domain name resolution and service discovery | Installed and Validated |
 | Active Directory PowerShell Module | Programmatic Active Directory administration | Installed and Validated |
 | Active Directory Users and Computers | Graphical directory administration | Installed and Validated |
+| Visual Studio Code | PowerShell script development and documentation | Installed and Validated |
+| Microsoft PowerShell Extension | PowerShell development support | Installed - Version 2025.4.0 |
+| Windows PowerShell 5.1 | Script development and execution | Installed and Validated |
+| Git for Windows | Local source control | Installed - Version 2.56.1.windows.1 |
+| GitHub | Remote source control and project documentation | Repository Access Validated |
+| Git Credential Manager | Secure GitHub authentication | Configured |
 
 
 ### 5.5 Required Active Directory Configuration
@@ -225,6 +231,66 @@ The implemented network configuration satisfies the technical network prerequisi
 - [Isolated Network Configuration](../screenshots/02-desktop-infrastructure/10-desktop-isolated-network-configuration.png)
 - [Static IP and DNS Validation](../screenshots/02-desktop-infrastructure/11-desktop-static-ip-and-dns-validation.png)
 - [DNS Server Validation](../screenshots/02-desktop-infrastructure/14-desktop-dns-server-validation.png)
+
+
+### 5.7 Employee Dataset Requirements
+
+Employee lifecycle requests must be supplied through structured CSV files containing fictional employee information.
+
+#### Onboarding Dataset Requirements
+
+| Field | Required | Purpose |
+|---|---|---|
+| EmployeeID | Yes | Unique employee identification |
+| FirstName | Yes | Employee first name |
+| LastName | Yes | Employee last name |
+| Username | Yes | Active Directory account identification |
+| Department | Yes | Departmental organizational unit assignment |
+| JobTitle | Yes | Employee position |
+
+#### Offboarding Dataset Requirements
+
+| Field | Required | Purpose |
+|---|---|---|
+| EmployeeID | Yes | Employee identity verification |
+| Username | Yes | Active Directory account lookup |
+| Reason | Yes | Account deactivation documentation |
+
+#### Dataset Validation Requirements
+
+- Standard employee identifiers must be unique.
+- Standard employee usernames must be unique.
+- Required employee attributes must be populated.
+- Department values must correspond to existing organizational units.
+- Offboarding requests must match the corresponding employee identifiers and usernames.
+- Passwords and credentials must not be stored in CSV files.
+- Manual and automated benchmark datasets must contain equivalent account configuration requirements.
+- Intentionally invalid records must be maintained separately from standard benchmark datasets.
+
+#### Implemented Dataset Configuration
+
+| Component | Validated Configuration |
+|---|---|
+| Total CSV datasets | 6 |
+| Standard onboarding records | 18 |
+| Standard offboarding records | 18 |
+| Error-handling test records | 10 |
+| Total request records | 46 |
+| Supported departments | IT, HR, Sales |
+| Employee records per benchmark | 9 |
+| Employee records per department per benchmark | 3 |
+| Dataset validation tool | Windows PowerShell 5.1 |
+| Standard dataset integrity | Passed |
+
+Dataset preparation and standard input validation were completed on November 29, 2026.
+
+Successful dataset validation does not establish successful automation execution or Active Directory account management.
+
+Supporting documentation:
+
+- [Employee Test Datasets](../data/README.md)
+- [Dataset Inventory Evidence](../screenshots/03-automation-development/01-employee-dataset-inventory.png)
+- [Dataset Integrity Validation Evidence](../screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
 
 
 ## 6. Project Scope
@@ -367,7 +433,7 @@ Actual results will be compared against the established acceptance criteria to d
 
 ## 10. Requirements Status
 
-**Last Updated:** November 28, 2026
+**Last Updated:** November 29, 2026
 
 
 ### 10.1 Status Definitions
@@ -488,6 +554,50 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | AC-01 | At least 50% | Not measured | Pending |
 | AC-02 | 100% | Not measured | Pending |
 | AC-03 | 100% | Not measured | Pending |
+
+
+### 10.8 Development Environment and Dataset Validation Status
+
+| Validation Item | Status |
+|---|---|
+| Visual Studio Code installation | Passed |
+| Microsoft PowerShell extension installation | Passed |
+| Windows PowerShell 5.1 availability | Passed |
+| Git installation | Passed |
+| Git identity configuration | Passed |
+| GitHub authentication | Passed |
+| GitHub repository cloning | Passed |
+| Local repository synchronization at time of cloning | Passed |
+| Local repository directory structure | Passed |
+| GitHub push functionality | Pending |
+| Employee dataset creation | Passed |
+| CSV import validation | Passed |
+| Employee identifier uniqueness | Passed |
+| Employee username uniqueness | Passed |
+| Departmental distribution validation | Passed |
+| Required employee attribute validation | Passed |
+| Automated offboarding record matching | Passed |
+| Manual offboarding record matching | Passed |
+| Error-handling dataset preparation | Passed |
+| Error-handling execution | Pending |
+| Manual onboarding benchmark | Pending |
+| Manual offboarding benchmark | Pending |
+| Automated onboarding execution | Pending |
+| Automated offboarding execution | Pending |
+| PowerShell script compatibility testing | Pending |
+| Performance improvement validation | Pending |
+
+**Validation Date:** November 29, 2026
+
+Development environment configuration and standard employee dataset validation have been completed successfully.
+
+The functional behavior, accuracy, reliability, and performance of the automation solution remain subject to subsequent implementation and testing.
+
+Supporting evidence:
+
+- [Automation Development Evidence](../screenshots/03-automation-development/README.md)
+- [Employee Dataset Documentation](../data/README.md)
+- [Implementation Journal](implementation-journal.md)
 
 
 ## 11. Configuration Change History

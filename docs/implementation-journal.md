@@ -1221,3 +1221,253 @@ The environment is ready for the development and evaluation of automated employe
 
 
 ---
+
+
+## November 29, 2026 — Development Environment Configuration and Employee Dataset Preparation
+
+### Implementation Objectives
+
+- Establish a local PowerShell development environment.
+- Configure Git version control and GitHub repository access.
+- Establish an organized automation project directory structure.
+- Develop fictional employee onboarding and offboarding datasets.
+- Prepare equivalent datasets for manual and automated performance benchmarking.
+- Establish error-handling test scenarios.
+- Validate standard employee dataset integrity.
+
+### Development Environment Configuration
+
+Visual Studio Code was installed on the physical desktop to provide a dedicated development environment for PowerShell scripting and project documentation.
+
+The Microsoft PowerShell extension was installed to support PowerShell development.
+
+Git for Windows was installed and configured to support local version control and GitHub repository integration.
+
+| Component | Configuration |
+|---|---|
+| Development Host | Windows 11 Home |
+| Development Editor | Visual Studio Code |
+| PowerShell Extension | Microsoft PowerShell 2025.4.0 |
+| PowerShell Version | 5.1.26100.9818 |
+| PowerShell Edition | Desktop |
+| Git Version | 2.56.1.windows.1 |
+| Default Git Branch | main |
+| Git Authentication | Git Credential Manager |
+| Git Transport | HTTPS |
+| Target Server | DC01 |
+| Target Domain | corp.example.test |
+
+Windows PowerShell 5.1 was selected as the development compatibility target to align with the Windows Server 2022 environment.
+
+### Local Repository Configuration
+
+The existing GitHub repository was successfully cloned to the physical desktop.
+
+Repository validation confirmed:
+
+- Successful GitHub authentication and repository cloning.
+- Correct remote repository configuration.
+- Active main branch.
+- Synchronization with origin/main at the time of cloning.
+- Clean working tree before development activities.
+- Availability of existing infrastructure documentation and screenshot evidence.
+
+GitHub push functionality remains pending validation through the first local commit and push.
+
+### Automation Project Directory Structure
+
+The repository structure was expanded to support automation development and testing.
+
+| Directory | Purpose |
+|---|---|
+| data/ | Fictional employee datasets |
+| diagrams/ | Architecture and workflow diagrams |
+| docs/ | Project requirements and implementation documentation |
+| logs/ | Automation execution logs |
+| screenshots/ | Implementation evidence |
+| scripts/ | PowerShell automation source code |
+| testing/ | Test cases, benchmark measurements, and validation results |
+
+The directory structure separates source code, input data, documentation, execution evidence, and testing results to improve maintainability and reproducibility.
+
+Empty directories will not appear in the remote GitHub repository until tracked files are added.
+
+### Employee Dataset Development
+
+Six CSV datasets were created to support employee lifecycle automation development and evaluation.
+
+| Dataset | Records | Purpose |
+|---|---:|---|
+| employees-onboarding.csv | 9 | Automated onboarding |
+| employees-offboarding.csv | 9 | Automated offboarding |
+| employees-manual-baseline.csv | 9 | Manual onboarding benchmark |
+| employees-manual-offboarding.csv | 9 | Manual offboarding benchmark |
+| employees-onboarding-errors.csv | 5 | Onboarding error-handling validation |
+| employees-offboarding-errors.csv | 5 | Offboarding error-handling validation |
+| **Total** | **46** | **Employee lifecycle test requests** |
+
+All employee information is fictional and intended exclusively for use within the isolated Active Directory lab.
+
+### Employee Data Standards
+
+The onboarding datasets contain the following attributes:
+
+- EmployeeID
+- FirstName
+- LastName
+- Username
+- Department
+- JobTitle
+
+The offboarding datasets contain the following attributes:
+
+- EmployeeID
+- Username
+- Reason
+
+Employee identifiers and usernames are used together to support identity verification during offboarding.
+
+Department values correspond to the IT, HR, and Sales organizational units established during Active Directory infrastructure implementation.
+
+### Benchmarking Design
+
+Separate employee datasets were established for manual and automated benchmarking to prevent account conflicts.
+
+Both standard onboarding datasets contain nine employees with equivalent attribute requirements and departmental distributions.
+
+| Benchmark Condition | Manual | Automated |
+|---|---:|---:|
+| Onboarding requests | 9 | 9 |
+| Offboarding requests | 9 | 9 |
+| IT employees | 3 | 3 |
+| HR employees | 3 | 3 |
+| Sales employees | 3 | 3 |
+| Onboarding attributes | 6 | 6 |
+| Offboarding attributes | 3 | 3 |
+
+This approach establishes comparable input conditions for evaluating manual and automated employee lifecycle processing times.
+
+The timing procedures and measurement boundaries will be established before benchmark execution.
+
+### Dataset Integrity Validation
+
+Windows PowerShell was used to import and validate the employee CSV datasets.
+
+| Validation | Expected | Actual | Status |
+|---|---:|---:|---|
+| CSV datasets | 6 | 6 | Passed |
+| Total request records | 46 | 46 | Passed |
+| Standard employee records | 18 | 18 | Passed |
+| Unique employee identifiers | 18 | 18 | Passed |
+| Unique usernames | 18 | 18 | Passed |
+| IT employees | 6 | 6 | Passed |
+| HR employees | 6 | 6 | Passed |
+| Sales employees | 6 | 6 | Passed |
+| Standard offboarding requests | 18 | 18 | Passed |
+| Automated matching records | 9 | 9 | Passed |
+| Manual matching records | 9 | 9 | Passed |
+| Invalid standard departments | 0 | 0 | Passed |
+| Incomplete standard employee records | 0 | 0 | Passed |
+
+An initial automated offboarding validation identified one mismatched username. The discrepancy was corrected, and subsequent validation confirmed that all nine automated offboarding requests matched their corresponding onboarding records.
+
+The intentionally invalid error-handling datasets were excluded from standard employee data integrity validation.
+
+### Error-Handling Test Preparation
+
+Onboarding error-handling scenarios include:
+
+- Invalid departmental assignment.
+- Missing username.
+- Missing required employee attribute.
+- Existing Active Directory account.
+- Successful processing of a valid record following invalid requests.
+
+Offboarding error-handling scenarios include:
+
+- Nonexistent Active Directory account.
+- Missing username.
+- Employee identifier mismatch.
+- Previously disabled account.
+- Successful deactivation of a valid active account.
+
+These scenarios will evaluate input validation, identity verification, duplicate account handling, and continued batch processing.
+
+Actual error-handling functionality remains pending script development and execution.
+
+### Security Considerations
+
+- All employee information is fictional.
+- No production employee information is used.
+- Passwords are excluded from CSV datasets.
+- Credentials must not be committed to version control.
+- Offboarding automation will disable accounts rather than permanently delete them.
+- All Active Directory account management testing will occur within the isolated lab environment.
+
+### Technical Competencies Demonstrated
+
+- Visual Studio Code environment configuration.
+- PowerShell development environment configuration.
+- Git installation and configuration.
+- GitHub repository integration.
+- Repository organization.
+- Structured CSV data design.
+- PowerShell object processing.
+- Data filtering and integrity validation.
+- Employee identity matching.
+- Benchmarking dataset preparation.
+- Error-handling test case design.
+- Technical documentation.
+
+### Project Budget Assessment
+
+| Component | Additional Project Cost |
+|---|---:|
+| Visual Studio Code | $0.00 |
+| Microsoft PowerShell Extension | $0.00 |
+| Windows PowerShell | $0.00 |
+| Git for Windows | $0.00 |
+| Existing GitHub Repository | $0.00 |
+| Employee Dataset Development | $0.00 |
+| **Total Additional Project Cost** | **$0.00** |
+
+The development environment and dataset preparation were completed without additional project expenditures.
+
+### Supporting Evidence
+
+- [Employee Dataset Inventory](../screenshots/03-automation-development/01-employee-dataset-inventory.png)
+- [Employee Dataset Integrity Validation](../screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
+- [Employee Dataset Documentation](../data/README.md)
+- [Automation Development Evidence Index](../screenshots/03-automation-development/README.md)
+
+### Implementation Status
+
+| Milestone | Status |
+|---|---|
+| Development environment configuration | Complete |
+| Local repository configuration | Complete |
+| GitHub repository cloning | Passed |
+| Repository directory structure | Complete |
+| Employee dataset development | Complete |
+| Standard employee dataset integrity validation | Passed |
+| Error-handling dataset preparation | Complete |
+| GitHub push validation | Pending |
+| Manual onboarding benchmark | Pending |
+| Manual offboarding benchmark | Pending |
+| PowerShell automation development | Pending |
+| Automation functional testing | Pending |
+| Performance evaluation | Pending |
+
+### Next Steps
+
+- Complete the development environment documentation checkpoint.
+- Commit and push the completed dataset development work.
+- Establish manual benchmarking procedures and timing boundaries.
+- Perform manual Active Directory employee onboarding.
+- Validate manually created employee accounts.
+- Perform manual employee offboarding.
+- Record baseline processing times.
+- Develop PowerShell onboarding and offboarding automation scripts.
+
+
+---

@@ -1,0 +1,6 @@
+EmployeeID,Username,Reason
+EMP999,nonexistent,Voluntary Separation
+EMP002,,Contract End
+EMP999,sbennett,Voluntary Separation
+EMP001,jmitchell,Voluntary Separation
+EMP022,landerson,Contract End

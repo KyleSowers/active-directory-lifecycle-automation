@@ -1,0 +1,10 @@
+EmployeeID,FirstName,LastName,Username,Department,JobTitle
+EMP001,James,Mitchell,jmitchell,IT,Systems Analyst
+EMP002,Sarah,Bennett,sbennett,IT,Help Desk Technician
+EMP003,Michael,Reed,mreed,IT,Network Administrator
+EMP004,Emily,Carter,ecarter,HR,HR Specialist
+EMP005,Daniel,Brooks,dbrooks,HR,Recruiter
+EMP006,Jessica,Morgan,jmorgan,HR,HR Coordinator
+EMP007,David,Turner,dturner,Sales,Sales Representative
+EMP008,Amanda,Collins,acollins,Sales,Account Manager
+EMP009,Robert,Hayes,rhayes,Sales,Sales Associate

@@ -293,6 +293,31 @@ Supporting documentation:
 - [Dataset Integrity Validation Evidence](../screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
 
 
+
+#### Manual Benchmark Dataset Revision
+
+On November 29, 2026, a spelling discrepancy was identified for employee EMP014 following the manual onboarding benchmark.
+
+| Attribute | Original Value | Revised Value |
+|---|---|---|
+| Last Name | Phillips | Philips |
+| Username | aphillips | aphilips |
+
+Both manual benchmark CSV datasets were updated to match the existing Active Directory account.
+
+The revised employee record was verified for consistency across both affected datasets.
+
+The revision did not change the employee population, employee identifier, departmental distribution, dataset schema, or automated testing datasets.
+
+The original onboarding benchmark time and identified discrepancy were retained for comparative evaluation.
+
+Supporting documentation:
+
+- [Employee Dataset Documentation](../data/README.md)
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+
+
+
 ## 6. Project Scope
 
 ### In Scope
@@ -569,7 +594,7 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | GitHub repository cloning | Passed |
 | Local repository synchronization at time of cloning | Passed |
 | Local repository directory structure | Passed |
-| GitHub push functionality | Pending |
+| GitHub push functionality | Passed |
 | Employee dataset creation | Passed |
 | CSV import validation | Passed |
 | Employee identifier uniqueness | Passed |
@@ -580,8 +605,8 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | Manual offboarding record matching | Passed |
 | Error-handling dataset preparation | Passed |
 | Error-handling execution | Pending |
-| Manual onboarding benchmark | Pending |
-| Manual offboarding benchmark | Pending |
+| Manual onboarding benchmark | Passed |
+| Manual offboarding benchmark | Passed |
 | Automated onboarding execution | Pending |
 | Automated offboarding execution | Pending |
 | PowerShell script compatibility testing | Pending |
@@ -598,6 +623,75 @@ Supporting evidence:
 - [Automation Development Evidence](../screenshots/03-automation-development/README.md)
 - [Employee Dataset Documentation](../data/README.md)
 - [Implementation Journal](implementation-journal.md)
+
+
+### 10.9 Manual Benchmark Validation Status
+
+**Validation Date:** November 29, 2026
+
+The manual employee lifecycle benchmarks were completed to establish measurable performance and accuracy baselines for evaluating the PowerShell automation solution.
+
+#### Manual Benchmark Validation
+
+| Validation Activity | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Manual Onboarding Dataset | 9 employee records | 9 employee records | Passed |
+| Manual Employee Account Creation | 9 accounts created | 9 accounts created | Passed |
+| IT Employee Account Creation | 3 accounts | 3 accounts | Passed |
+| HR Employee Account Creation | 3 accounts | 3 accounts | Passed |
+| Sales Employee Account Creation | 3 accounts | 3 accounts | Passed |
+| Original Onboarding Record Accuracy | 100% | 88.89% | Failed |
+| Post-Benchmark EMP014 Dataset Revision | Consistent employee records | Revised records match | Passed |
+| Pre-Offboarding Account Status | 9 enabled accounts | 9 enabled accounts | Passed |
+| Manual Employee Account Disabling | 9 disabled accounts | 9 disabled accounts | Passed |
+| Employee Account Retention | 9 retained accounts | 9 retained accounts | Passed |
+| Manual Offboarding Success Rate | 100% | 100% | Passed |
+| Manual Onboarding Time Measurement | Recorded processing time | 1,148 seconds | Passed |
+| Manual Offboarding Time Measurement | Recorded processing time | 258 seconds | Passed |
+| Manual Benchmark Evidence Inventory | 10 screenshots | 10 screenshots | Passed |
+| Combined Manual Performance Baseline | Established baseline | 1,406 seconds | Passed |
+
+The original onboarding record accuracy reflects the one identified discrepancy among nine employee records based on the reported verification results.
+
+The post-benchmark dataset revision does not retroactively change the original onboarding accuracy result.
+
+#### Established Performance Baseline
+
+| Performance Metric | Onboarding | Offboarding | Combined |
+|---|---:|---:|---:|
+| Requested Operations | 9 | 9 | 18 |
+| Successful Operations | 9 | 9 | 18 |
+| Processing Time (Seconds) | 1,148 | 258 | 1,406 |
+| Processing Time (MM:SS) | 19:08 | 04:18 | 23:26 |
+| Average Time per Operation (Seconds) | 127.56 | 28.67 | 78.11 |
+| Operation Success Rate | 100% | 100% | 100% |
+| Identified Discrepancies | 1 | 0 | 1 |
+
+#### Automation Performance Evaluation Targets
+
+| Evaluation Criterion | Required Result | Actual Result | Status |
+|---|---|---|---|
+| Automated Onboarding Processing Time | 574 seconds or less | Not measured | Pending |
+| Automated Offboarding Processing Time | 129 seconds or less | Not measured | Pending |
+| Combined Automated Processing Time | 703 seconds or less | Not measured | Pending |
+| Processing Time Reduction | At least 50% | Not measured | Pending |
+| Automated Onboarding Record Accuracy | 100% | Not measured | Pending |
+| Automated Offboarding Accuracy | 100% | Not measured | Pending |
+| Automated Organizational Unit Placement | 100% | Not measured | Pending |
+| Automated Account Retention | 100% | Not measured | Pending |
+| Automated Error-Handling Validation | Expected behavior achieved | Not tested | Pending |
+
+The manual benchmark results establish the baseline for subsequent comparative performance evaluation.
+
+The completion of manual benchmarking does not establish satisfaction of the automated functional requirements, nonfunctional performance requirements, or final project acceptance criteria.
+
+#### Supporting Evidence
+
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Manual Benchmark Evidence Index](../screenshots/04-manual-baseline/README.md)
+- [Employee Dataset Documentation](../data/README.md)
+- [Implementation Journal](implementation-journal.md)
+
 
 
 ## 11. Configuration Change History

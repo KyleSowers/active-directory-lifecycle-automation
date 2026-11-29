@@ -1,3 +1,4 @@
+
 # Employee Test Datasets
 
 ## Purpose
@@ -80,6 +81,16 @@ Both datasets contain equivalent employee attributes and departmental distributi
 
 This design supports a controlled comparison of manual and automated account management processing times.
 
+### Employee Population Assignment
+
+| Employee Population | Employee IDs | Status |
+|---|---|---|
+| Standard Automated Testing | EMP001–EMP009 | Reserved for automation |
+| Manual Benchmark Testing | EMP010–EMP018 | Complete |
+| Additional Onboarding Error Tests | EMP019–EMP022 | Reserved for error testing |
+
+Error-handling datasets also reference existing employee identifiers and intentionally nonexistent accounts to validate exception handling.
+
 ## Error-Handling Test Scenarios
 
 ### Onboarding
@@ -130,28 +141,144 @@ The valid employee created during onboarding error testing must remain active un
 
 The intentionally invalid error-handling datasets are excluded from standard employee data integrity checks.
 
+These results represent the initial dataset validation performed before manual benchmarking.
+
+## Manual Benchmark Dataset Revision
+
+**Revision Date:** November 29, 2026
+
+Following the manual employee onboarding benchmark, a spelling discrepancy was identified for employee EMP014.
+
+| Attribute | Original Value | Revised Value |
+|---|---|---|
+| Employee ID | EMP014 | EMP014 |
+| First Name | Andrew | Andrew |
+| Last Name | Phillips | Philips |
+| Username | aphillips | aphilips |
+| Department | HR | HR |
+| Job Title | Recruiter | Recruiter |
+
+### Affected Datasets
+
+- `employees-manual-baseline.csv`
+- `employees-manual-offboarding.csv`
+
+Both datasets were updated to match the existing Active Directory account.
+
+The revised employee ID and username were subsequently verified for consistency across both files.
+
+### Impact Assessment
+
+- No employee records were added or removed.
+- Employee identifiers remained unchanged.
+- Departmental distribution remained unchanged.
+- Dataset schemas remained unchanged.
+- The automated employee datasets were unaffected.
+- The original manual onboarding processing time was retained.
+- The dataset correction occurred outside the timed onboarding benchmark.
+- The original onboarding discrepancy remains documented in the benchmark results.
+- The revised datasets were used for subsequent manual offboarding.
+
+The revised EMP014 record was verified across both affected CSV files. The initial full-dataset validation results remain documented separately above.
+
+## Manual Benchmark Results
+
+**Benchmark Date:** November 29, 2026
+
+| Performance Metric | Onboarding | Offboarding |
+|---|---:|---:|
+| Employee Records Processed | 9 | 9 |
+| Successful Account Operations | 9 | 9 |
+| Processing Time (MM:SS) | 19:08 | 04:18 |
+| Processing Time (Seconds) | 1,148 | 258 |
+| Average Time per Employee (Seconds) | 127.56 | 28.67 |
+| Operation Success Rate | 100% | 100% |
+| Identified Discrepancies | 1 | 0 |
+| Benchmark Status | Complete | Complete |
+
+The combined manual employee lifecycle processing time was 1,406 seconds, or 23 minutes and 26 seconds.
+
+The original manual onboarding record-level accuracy was 88.89%, based on the one identified discrepancy among nine employee records and the reported verification results.
+
+Successful account creation does not necessarily demonstrate complete attribute accuracy.
+
+All nine manual benchmark employee accounts were subsequently reported successfully disabled and retained within their respective organizational units.
+
+The manual benchmark datasets will be retained to preserve testing evidence and support comparative performance evaluation.
+
+## Automation Performance Targets
+
+| Process | Manual Baseline (Seconds) | Maximum Automated Time (Seconds) | Required Reduction |
+|---|---:|---:|---:|
+| Onboarding | 1,148 | 574 | 50% |
+| Offboarding | 258 | 129 | 50% |
+| Combined | 1,406 | 703 | 50% |
+
+Automated processing times must include equivalent account processing and final verification activities.
+
+The automated onboarding, automated offboarding, and error-handling datasets remain reserved for subsequent PowerShell automation testing.
+
+Automated performance and accuracy results remain pending.
+
 ## Security Considerations
 
 - All employee records are fictional.
 - Passwords are not stored in CSV files.
 - Credentials must not be committed to the repository.
 - Offboarding requests require employee identity verification.
-- Employee accounts will be disabled rather than permanently deleted.
+- Employee accounts are disabled rather than permanently deleted.
 - Testing is restricted to the isolated Active Directory lab.
+- Manual benchmark accounts are retained to preserve testing evidence.
+- Dataset revisions are documented to maintain traceability.
+- Original benchmark results are preserved when post-benchmark corrections occur.
 
 ## Supporting Evidence
+
+### Dataset Preparation and Validation
 
 - [Employee Dataset Inventory](../screenshots/03-automation-development/01-employee-dataset-inventory.png)
 - [Employee Dataset Integrity Validation](../screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
 
+### Manual Benchmark Evidence
+
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Manual Benchmark Screenshot Evidence](../screenshots/04-manual-baseline/README.md)
+- [Manual Onboarding Verification - Part 1](../screenshots/04-manual-baseline/04-manual-onboarding-verification-part1.png)
+- [Manual Onboarding Verification - Part 2](../screenshots/04-manual-baseline/05-manual-onboarding-verification-part2.png)
+- [Manual Offboarding Pre-Validation](../screenshots/04-manual-baseline/06-manual-offboarding-pre-validation.png)
+- [Manual Offboarding Verification](../screenshots/04-manual-baseline/10-manual-offboarding-verification.png)
+
+### Related Project Documentation
+
+- [Project Overview](../README.md)
+- [Implementation Journal](../docs/implementation-journal.md)
+- [Project Requirements](../docs/project-requirements.md)
+
 ## Implementation Status
 
-- Dataset design: Complete
-- Dataset creation: Complete
-- Dataset integrity validation: Passed
-- Manual benchmarking: Pending
-- Automation execution: Pending
-- Error-handling execution: Pending
-- Performance evaluation: Pending
+| Activity | Status |
+|---|---|
+| Dataset Design | Complete |
+| Dataset Creation | Complete |
+| Initial Dataset Integrity Validation | Passed |
+| Manual Onboarding Benchmark | Complete |
+| Post-Benchmark Dataset Revision | Complete |
+| Revised EMP014 Record Verification | Passed |
+| Manual Offboarding Benchmark | Complete |
+| Manual Performance Baseline | Established |
+| Automated Onboarding Execution | Pending |
+| Automated Offboarding Execution | Pending |
+| Error-Handling Execution | Pending |
+| Automated Attribute Accuracy Validation | Pending |
+| Comparative Performance Evaluation | Pending |
+| Final Project Acceptance | Pending |
 
-Dataset validation confirms the integrity of the standard input records. It does not yet establish successful Active Directory account creation, deactivation, or automation performance.
+Dataset validation established the initial integrity of the standard input records.
+
+Manual benchmarking subsequently established measurable account creation and disabling results, including an identified manual data-entry discrepancy.
+
+The effectiveness of the PowerShell automation solution will be determined through subsequent functional testing, error-handling validation, attribute verification, and comparative performance evaluation.
+
+---
+
+**Last Updated:** November 29, 2026

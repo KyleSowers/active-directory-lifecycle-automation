@@ -1470,4 +1470,616 @@ The development environment and dataset preparation were completed without addit
 - Develop PowerShell onboarding and offboarding automation scripts.
 
 
+
+---
+
+## November 29, 2026 — Manual Employee Lifecycle Benchmarking
+
+### Implementation Objectives
+
+The objectives of this implementation milestone were to:
+
+- Establish a measurable manual employee onboarding baseline.
+- Establish a measurable manual employee offboarding baseline.
+- Validate employee account configuration and organizational unit placement.
+- Evaluate manual account administration accuracy.
+- Establish quantitative performance targets for the PowerShell automation solution.
+- Collect supporting technical evidence.
+
+### 1. Benchmark Environment Validation
+
+Before beginning manual benchmarking, the domain controller and required Active Directory services were validated.
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | DC01 |
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Active Directory Domain | corp.example.test |
+| Administration Tool | Active Directory Users and Computers |
+| Verification Tool | Windows PowerShell |
+| Organizational Units | IT, HR, Sales |
+| Timing Method | Manual stopwatch |
+| Employee Population | EMP010–EMP018 |
+
+Active Directory Domain Services, DNS, and Active Directory Web Services were confirmed operational.
+
+The manual benchmark population was separated from the automated testing population to prevent account conflicts and preserve testing evidence.
+
+### 2. Manual Benchmark Methodology
+
+Both manual benchmarks measured elapsed processing time from the beginning of employee request processing through final account verification.
+
+Measured activities included:
+
+- Reviewing employee requests.
+- Creating or locating employee accounts.
+- Configuring required account attributes.
+- Verifying employee identities.
+- Assigning appropriate organizational units.
+- Configuring account status.
+- Correcting errors identified during processing.
+- Performing final account verification.
+
+Infrastructure startup, administrator authentication, administrative tool preparation, dataset preparation, screenshot collection, and documentation were excluded from the measured processing times.
+
+A practice onboarding operation was performed before formal benchmarking. The practice account was removed before the timed benchmark began.
+
+### 3. Manual Employee Onboarding
+
+Nine fictional employee accounts were manually created using Active Directory Users and Computers.
+
+Each employee account required configuration of:
+
+- First name and last name.
+- Display name.
+- Employee ID.
+- Account username.
+- User Principal Name.
+- Department.
+- Job title.
+- Departmental organizational unit.
+- Enabled account status.
+- Password change requirement at next logon.
+
+PowerShell was used to retrieve employee account attributes for final verification.
+
+#### Onboarding Results
+
+| Metric | Result |
+|---|---:|
+| Requested Employee Accounts | 9 |
+| Successfully Created Accounts | 9 |
+| IT Employee Accounts | 3 |
+| HR Employee Accounts | 3 |
+| Sales Employee Accounts | 3 |
+| Total Processing Time | 19m 08s |
+| Total Processing Time (Seconds) | 1,148 |
+| Average Time per Employee (Seconds) | 127.56 |
+| Account Creation Success Rate | 100% |
+| Identified Post-Benchmark Discrepancies | 1 |
+| Original Dataset Record Accuracy | 88.89% |
+
+All nine employee accounts were successfully created.
+
+### 4. Post-Benchmark Data Discrepancy
+
+Following the timed onboarding benchmark, a spelling discrepancy was identified for employee EMP014.
+
+| Attribute | Original Dataset | Created Account |
+|---|---|---|
+| Employee ID | EMP014 | EMP014 |
+| Last Name | Phillips | Philips |
+| Username | aphillips | aphilips |
+| Department | HR | HR |
+| Job Title | Recruiter | Recruiter |
+
+The following datasets were revised to match the existing Active Directory account:
+
+- `data/employees-manual-baseline.csv`
+- `data/employees-manual-offboarding.csv`
+
+The revised EMP014 record was verified for consistency across both CSV files.
+
+The correction did not change the employee population, employee identifier, departmental distribution, dataset schema, or automated testing datasets.
+
+Because the discrepancy was identified after the timed benchmark, the original processing time was retained.
+
+The additional correction time was not measured.
+
+Although the account creation success rate was 100%, the original record-level accuracy was 88.89%, based on the one identified discrepancy among nine employee records and the reported verification results.
+
+This observation demonstrated a potential limitation of manual employee account administration and reinforced the importance of automated input processing and attribute verification.
+
+### 5. Manual Employee Offboarding
+
+Before offboarding, all nine manually created employee accounts were verified to exist and be enabled.
+
+The manual offboarding procedure required the administrator to:
+
+1. Locate the employee account within its departmental organizational unit.
+2. Verify the account username.
+3. Verify the employee ID.
+4. Disable the employee account.
+5. Acknowledge the administrative confirmation.
+6. Verify the resulting account status.
+
+The revised manual offboarding dataset was used for employee identity verification.
+
+Accounts were disabled rather than deleted to preserve employee account information and testing evidence.
+
+No organizational unit assignments, passwords, or group memberships were intentionally modified during offboarding.
+
+#### Offboarding Results
+
+| Metric | Result |
+|---|---:|
+| Requested Offboarding Operations | 9 |
+| Successfully Disabled Accounts | 9 |
+| Employee Accounts Retained | 9 |
+| Total Processing Time | 4m 18s |
+| Total Processing Time (Seconds) | 258 |
+| Average Time per Employee (Seconds) | 28.67 |
+| Offboarding Success Rate | 100% |
+| Reported Discrepancies | 0 |
+
+All nine employee accounts were reported successfully disabled and retained within their original departmental organizational units.
+
+### 6. Consolidated Manual Performance Baseline
+
+| Performance Metric | Onboarding | Offboarding | Combined |
+|---|---:|---:|---:|
+| Requested Operations | 9 | 9 | 18 |
+| Successful Operations | 9 | 9 | 18 |
+| Processing Time (MM:SS) | 19:08 | 04:18 | 23:26 |
+| Processing Time (Seconds) | 1,148 | 258 | 1,406 |
+| Average Time per Operation (Seconds) | 127.56 | 28.67 | 78.11 |
+| Operation Success Rate | 100% | 100% | 100% |
+| Identified Discrepancies | 1 | 0 | 1 |
+
+The manual employee lifecycle benchmark established a combined processing baseline of 1,406 seconds across 18 account operations.
+
+Successful account operations are distinguished from complete employee record accuracy.
+
+### 7. Automation Performance Targets
+
+The established manual processing times were used to calculate the maximum automated processing times required to achieve the project's minimum 50% processing time reduction objective.
+
+| Process | Manual Baseline (Seconds) | Maximum Automated Time (Seconds) |
+|---|---:|---:|
+| Employee Onboarding | 1,148 | 574 |
+| Employee Offboarding | 258 | 129 |
+| Combined Employee Lifecycle | 1,406 | 703 |
+
+The automated benchmarks must include equivalent account processing and final verification activities.
+
+The project retains its objective of achieving 100% accuracy for valid automated employee onboarding and offboarding requests.
+
+Automated processing times and accuracy results remain pending script development and functional testing.
+
+### 8. Benchmark Limitations
+
+The following limitations were identified:
+
+- Each manual benchmark consisted of one measured execution.
+- Processing times were recorded using a manual stopwatch.
+- Results reflect one administrator operating within a controlled laboratory environment.
+- All employee records were fictional.
+- A post-benchmark onboarding discrepancy required a dataset revision.
+- The additional correction time was excluded from the original onboarding measurement.
+- The results are not statistically representative of all enterprise Active Directory environments.
+
+These limitations will be considered during comparative performance evaluation.
+
+### 9. Technical Competencies Demonstrated
+
+This implementation milestone demonstrated the following competencies:
+
+- Active Directory user account administration.
+- Organizational unit management.
+- Employee account provisioning.
+- Employee account deactivation.
+- Identity and account attribute verification.
+- Password change requirement configuration.
+- PowerShell-based Active Directory queries.
+- CSV dataset maintenance.
+- Data integrity assessment.
+- Performance benchmarking.
+- Quantitative performance analysis.
+- Technical documentation and evidence collection.
+
+### 10. Project Budget Assessment
+
+| Cost Category | Additional Project Cost |
+|---|---:|
+| Active Directory Administration Tools | $0.00 |
+| Benchmarking Tools | $0.00 |
+| Employee Test Datasets | $0.00 |
+| Documentation and Evidence Collection | $0.00 |
+| Total Additional Milestone Cost | $0.00 |
+| Cumulative Direct Project Cost | $0.00 |
+
+The manual benchmarking milestone was completed using existing laboratory infrastructure and available administrative tools.
+
+No additional project expenses were incurred.
+
+### 11. Supporting Evidence
+
+Ten screenshots were collected to document manual onboarding, account attribute verification, pre-offboarding account status, and final disabled account status.
+
+| Evidence | Description |
+|---|---|
+| [01 - Manual Onboarding IT](../screenshots/04-manual-baseline/01-manual-onboarding-it.png) | IT employee account creation |
+| [02 - Manual Onboarding HR](../screenshots/04-manual-baseline/02-manual-onboarding-hr.png) | HR employee account creation |
+| [03 - Manual Onboarding Sales](../screenshots/04-manual-baseline/03-manual-onboarding-sales.png) | Sales employee account creation |
+| [04 - Onboarding Verification Part 1](../screenshots/04-manual-baseline/04-manual-onboarding-verification-part1.png) | Employee account attribute verification |
+| [05 - Onboarding Verification Part 2](../screenshots/04-manual-baseline/05-manual-onboarding-verification-part2.png) | Continued employee account attribute verification |
+| [06 - Offboarding Pre-Validation](../screenshots/04-manual-baseline/06-manual-offboarding-pre-validation.png) | Enabled account status before offboarding |
+| [07 - Manual Offboarding IT](../screenshots/04-manual-baseline/07-manual-offboarding-it.png) | Disabled IT employee accounts |
+| [08 - Manual Offboarding HR](../screenshots/04-manual-baseline/08-manual-offboarding-hr.png) | Disabled HR employee accounts |
+| [09 - Manual Offboarding Sales](../screenshots/04-manual-baseline/09-manual-offboarding-sales.png) | Disabled Sales employee accounts |
+| [10 - Offboarding Verification](../screenshots/04-manual-baseline/10-manual-offboarding-verification.png) | Final disabled account status verification |
+
+#### Related Documentation
+
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Manual Benchmark Evidence Index](../screenshots/04-manual-baseline/README.md)
+- [Employee Dataset Documentation](../data/README.md)
+- [Manual Onboarding Dataset](../data/employees-manual-baseline.csv)
+- [Manual Offboarding Dataset](../data/employees-manual-offboarding.csv)
+
+### 12. Implementation Status
+
+| Implementation Activity | Status |
+|---|---|
+| Active Directory Infrastructure | Complete |
+| Development Environment Configuration | Complete |
+| GitHub Repository Read Access | Validated |
+| GitHub Repository Write Access | Validated |
+| Employee Dataset Preparation | Complete |
+| Initial Dataset Integrity Validation | Passed |
+| Manual Onboarding Benchmark | Complete |
+| Post-Benchmark Dataset Revision | Complete |
+| Revised EMP014 Record Verification | Passed |
+| Manual Offboarding Benchmark | Complete |
+| Manual Performance Baseline | Established |
+| Manual Benchmark Evidence Collection | Complete |
+| PowerShell Onboarding Script Development | Pending |
+| PowerShell Offboarding Script Development | Pending |
+| Automated Functional Testing | Pending |
+| Error-Handling Validation | Pending |
+| Comparative Performance Evaluation | Pending |
+| Final Project Acceptance | Pending |
+
+### 13. Next Implementation Activities
+
+The next implementation milestone will focus on developing the PowerShell employee lifecycle automation scripts.
+
+Planned activities include:
+
+1. Develop the employee onboarding PowerShell script.
+2. Implement CSV input processing and required field validation.
+3. Implement departmental organizational unit mapping.
+4. Implement secure initial password handling.
+5. Implement duplicate account detection.
+6. Implement employee account creation and attribute verification.
+7. Develop the employee offboarding PowerShell script.
+8. Implement employee identity verification and account disabling.
+9. Implement confirmation prompts, exception handling, and execution logging.
+10. Conduct automated functional and performance testing.
+11. Validate error-handling scenarios.
+12. Compare automated results against the established manual performance baseline.
+
+**Milestone Status:** Manual Benchmarking Complete
+
+**Current Direct Project Cost:** $0.00
+
+**Next Milestone:** PowerShell Employee Lifecycle Automation Development
+
+
+---
+
+
+## November 29, 2026 — Manual Employee Lifecycle Benchmarking
+
+### Implementation Objectives
+
+The objectives of this implementation milestone were to:
+
+- Establish a measurable manual employee onboarding baseline.
+- Establish a measurable manual employee offboarding baseline.
+- Validate employee account configuration and organizational unit placement.
+- Evaluate manual account administration accuracy.
+- Establish quantitative performance targets for the PowerShell automation solution.
+- Collect supporting technical evidence.
+
+### 1. Benchmark Environment Validation
+
+Before beginning manual benchmarking, the domain controller and required Active Directory services were validated.
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | DC01 |
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Active Directory Domain | corp.example.test |
+| Administration Tool | Active Directory Users and Computers |
+| Verification Tool | Windows PowerShell |
+| Organizational Units | IT, HR, Sales |
+| Timing Method | Manual stopwatch |
+| Employee Population | EMP010–EMP018 |
+
+Active Directory Domain Services, DNS, and Active Directory Web Services were confirmed operational.
+
+The manual benchmark population was separated from the automated testing population to prevent account conflicts and preserve testing evidence.
+
+### 2. Manual Benchmark Methodology
+
+Both manual benchmarks measured elapsed processing time from the beginning of employee request processing through final account verification.
+
+Measured activities included:
+
+- Reviewing employee requests.
+- Creating or locating employee accounts.
+- Configuring required account attributes.
+- Verifying employee identities.
+- Assigning appropriate organizational units.
+- Configuring account status.
+- Correcting errors identified during processing.
+- Performing final account verification.
+
+Infrastructure startup, administrator authentication, administrative tool preparation, dataset preparation, screenshot collection, and documentation were excluded from the measured processing times.
+
+A practice onboarding operation was performed before formal benchmarking. The practice account was removed before the timed benchmark began.
+
+### 3. Manual Employee Onboarding
+
+Nine fictional employee accounts were manually created using Active Directory Users and Computers.
+
+Each employee account required configuration of:
+
+- First name and last name.
+- Display name.
+- Employee ID.
+- Account username.
+- User Principal Name.
+- Department.
+- Job title.
+- Departmental organizational unit.
+- Enabled account status.
+- Password change requirement at next logon.
+
+PowerShell was used to retrieve employee account attributes for final verification.
+
+#### Onboarding Results
+
+| Metric | Result |
+|---|---:|
+| Requested Employee Accounts | 9 |
+| Successfully Created Accounts | 9 |
+| IT Employee Accounts | 3 |
+| HR Employee Accounts | 3 |
+| Sales Employee Accounts | 3 |
+| Total Processing Time | 19m 08s |
+| Total Processing Time (Seconds) | 1,148 |
+| Average Time per Employee (Seconds) | 127.56 |
+| Account Creation Success Rate | 100% |
+| Identified Post-Benchmark Discrepancies | 1 |
+| Original Dataset Record Accuracy | 88.89% |
+
+All nine employee accounts were successfully created.
+
+### 4. Post-Benchmark Data Discrepancy
+
+Following the timed onboarding benchmark, a spelling discrepancy was identified for employee EMP014.
+
+| Attribute | Original Dataset | Created Account |
+|---|---|---|
+| Employee ID | EMP014 | EMP014 |
+| Last Name | Phillips | Philips |
+| Username | aphillips | aphilips |
+| Department | HR | HR |
+| Job Title | Recruiter | Recruiter |
+
+The following datasets were revised to match the existing Active Directory account:
+
+- `data/employees-manual-baseline.csv`
+- `data/employees-manual-offboarding.csv`
+
+The revised EMP014 record was verified for consistency across both CSV files.
+
+The correction did not change the employee population, employee identifier, departmental distribution, dataset schema, or automated testing datasets.
+
+Because the discrepancy was identified after the timed benchmark, the original processing time was retained.
+
+The additional correction time was not measured.
+
+Although the account creation success rate was 100%, the original record-level accuracy was 88.89%, based on the one identified discrepancy among nine employee records and the reported verification results.
+
+This observation demonstrated a potential limitation of manual employee account administration and reinforced the importance of automated input processing and attribute verification.
+
+### 5. Manual Employee Offboarding
+
+Before offboarding, all nine manually created employee accounts were verified to exist and be enabled.
+
+The manual offboarding procedure required the administrator to:
+
+1. Locate the employee account within its departmental organizational unit.
+2. Verify the account username.
+3. Verify the employee ID.
+4. Disable the employee account.
+5. Acknowledge the administrative confirmation.
+6. Verify the resulting account status.
+
+The revised manual offboarding dataset was used for employee identity verification.
+
+Accounts were disabled rather than deleted to preserve employee account information and testing evidence.
+
+No organizational unit assignments, passwords, or group memberships were intentionally modified during offboarding.
+
+#### Offboarding Results
+
+| Metric | Result |
+|---|---:|
+| Requested Offboarding Operations | 9 |
+| Successfully Disabled Accounts | 9 |
+| Employee Accounts Retained | 9 |
+| Total Processing Time | 4m 18s |
+| Total Processing Time (Seconds) | 258 |
+| Average Time per Employee (Seconds) | 28.67 |
+| Offboarding Success Rate | 100% |
+| Reported Discrepancies | 0 |
+
+All nine employee accounts were reported successfully disabled and retained within their original departmental organizational units.
+
+### 6. Consolidated Manual Performance Baseline
+
+| Performance Metric | Onboarding | Offboarding | Combined |
+|---|---:|---:|---:|
+| Requested Operations | 9 | 9 | 18 |
+| Successful Operations | 9 | 9 | 18 |
+| Processing Time (MM:SS) | 19:08 | 04:18 | 23:26 |
+| Processing Time (Seconds) | 1,148 | 258 | 1,406 |
+| Average Time per Operation (Seconds) | 127.56 | 28.67 | 78.11 |
+| Operation Success Rate | 100% | 100% | 100% |
+| Identified Discrepancies | 1 | 0 | 1 |
+
+The manual employee lifecycle benchmark established a combined processing baseline of 1,406 seconds across 18 account operations.
+
+Successful account operations are distinguished from complete employee record accuracy.
+
+### 7. Automation Performance Targets
+
+The established manual processing times were used to calculate the maximum automated processing times required to achieve the project's minimum 50% processing time reduction objective.
+
+| Process | Manual Baseline (Seconds) | Maximum Automated Time (Seconds) |
+|---|---:|---:|
+| Employee Onboarding | 1,148 | 574 |
+| Employee Offboarding | 258 | 129 |
+| Combined Employee Lifecycle | 1,406 | 703 |
+
+The automated benchmarks must include equivalent account processing and final verification activities.
+
+The project retains its objective of achieving 100% accuracy for valid automated employee onboarding and offboarding requests.
+
+Automated processing times and accuracy results remain pending script development and functional testing.
+
+### 8. Benchmark Limitations
+
+The following limitations were identified:
+
+- Each manual benchmark consisted of one measured execution.
+- Processing times were recorded using a manual stopwatch.
+- Results reflect one administrator operating within a controlled laboratory environment.
+- All employee records were fictional.
+- A post-benchmark onboarding discrepancy required a dataset revision.
+- The additional correction time was excluded from the original onboarding measurement.
+- The results are not statistically representative of all enterprise Active Directory environments.
+
+These limitations will be considered during comparative performance evaluation.
+
+### 9. Technical Competencies Demonstrated
+
+This implementation milestone demonstrated the following competencies:
+
+- Active Directory user account administration.
+- Organizational unit management.
+- Employee account provisioning.
+- Employee account deactivation.
+- Identity and account attribute verification.
+- Password change requirement configuration.
+- PowerShell-based Active Directory queries.
+- CSV dataset maintenance.
+- Data integrity assessment.
+- Performance benchmarking.
+- Quantitative performance analysis.
+- Technical documentation and evidence collection.
+
+### 10. Project Budget Assessment
+
+| Cost Category | Additional Project Cost |
+|---|---:|
+| Active Directory Administration Tools | $0.00 |
+| Benchmarking Tools | $0.00 |
+| Employee Test Datasets | $0.00 |
+| Documentation and Evidence Collection | $0.00 |
+| Total Additional Milestone Cost | $0.00 |
+| Cumulative Direct Project Cost | $0.00 |
+
+The manual benchmarking milestone was completed using existing laboratory infrastructure and available administrative tools.
+
+No additional project expenses were incurred.
+
+### 11. Supporting Evidence
+
+Ten screenshots were collected to document manual onboarding, account attribute verification, pre-offboarding account status, and final disabled account status.
+
+| Evidence | Description |
+|---|---|
+| [01 - Manual Onboarding IT](../screenshots/04-manual-baseline/01-manual-onboarding-it.png) | IT employee account creation |
+| [02 - Manual Onboarding HR](../screenshots/04-manual-baseline/02-manual-onboarding-hr.png) | HR employee account creation |
+| [03 - Manual Onboarding Sales](../screenshots/04-manual-baseline/03-manual-onboarding-sales.png) | Sales employee account creation |
+| [04 - Onboarding Verification Part 1](../screenshots/04-manual-baseline/04-manual-onboarding-verification-part1.png) | Employee account attribute verification |
+| [05 - Onboarding Verification Part 2](../screenshots/04-manual-baseline/05-manual-onboarding-verification-part2.png) | Continued employee account attribute verification |
+| [06 - Offboarding Pre-Validation](../screenshots/04-manual-baseline/06-manual-offboarding-pre-validation.png) | Enabled account status before offboarding |
+| [07 - Manual Offboarding IT](../screenshots/04-manual-baseline/07-manual-offboarding-it.png) | Disabled IT employee accounts |
+| [08 - Manual Offboarding HR](../screenshots/04-manual-baseline/08-manual-offboarding-hr.png) | Disabled HR employee accounts |
+| [09 - Manual Offboarding Sales](../screenshots/04-manual-baseline/09-manual-offboarding-sales.png) | Disabled Sales employee accounts |
+| [10 - Offboarding Verification](../screenshots/04-manual-baseline/10-manual-offboarding-verification.png) | Final disabled account status verification |
+
+#### Related Documentation
+
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Manual Benchmark Evidence Index](../screenshots/04-manual-baseline/README.md)
+- [Employee Dataset Documentation](../data/README.md)
+- [Manual Onboarding Dataset](../data/employees-manual-baseline.csv)
+- [Manual Offboarding Dataset](../data/employees-manual-offboarding.csv)
+
+### 12. Implementation Status
+
+| Implementation Activity | Status |
+|---|---|
+| Active Directory Infrastructure | Complete |
+| Development Environment Configuration | Complete |
+| GitHub Repository Read Access | Validated |
+| GitHub Repository Write Access | Validated |
+| Employee Dataset Preparation | Complete |
+| Initial Dataset Integrity Validation | Passed |
+| Manual Onboarding Benchmark | Complete |
+| Post-Benchmark Dataset Revision | Complete |
+| Revised EMP014 Record Verification | Passed |
+| Manual Offboarding Benchmark | Complete |
+| Manual Performance Baseline | Established |
+| Manual Benchmark Evidence Collection | Complete |
+| PowerShell Onboarding Script Development | Pending |
+| PowerShell Offboarding Script Development | Pending |
+| Automated Functional Testing | Pending |
+| Error-Handling Validation | Pending |
+| Comparative Performance Evaluation | Pending |
+| Final Project Acceptance | Pending |
+
+### 13. Next Implementation Activities
+
+The next implementation milestone will focus on developing the PowerShell employee lifecycle automation scripts.
+
+Planned activities include:
+
+1. Develop the employee onboarding PowerShell script.
+2. Implement CSV input processing and required field validation.
+3. Implement departmental organizational unit mapping.
+4. Implement secure initial password handling.
+5. Implement duplicate account detection.
+6. Implement employee account creation and attribute verification.
+7. Develop the employee offboarding PowerShell script.
+8. Implement employee identity verification and account disabling.
+9. Implement confirmation prompts, exception handling, and execution logging.
+10. Conduct automated functional and performance testing.
+11. Validate error-handling scenarios.
+12. Compare automated results against the established manual performance baseline.
+
+**Milestone Status:** Manual Benchmarking Complete
+
+**Current Direct Project Cost:** $0.00
+
+**Next Milestone:** PowerShell Employee Lifecycle Automation Development
+
+
 ---

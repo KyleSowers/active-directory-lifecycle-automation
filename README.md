@@ -22,6 +22,10 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 
 **Standard Employee Dataset Validation:** Passed
 
+**Manual Benchmarking:** Complete
+
+**Manual Performance Baseline:** 23 minutes, 26 seconds
+
 **Last Updated:** November 29, 2026
 
 ---
@@ -40,6 +44,8 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 - Local PowerShell development environment and Git repository configuration.
 - Six fictional CSV datasets and PowerShell-based data integrity validation.
 - Comparable manual and automated benchmark datasets.
+- Manual provisioning and deactivation of nine employee accounts.
+- Measured manual performance baseline and documented data-entry discrepancy.
 - CSV-driven employee account provisioning and deactivation (Planned).
 - Automated account management validation and error handling (Planned).
 - Manual versus automated workflow performance analysis (Planned).
@@ -54,7 +60,7 @@ The solution is designed to reduce repetitive administrative tasks, improve acco
 
 The project encompasses infrastructure provisioning, Windows Server administration, Active Directory configuration, PowerShell automation, performance testing, troubleshooting, and technical documentation.
 
-The underlying Active Directory infrastructure has been successfully deployed and functionally validated. The development environment and employee datasets are complete. Manual benchmarking, script development, and performance evaluation represent the next implementation milestones.
+The underlying Active Directory infrastructure has been successfully deployed and functionally validated. The development environment and employee datasets are complete. Manual onboarding and offboarding benchmarks are complete. PowerShell script development, automated testing, and comparative performance evaluation represent the next implementation milestones.
 
 ---
 
@@ -314,7 +320,7 @@ Direct additional project implementation costs remain $0.
 | Default Branch | main |
 | Remote Transport | HTTPS |
 | Repository Clone and Initial Synchronization | Passed |
-| GitHub Push Validation | Pending |
+| GitHub Push Validation | Passed |
 
 Windows PowerShell 5.1 is the script compatibility target. Execution compatibility on DC01 remains pending testing.
 
@@ -330,7 +336,7 @@ Windows PowerShell 5.1 is the script compatibility target. Execution compatibili
 | employees-offboarding-errors.csv | 5 | Offboarding error handling |
 | **Total** | **46** | **Lifecycle test requests** |
 
-### Standard Dataset Validation
+### Initial Standard Dataset Validation
 
 | Validation | Actual | Status |
 |---|---:|---|
@@ -348,7 +354,7 @@ Windows PowerShell 5.1 is the script compatibility target. Execution compatibili
 
 Manual and automated datasets each contain nine employees with equivalent attribute requirements and three employees per department. Distinct identifiers prevent account conflicts. Intentionally invalid records are maintained separately. An initial username mismatch was corrected and the offboarding matching validation passed on retest.
 
-No passwords are stored in the datasets. Dataset validation does not establish account provisioning, deactivation, error-handling functionality, or performance improvement.
+No passwords are stored in the datasets. Initial dataset validation does not establish automated account provisioning, deactivation, error-handling functionality, or performance improvement. Following manual onboarding, EMP014 was revised from Phillips / aphillips to Philips / aphilips in both manual datasets. The revised record was verified across both files; the original discrepancy and timing are retained.
 
 [Dataset documentation](data/README.md) | [Dataset inventory evidence](screenshots/03-automation-development/01-employee-dataset-inventory.png) | [Dataset integrity evidence](screenshots/03-automation-development/02-employee-dataset-integrity-validation.png)
 
@@ -450,7 +456,7 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [x] Define employee account configuration standards.
 - [x] Validate standard employee dataset integrity.
 - [x] Prepare equivalent benchmark datasets and error-handling scenarios.
-- [ ] Validate GitHub push functionality.
+- [x] Validate GitHub push functionality.
 - [ ] Develop employee onboarding script.
 - [ ] Develop employee offboarding script.
 - [ ] Implement input validation.
@@ -461,8 +467,8 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 
 ### Testing and Evaluation
 
-- [ ] Establish manual onboarding performance baseline.
-- [ ] Establish manual offboarding performance baseline.
+- [x] Establish manual onboarding performance baseline.
+- [x] Establish manual offboarding performance baseline.
 - [ ] Test automated onboarding.
 - [ ] Test automated offboarding.
 - [ ] Validate account creation accuracy.
@@ -629,6 +635,14 @@ The infrastructure transition did not modify the project's business requirements
 
 ---
 
+### Manual Onboarding Data-Entry Discrepancy
+
+Employee EMP014 was created with the surname Philips and username aphilips rather than the original Phillips and aphillips values. Both manual CSV datasets were revised to match the account, and the revised records were verified for consistency before offboarding.
+
+The correction occurred outside the timed onboarding benchmark. The original 1,148-second measurement and the identified discrepancy are retained. This illustrates the importance of consistent input processing and attribute verification; the correction does not retroactively establish perfect original record accuracy.
+
+---
+
 ## Infrastructure Performance
 
 ### Historical HP Laptop Resource Assessment
@@ -661,6 +675,38 @@ Additional resource utilization and performance testing will be conducted during
 
 ---
 
+## Manual Employee Lifecycle Benchmark Results
+
+**Benchmark Date:** November 29, 2026
+
+Nine fictional employees (EMP010–EMP018) were manually provisioned and subsequently disabled using Active Directory Users and Computers (ADUC). PowerShell was used for final verification. The automated cohort (EMP001–EMP009) remains reserved for subsequent testing.
+
+| Metric | Onboarding | Offboarding | Combined |
+|---|---:|---:|---:|
+| Requested operations | 9 | 9 | 18 |
+| Successful operations | 9 | 9 | 18 |
+| Elapsed time (MM:SS) | 19:08 | 04:18 | 23:26 |
+| Elapsed seconds | 1,148 | 258 | 1,406 |
+| Average seconds per operation | 127.56 | 28.67 | 78.11 |
+| Reported operation success | 100% | 100% | 100% |
+| Identified discrepancies | 1 | 0 | 1 |
+
+Original onboarding record accuracy was 88.89% based on the reported verification and one identified discrepancy. Account creation success is distinct from attribute accuracy. All nine manual accounts were reported disabled and retained in their original OUs.
+
+### Automation Performance Targets
+
+| Process | Manual baseline (seconds) | Maximum automated time (seconds) | Target reduction |
+|---|---:|---:|---:|
+| Onboarding | 1,148 | 574 | 50% |
+| Offboarding | 258 | 129 | 50% |
+| Combined | 1,406 | 703 | 50% |
+
+Timing includes request processing, account configuration and final verification, but excludes tool preparation, screenshots and documentation. Each manual benchmark was a single stopwatch-measured execution. The post-benchmark EMP014 correction time was not measured. Automated results remain pending.
+
+[Detailed benchmark results](testing/manual-baseline-results.md) | [Manual benchmark evidence](screenshots/04-manual-baseline/README.md)
+
+---
+
 ## Success Criteria
 
 | Metric | Target | Actual Result | Status |
@@ -670,7 +716,7 @@ Additional resource utilization and performance testing will be conducted during
 | Departmental OU Placement Accuracy | 100% | Not measured | Pending |
 | Employee Account Deactivation Accuracy | 100% | Not measured | Pending |
 
-Manual and automated processing times will be measured and compared under comparable test conditions.
+Manual processing times have been measured. Automated processing times will be measured and compared under equivalent processing and verification conditions.
 
 Initial test results, corrective actions, and retest results will be documented separately.
 
@@ -742,6 +788,9 @@ A final repository security review remains pending.
 - Active Directory Users and Computers administration.
 - Domain controller diagnostic testing.
 - Foundational identity and access management.
+- Manual employee account provisioning and deactivation.
+- Employee identity, account attribute and OU verification.
+- Account password-change requirement configuration.
 
 #### Troubleshooting and Operational Support
 
@@ -762,6 +811,7 @@ A final repository security review remains pending.
 - GitHub repository management.
 - Version control through GitHub commits.
 - Local Git configuration and repository cloning.
+- Local commits and authenticated GitHub push validation.
 
 #### PowerShell Development and Data Validation
 
@@ -771,6 +821,8 @@ A final repository security review remains pending.
 - Departmental distribution and required field validation.
 - Employee identity matching.
 - Benchmark dataset and error-handling test design.
+- Manual performance benchmarking and quantitative analysis.
+- Post-benchmark discrepancy documentation and dataset revision.
 
 ### Planned Through Remaining Implementation
 
@@ -782,7 +834,7 @@ A final repository security review remains pending.
 - Infrastructure automation.
 - Input validation and error handling.
 - Functional testing.
-- Performance benchmarking.
+- Automated performance benchmarking and comparative evaluation.
 - Automation execution documentation.
 - Project acceptance evaluation.
 
@@ -797,6 +849,8 @@ The following resources document the project's technical requirements, implement
 | [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, configuration history, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
 | [Original Infrastructure Evidence](screenshots/01-infrastructure-setup/README.md) | Historical HP laptop infrastructure provisioning, resource optimization, Windows Server deployment, troubleshooting, and operational stability evidence. |
+| [Manual Benchmark Results](testing/manual-baseline-results.md) | Measured manual processing times, accuracy observation, methodology, limitations and automation targets. |
+| [Manual Benchmark Evidence](screenshots/04-manual-baseline/README.md) | Ten screenshots supporting manual provisioning, deactivation and verification. |
 | [Employee Test Datasets](data/README.md) | CSV schemas, benchmark design, error scenarios, and data integrity results. |
 | [Automation Development Evidence](screenshots/03-automation-development/README.md) | Development environment and dataset validation evidence. |
 | [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/README.md) | Desktop hardware assessment, virtualization deployment, Windows Server configuration, networking, Active Directory, DNS, and infrastructure validation evidence. |
@@ -805,14 +859,15 @@ Historical implementation evidence is retained to demonstrate the project's deve
 
 ### Implementation Evidence
 
-A total of 50 screenshots have been captured across the infrastructure and automation development evidence collections. The two new dataset screenshots are prepared for the next repository commit.
+A total of 60 screenshots have been collected across four evidence directories. The ten manual benchmark screenshots are present locally and prepared for the next repository commit.
 
 | Evidence Collection | Screenshots |
 |---|---|
 | Original Infrastructure Setup | 31 |
 | Desktop Infrastructure Deployment | 17 |
 | Automation Development | 2 |
-| **Total** | **50** |
+| Manual Benchmarking | 10 |
+| **Total** | **60** |
 
 #### Original Infrastructure Evidence
 
@@ -853,6 +908,14 @@ Original screenshot numbering preserves the implementation sequence. Screenshots
 
 - Employee dataset inventory and record counts.
 - Consolidated employee dataset integrity validation.
+
+#### Manual Benchmark Evidence
+
+- Departmental manual account creation.
+- Employee account attribute verification.
+- Pre-offboarding enabled account verification.
+- Departmental disabled account evidence.
+- Final disabled account status and OU verification.
 
 Sensitive information review and appropriate redaction are incorporated into the evidence preparation process.
 
@@ -901,19 +964,21 @@ The project currently remains within its original zero-dollar additional impleme
 - Six fictional employee datasets and standard data integrity validation.
 - Manual and automated benchmark dataset preparation.
 - Error-handling test scenario preparation.
+- GitHub push validation.
+- Manual onboarding and offboarding benchmarks.
+- Manual performance baseline and post-benchmark discrepancy documentation.
+- Manual benchmark evidence collection.
 
 The infrastructure satisfies the targeted functional prerequisites for employee lifecycle automation development.
 
 ### Next Implementation Activities
 
-1. Review, commit, and push the development checkpoint.
-2. Establish consistent benchmarking procedures and timing boundaries.
-3. Establish manual employee onboarding and offboarding performance baselines.
-4. Develop the employee onboarding PowerShell script.
-5. Develop the employee offboarding PowerShell script.
-6. Implement input validation, error handling, and operation confirmation.
-7. Perform functional and performance testing.
-8. Evaluate results against the established acceptance criteria.
+1. Review, commit, and push the manual benchmarking checkpoint.
+2. Develop the employee onboarding PowerShell script.
+3. Develop the employee offboarding PowerShell script.
+4. Implement input validation, secure password handling, error handling, and operation confirmation.
+5. Perform automated functional, accuracy, error-handling and performance testing.
+6. Compare results against the manual baseline and evaluate the established acceptance criteria.
 
 Sustained infrastructure performance, operating system update compliance, automation functionality, and project acceptance criteria remain pending formal evaluation.
 

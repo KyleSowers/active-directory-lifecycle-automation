@@ -2082,4 +2082,533 @@ Planned activities include:
 **Next Milestone:** PowerShell Employee Lifecycle Automation Development
 
 
+
+---
+
+
+## November 29, 2026 — Employee Onboarding Automation Development and Validation
+
+### SDLC Phase
+
+Development
+
+### Objective
+
+Develop, deploy, and validate a PowerShell-based employee onboarding solution capable of creating Active Directory employee accounts from a CSV dataset while improving processing efficiency, configuration accuracy, consistency, and operational safety.
+
+### Development Environment
+
+| Component | Configuration |
+|---|---|
+| Development Host | Physical Windows Desktop |
+| Development Application | Visual Studio Code |
+| Version Control | Git and GitHub |
+| Execution Environment | DC01 Virtual Machine |
+| Server Operating System | Windows Server 2022 Standard Evaluation |
+| Execution PowerShell Version | 5.1.20348.558 |
+| Active Directory Domain | corp.example.test |
+| Domain Controller | DC01.corp.example.test |
+| Deployment Directory | C:\ADLifecycle |
+| Network | Isolated CorpLab Internal Network |
+
+### Activities Completed
+
+#### 1. Employee Onboarding Script Development
+
+Developed the employee onboarding automation script:
+
+`scripts/Invoke-EmployeeOnboarding.ps1`
+
+The script was developed using a modular approach to separate environment validation, dataset processing, employee record validation, duplicate account detection, account provisioning, configuration verification, and execution reporting.
+
+Implemented functionality includes:
+
+- Parameterized CSV dataset selection.
+- Active Directory module availability validation.
+- Target domain and domain controller validation.
+- Required CSV column validation.
+- Employee record validation.
+- Employee identifier and username format validation.
+- Departmental organizational unit mapping.
+- Organizational unit availability validation.
+- Existing account detection using employee ID, username, and user principal name.
+- Secure interactive temporary password entry.
+- Active Directory employee account creation.
+- Departmental organizational unit assignment.
+- Required employee attribute configuration.
+- Enabled account configuration.
+- Required password change at initial logon.
+- PowerShell ShouldProcess functionality.
+- WhatIf execution previews.
+- Confirm parameter support.
+- Exception handling.
+- Independent per-account configuration checks within the onboarding script.
+- Structured execution results.
+- Processing duration measurements.
+- Employee and attribute accuracy calculations.
+- Batch completion reporting.
+
+The script was designed for compatibility with Windows PowerShell 5.1 and the Active Directory PowerShell module.
+
+#### 2. Source Code Review and Syntax Validation
+
+Reviewed the completed onboarding script before deployment.
+
+The review included:
+
+- PowerShell syntax and parameter declarations.
+- Strict mode configuration.
+- Execution timing boundaries.
+- Organizational unit verification logic.
+- WhatIf parameter propagation.
+- Account creation attempt tracking.
+- Batch completion calculations.
+- Structured result reporting.
+
+Identified issues were corrected before functional testing.
+
+PowerShell parser validation confirmed zero source script syntax errors.
+
+#### 3. Script Deployment and Integrity Validation
+
+Established the following deployment directory structure on DC01:
+
+```text
+C:\ADLifecycle\
+├── scripts\
+├── data\
+├── logs\
+└── testing\
+```
+
+Transferred the onboarding script and standard employee onboarding CSV dataset from the physical development host to DC01.
+
+Validated:
+
+- Script availability.
+- CSV dataset availability.
+- PowerShell compatibility.
+- Active Directory service availability.
+- Script syntax.
+- Employee record count.
+- Absence of existing automated benchmark employee accounts.
+
+Normalized SHA-256 hashes were used to verify that the source and deployed onboarding script contents matched.
+
+Deployment validation was completed successfully.
+
+#### 4. WhatIf Safety Testing
+
+Executed the onboarding script using the WhatIf parameter before performing live account creation.
+
+The initial safety test processed nine employee records without attempting or performing account creation.
+
+| Metric | Result |
+|---|---:|
+| Employee records processed | 9 |
+| Previewed accounts | 9 |
+| Attempted account creations | 0 |
+| Accounts created | 0 |
+| Execution failures | 0 |
+| Execution duration | 0.94 seconds |
+
+Independent directory verification confirmed that no automated benchmark employee accounts had been created.
+
+The initial WhatIf safety test passed.
+
+#### 5. Execution Reporting Correction
+
+During initial WhatIf testing, the BatchCompletionPercent property was identified as missing from the execution summary.
+
+The batch completion calculation existed within the script but had not been included in the structured summary object.
+
+The source script was corrected, redeployed, and revalidated.
+
+The subsequent WhatIf retest confirmed:
+
+- Nine employee records previewed.
+- Zero attempted account creations.
+- Zero execution failures.
+- Correct batch completion reporting.
+- Zero existing automated benchmark accounts.
+
+The retest completed in 0.95 seconds.
+
+Normalized SHA-256 hash comparison confirmed that the corrected source and deployed onboarding scripts matched.
+
+#### 6. Automated Employee Onboarding Benchmark
+
+Executed the onboarding script against the standard nine-employee onboarding dataset.
+
+The dataset contained three fictional employees from each department:
+
+- Information Technology.
+- Human Resources.
+- Sales.
+
+The initial execution produced the following script-reported results:
+
+| Metric | Result |
+|---|---:|
+| Employee records processed | 9 |
+| Successful account creations | 9 |
+| Attempted account creations | 9 |
+| Rejected records | 0 |
+| Skipped records | 0 |
+| Execution failures | 0 |
+| Verification failures | 0 |
+| Passed attribute checks | 99 of 99 |
+| Employee configuration accuracy | 100% |
+| Attribute configuration accuracy | 100% |
+| Batch completion | 100% |
+| Total processing duration | 38.62 seconds |
+| Average processing duration | 4.29 seconds |
+
+The initial script execution reported successful completion.
+
+#### 7. Manual and Automated Performance Comparison
+
+Compared the initial automated onboarding execution against the previously established manual onboarding benchmark.
+
+| Metric | Manual | Automated |
+|---|---:|---:|
+| Employee records | 9 | 9 |
+| Total processing time | 1,148.00 seconds | 38.62 seconds |
+| Average processing time | 127.56 seconds | 4.29 seconds |
+
+The initial automated execution demonstrated:
+
+- 1,109.38 seconds of measured processing time saved.
+- 96.64% measured processing time reduction.
+- Approximately 29.72 times the manual processing speed.
+
+The measured execution time exceeded the project performance improvement target of at least 50%.
+
+These results represent initial script execution performance rather than the complete independently validated onboarding outcome.
+
+#### 8. Independent Verification Discrepancy
+
+Following the initial automated onboarding execution, a virtual machine interruption required a restart.
+
+Subsequent independent Active Directory verification identified that one expected employee account was missing.
+
+| Attribute | Expected Value |
+|---|---|
+| Employee ID | EMP009 |
+| Employee Name | Robert Hayes |
+| Username | rhayes |
+| Department | Sales |
+| Job Title | Sales Associate |
+
+Additional directory searches using the employee identifier, username, and employee name did not locate the account.
+
+The initial independent verification produced the following results:
+
+| Metric | Expected | Actual |
+|---|---:|---:|
+| Employee accounts | 9 | 8 |
+| Verified employee records | 9 | 8 |
+| Confirmed attribute checks | 99 | 88 |
+| Employee configuration accuracy | 100% | 88.89% |
+
+The initial independent verification failed to satisfy the project accuracy requirement.
+
+Although the discrepancy was identified following the virtual machine restart, the available evidence did not conclusively establish its underlying cause.
+
+The original execution results were retained to preserve an accurate development and testing history.
+
+#### 9. Domain Controller Health Validation
+
+Performed targeted domain controller diagnostic testing before corrective action.
+
+```powershell
+dcdiag /test:Advertising /test:Services /test:SysVolCheck /test:NetLogons
+```
+
+| Diagnostic Test | Result |
+|---|---|
+| Connectivity | Passed |
+| Advertising | Passed |
+| SysVolCheck | Passed |
+| NetLogons | Passed |
+| Services | Passed |
+
+The tested domain controller functions were operational at the time of validation.
+
+The diagnostic results did not establish the cause of the missing employee account.
+
+#### 10. Automated Recovery and Duplicate Account Prevention
+
+Reused the original employee onboarding dataset to evaluate whether the automation could identify existing accounts and provision only the missing employee account.
+
+No modifications to the standard onboarding dataset were required.
+
+First, executed a recovery preview using WhatIf.
+
+| Metric | Result |
+|---|---:|
+| Employee records processed | 9 |
+| Existing accounts skipped | 8 |
+| Missing accounts previewed | 1 |
+| Attempted account creations | 0 |
+| Execution failures | 0 |
+| Preview duration | 1.37 seconds |
+
+The preview correctly identified EMP009 as the only employee requiring account creation.
+
+Subsequently executed the live recovery operation.
+
+| Metric | Result |
+|---|---:|
+| Employee records processed | 9 |
+| Existing accounts skipped | 8 |
+| Accounts successfully recovered | 1 |
+| Attempted account creations | 1 |
+| Execution failures | 0 |
+| Verification failures | 0 |
+| Passed attribute checks | 11 of 11 |
+| Attempted employee accuracy | 100% |
+| Attribute accuracy | 100% |
+| Batch completion | 11.11% |
+| Recovery execution duration | 15.56 seconds |
+
+The recovery operation successfully created the missing employee account without creating duplicate accounts.
+
+The batch completion percentage of 11.11% was expected because eight employee accounts already existed and only one required provisioning.
+
+This activity demonstrated the ability to safely rerun the onboarding automation against a partially completed dataset.
+
+#### 11. Final Independent Account Verification
+
+Following recovery, independently verified all nine employee accounts against the original onboarding dataset.
+
+Each account was evaluated against eleven configuration requirements:
+
+1. Employee ID.
+2. First name.
+3. Last name.
+4. Display name.
+5. Security Account Manager account name.
+6. User principal name.
+7. Department.
+8. Job title.
+9. Enabled account status.
+10. Required password change at initial logon.
+11. Organizational unit placement.
+
+The final independent verification produced the following results:
+
+| Metric | Expected | Actual | Status |
+|---|---:|---:|---|
+| Employee accounts | 9 | 9 | Passed |
+| Verified employee accounts | 9 | 9 | Passed |
+| Attribute checks | 99 | 99 | Passed |
+| Employee configuration accuracy | 100% | 100% | Passed |
+| Attribute configuration accuracy | 100% | 100% | Passed |
+
+All nine employee accounts satisfied the required configuration checks.
+
+The valid-record onboarding accuracy requirement was satisfied following corrective action and independent retesting.
+
+#### 12. Recovery-Adjusted Performance Evaluation
+
+Combined the initial automated onboarding execution duration with the live recovery execution duration.
+
+| Activity | Duration |
+|---|---:|
+| Manual onboarding baseline | 1,148.00 seconds |
+| Initial automated execution | 38.62 seconds |
+| Automated recovery execution | 15.56 seconds |
+| Combined automated execution | 54.18 seconds |
+| Combined execution time saved | 1,093.82 seconds |
+| Combined execution time reduction | 95.28% |
+
+The combined automation execution duration remained below the maximum onboarding performance target of 574 seconds.
+
+The combined execution measurement excludes the virtual machine interruption, restart, troubleshooting, diagnostic testing, recovery preview, and independent verification.
+
+Therefore, the combined execution duration does not represent the complete end-to-end recovery time.
+
+#### 13. Reusable Independent Verification Script Development
+
+Developed a dedicated read-only PowerShell testing script:
+
+`testing/Test-EmployeeOnboarding.ps1`
+
+The script was developed to make independent employee configuration verification repeatable and separate from the account provisioning automation.
+
+Implemented functionality includes:
+
+- Parameterized CSV dataset selection.
+- Active Directory domain validation.
+- Required CSV column validation.
+- Incomplete employee record detection.
+- Duplicate employee identifier detection.
+- Independent employee account queries.
+- Missing account detection.
+- Directory query exception handling.
+- Eleven employee configuration checks.
+- Dynamic verification totals.
+- Failed attribute reporting.
+- Employee and attribute accuracy calculations.
+- Structured verification results.
+
+The source script passed PowerShell syntax validation with zero detected errors.
+
+The script was deployed to the DC01 testing directory and successfully executed against the standard employee onboarding dataset.
+
+| Metric | Actual Result |
+|---|---:|
+| Expected employees | 9 |
+| Verified employees | 9 |
+| Failed employees | 0 |
+| Missing employees | 0 |
+| Verification errors | 0 |
+| Expected attribute checks | 99 |
+| Passed attribute checks | 99 |
+| Employee configuration accuracy | 100% |
+| Attribute configuration accuracy | 100% |
+| Overall verification status | Passed |
+
+The reusable verification script confirmed that all nine employee accounts continued to satisfy the required configuration checks at the time of execution.
+
+The deployed verification script was functionally validated but was not independently hash-verified against the source file.
+
+Additional negative-path testing of the verification script remains outstanding.
+
+### Technical Decisions
+
+| Decision | Rationale |
+|---|---|
+| Modular PowerShell script design | Improves readability, maintainability, and separation of responsibilities. |
+| Parameterized CSV input | Supports reusable employee lifecycle processing. |
+| Explicit domain controller targeting | Maintains consistent directory query and account provisioning targets. |
+| Departmental organizational unit mapping | Provides consistent account placement. |
+| Duplicate account detection | Prevents repeated provisioning of existing employee accounts. |
+| Secure interactive password entry | Avoids storing plaintext passwords in scripts or CSV datasets. |
+| WhatIf support | Allows account provisioning operations to be previewed before execution. |
+| Structured execution results | Supports measurable performance and configuration reporting. |
+| Independent verification script | Separates account provisioning from repeatable quality assurance. |
+| Retention of initial and recovery results | Preserves accurate testing history and demonstrates corrective action. |
+| Deferral of mixed-record error testing | Preserves the standard benchmark employee population for automated offboarding testing. |
+
+### Issues Identified and Corrective Actions
+
+| Issue | Corrective Action | Outcome |
+|---|---|---|
+| Missing batch completion summary property | Updated the structured execution summary, redeployed the script, and repeated WhatIf testing. | Resolved and retested successfully. |
+| Missing EMP009 employee account during independent verification | Validated domain controller health, previewed recovery, and reran the onboarding automation against the original dataset. | Account recovered and independently verified. |
+| Independent verification initially depended on manually executed commands | Developed and executed a reusable read-only verification script. | Standard dataset verification passed. |
+
+The underlying cause of the missing employee account remains undetermined.
+
+### Project Scope and Budget Impact
+
+No additional software licenses, hardware purchases, cloud services, or direct project expenses were required during this development milestone.
+
+The corrective actions remained within the approved employee lifecycle automation project scope.
+
+The reusable verification script supports the existing project accuracy and evaluation requirements.
+
+| Budget Item | Cost |
+|---|---:|
+| Additional software | $0.00 |
+| Additional project hardware | $0.00 |
+| Cloud services | $0.00 |
+| Additional direct project expenses | $0.00 |
+| Total direct project expenditure to date | $0.00 |
+
+The previously documented personal desktop purchase remains outside the direct project budget.
+
+### Requirements Progress
+
+| Requirement Area | Current Status |
+|---|---|
+| CSV-driven employee processing | Valid-record functionality demonstrated |
+| Automated employee account creation | Passed following recovery |
+| Departmental organizational unit assignment | Passed |
+| Existing employee account detection | Passed |
+| Duplicate account prevention | Passed |
+| WhatIf safety functionality | Passed |
+| Explicit Confirm parameter testing | Pending |
+| Valid-record onboarding configuration accuracy | Passed following recovery |
+| Onboarding execution performance | Measured execution target exceeded |
+| Secure password handling | Implemented and demonstrated for standard onboarding |
+| Structured execution reporting | Passed for standard onboarding and recovery |
+| Independent configuration verification | Passed |
+| Reusable verification script | Standard dataset execution passed |
+| Invalid input handling | Implemented in onboarding script; functional testing pending |
+| Automated employee offboarding | Pending |
+| Overall employee lifecycle acceptance testing | Pending |
+
+### Supporting Documentation and Evidence
+
+The following repository resources support this development milestone:
+
+- [Employee Onboarding Automation Script](../scripts/Invoke-EmployeeOnboarding.ps1)
+- [Independent Onboarding Verification Script](../testing/Test-EmployeeOnboarding.ps1)
+- [Standard Employee Onboarding Dataset](../data/employees-onboarding.csv)
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Automated Onboarding Test Results](../testing/automated-onboarding-results.md)
+- [Automation Development Screenshot Evidence](../screenshots/03-automation-development/README.md)
+
+### Evidence Inventory
+
+| Evidence Category | Screenshot Count |
+|---|---:|
+| Initial Infrastructure Setup | 31 |
+| Desktop Infrastructure | 17 |
+| Automation Development | 16 |
+| Manual Baseline | 10 |
+| Total Project Screenshots | 74 |
+
+### Limitations and Outstanding Risks
+
+- The automated onboarding benchmark used nine fictional employee accounts.
+- The underlying cause of the missing employee account remains undetermined.
+- Long-term infrastructure stability and account persistence have not been established.
+- Automated execution timing excludes independent verification and interruption recovery overhead.
+- A shared temporary password was used as a laboratory simplification.
+- Password change requirements were validated through directory attributes rather than interactive authentication.
+- Mixed-record error handling tests remain pending.
+- Explicit Confirm parameter behavior remains to be functionally tested.
+- Production-scale performance and operational reliability have not been evaluated.
+
+### Milestone Outcome
+
+The valid-record employee onboarding automation was successfully developed, deployed, and demonstrated.
+
+The initial automated execution achieved a 96.64% measured processing time reduction compared with the manual onboarding baseline.
+
+Following identification and recovery of a missing employee account, the combined automation execution duration demonstrated a 95.28% measured processing time reduction.
+
+Final independent verification and subsequent reusable verification script execution confirmed that all nine employee accounts satisfied all 99 required configuration checks.
+
+The project demonstrated successful account provisioning, departmental organizational unit assignment, duplicate account prevention, safe execution previews, selective account recovery, and repeatable independent configuration validation.
+
+The original failed independent verification remains documented alongside the successful corrective action and retest.
+
+### Next Planned Activities
+
+1. Complete the onboarding development documentation checkpoint.
+2. Update project requirements and acceptance criteria tracking.
+3. Update the main repository README.
+4. Commit and push the onboarding development milestone to GitHub.
+5. Develop the employee offboarding automation script.
+6. Conduct automated offboarding safety and performance testing.
+7. Independently verify disabled employee account configurations.
+8. Conduct mixed-record onboarding and offboarding error handling tests.
+9. Complete overall employee lifecycle acceptance testing.
+
+### Current Project Status
+
+Development — Employee Lifecycle Automation
+
+**Valid-Record Onboarding Milestone: Passed Following Recovery**
+
+**Automated Employee Offboarding: Pending**
+
+**Overall Project Acceptance: Pending**
+
+
 ---

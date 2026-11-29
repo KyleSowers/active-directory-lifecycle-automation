@@ -79,7 +79,7 @@ The desktop provides increased processing, memory, and storage capacity for cont
 
 Hardware specifications and virtualization availability have been verified through PowerShell and Windows Task Manager.
 
-Actual virtualization functionality and sustained workload performance remain pending validation on the new host.
+Desktop virtualization functionality has been demonstrated through DC01 deployment and automation testing. Sustained workload performance and long-term stability remain pending validation.
 
 
 ### 5.2 Virtualization Platform
@@ -91,13 +91,13 @@ Actual virtualization functionality and sustained workload performance remain pe
 | Revision | r175245 |
 | Host Operating System | Windows 11 Home |
 | Hardware Virtualization | Enabled |
-| Installation Status | completed |
+| Installation Status | Completed |
 | Command-Line Administration | Verified |
 | Licensing Cost | $0 |
 
 Oracle VirtualBox remains the selected virtualization platform.
 
-The previous installation was successfully validated on the HP laptop. A new installation will be performed and validated on the desktop workstation.
+The previous installation was successfully validated on the HP laptop. The desktop installation has also been completed and functionally validated.
 
 
 ### 5.3 Virtual Machine Environment
@@ -188,7 +188,7 @@ The Active Directory environment must support the following:
 
 The Active Directory forest, domain controller, DNS services, and departmental organizational units have been successfully deployed and validated.
 
-Employee account creation, account deactivation, CSV processing, and automated account verification remain pending development and testing.
+CSV-driven onboarding, account creation, departmental placement, and independent configuration verification have been demonstrated for the standard nine-employee cohort following recovery. Automated offboarding and mixed-record testing remain pending.
 
 
 ### 5.6 Network Requirements
@@ -369,7 +369,7 @@ The new desktop provides 16 GB of physical memory, ten processor cores, and a 1 
 
 Initial hardware assessments identified approximately 8.9 GB of available physical memory before virtual machine provisioning.
 
-The revised virtual machine configuration will initially allocate 6144 MB of memory and four virtual CPUs.
+The implemented virtual machine configuration allocates 6144 MB of memory and four virtual CPUs.
 
 Sustained infrastructure performance remains pending validation.
 
@@ -379,7 +379,7 @@ Historical infrastructure limitations, troubleshooting activities, and correctiv
 
 The desktop computer was acquired as part of a separately planned personal hardware upgrade rather than a purchase specifically required by the capstone project.
 
-The desktop will be utilized as an available personal computing resource.
+The desktop is utilized as an available personal computing resource.
 
 Total direct additional project implementation costs remain $0.
 
@@ -440,7 +440,7 @@ Onboarding validation will verify:
 - Correct username assignment.
 - Correct departmental organizational unit placement.
 
-offboarding validation will verify:
+Offboarding validation will verify:
 
 - Correct identification of the requested employee account.
 - Successful disabling of the requested account.
@@ -476,9 +476,9 @@ Actual results will be compared against the established acceptance criteria to d
 
 | ID | Status | Validation Method |
 |---|---|---|
-| BR-01 | Pending | Manual versus automated onboarding time comparison |
+| BR-01 | Passed | Initial execution reduction 96.64%; combined execution reduction 95.28% |
 | BR-02 | Pending | Manual versus automated offboarding time comparison |
-| BR-03 | Pending | Account accuracy and consistency testing |
+| BR-03 | In Progress | Account accuracy and consistency testing |
 | BR-04 | Pending | Employee account disabling and status verification |
 | BR-05 | Met to Date | Implementation cost tracking |
 | BR-06 | Met to Date | Active Directory and PowerShell compatibility testing |
@@ -488,26 +488,26 @@ Actual results will be compared against the established acceptance criteria to d
 
 | ID | Status | Validation Method |
 |---|---|---|
-| FR-01 | Pending | CSV import testing |
-| FR-02 | Pending | Active Directory account creation testing |
-| FR-03 | Pending | Organizational unit placement verification |
-| FR-04 | Pending | Username-based account lookup testing |
+| FR-01 | In Progress | Standard onboarding CSV import passed; offboarding pending |
+| FR-02 | Passed | Nine standard accounts created and independently verified following recovery |
+| FR-03 | Passed | Nine of nine standard accounts in correct departmental OUs |
+| FR-04 | In Progress | Onboarding duplicate lookup and independent username lookup passed; offboarding pending |
 | FR-05 | Pending | Account disabling testing |
-| FR-06 | Pending | Successful operation confirmation testing |
-| FR-07 | Pending | Error handling and failure testing |
-| FR-08 | Pending | Account configuration and status verification |
+| FR-06 | In Progress | Onboarding structured success reporting demonstrated; offboarding pending |
+| FR-07 | In Progress | Exception handling implemented; mixed-record testing pending |
+| FR-08 | In Progress | Onboarding 99 of 99 configuration checks passed following recovery; offboarding pending |
 
 
 ### 10.4 Nonfunctional Requirements Status
 
 | ID | Status | Validation Method |
 |---|---|---|
-| NFR-01 | Pending | Processing time reduction calculation |
-| NFR-02 | Pending | Onboarding accuracy calculation |
+| NFR-01 | In Progress | Onboarding execution reduction 95.28% including live recovery; offboarding and combined lifecycle evaluation pending |
+| NFR-02 | In Progress | Standard cohort 100% after recovery; additional valid mixed-record request pending |
 | NFR-03 | Pending | Offboarding accuracy calculation |
 | NFR-04 | In Progress | Repository and credential exposure review |
-| NFR-05 | Pending | PowerShell script review |
-| NFR-06 | Pending | Execution instructions and operation results review |
+| NFR-05 | In Progress | Onboarding and verification scripts reviewed; offboarding pending |
+| NFR-06 | In Progress | Onboarding execution and results demonstrated; full lifecycle instructions pending |
 | NFR-07 | Met to Date | Implementation cost tracking |
 | NFR-08 | In Progress | Technical documentation and configuration review |
 
@@ -551,7 +551,7 @@ Actual results will be compared against the established acceptance criteria to d
 
 All targeted infrastructure functional validation activities have passed.
 
-The infrastructure is ready for employee lifecycle automation development.
+The infrastructure has supported standard onboarding and recovery testing. Targeted diagnostics passed after the interruption; the cause of the missing account and long-term stability remain unresolved.
 
 Historical HP laptop validation results and infrastructure limitations remain documented in the implementation journal and original infrastructure evidence directory.
 
@@ -560,14 +560,14 @@ Historical HP laptop validation results and infrastructure limitations remain do
 
 | ID | Status |
 |---|---|
-| D-01 | In Progress |
-| D-02 | Pending |
-| D-03 | Pending |
+| D-01 | Passed |
+| D-02 | Passed |
+| D-03 | In Progress |
 | D-04 | Pending |
-| D-05 | Pending |
-| D-06 | Pending |
-| D-07 | Pending |
-| D-08 | Pending |
+| D-05 | Passed |
+| D-06 | In Progress |
+| D-07 | In Progress |
+| D-08 | In Progress |
 | D-09 | In Progress |
 | D-10 | Pending |
 
@@ -576,8 +576,8 @@ Historical HP laptop validation results and infrastructure limitations remain do
 
 | ID | Target | Actual Result | Status |
 |---|---|---|---|
-| AC-01 | At least 50% | Not measured | Pending |
-| AC-02 | 100% | Not measured | Pending |
+| AC-01 | At least 50% | Onboarding: 96.64% initial; 95.28% combined execution; offboarding pending | In Progress |
+| AC-02 | 100% | Standard cohort: 9 of 9 following recovery; mixed-record valid request pending | In Progress |
 | AC-03 | 100% | Not measured | Pending |
 
 
@@ -607,16 +607,16 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | Error-handling execution | Pending |
 | Manual onboarding benchmark | Passed |
 | Manual offboarding benchmark | Passed |
-| Automated onboarding execution | Pending |
+| Automated onboarding execution | Passed |
 | Automated offboarding execution | Pending |
-| PowerShell script compatibility testing | Pending |
-| Performance improvement validation | Pending |
+| PowerShell script compatibility testing | In Progress |
+| Performance improvement validation | In Progress |
 
 **Validation Date:** November 29, 2026
 
 Development environment configuration and standard employee dataset validation have been completed successfully.
 
-The functional behavior, accuracy, reliability, and performance of the automation solution remain subject to subsequent implementation and testing.
+Standard onboarding functionality and Windows PowerShell 5.1 compatibility have been demonstrated. Overall lifecycle reliability, error handling, and performance evaluation remain in progress.
 
 Supporting evidence:
 
@@ -671,13 +671,13 @@ The post-benchmark dataset revision does not retroactively change the original o
 
 | Evaluation Criterion | Required Result | Actual Result | Status |
 |---|---|---|---|
-| Automated Onboarding Processing Time | 574 seconds or less | Not measured | Pending |
+| Automated Onboarding Processing Time | 574 seconds or less | 38.62 seconds initial; 54.18 seconds combined execution | Passed |
 | Automated Offboarding Processing Time | 129 seconds or less | Not measured | Pending |
 | Combined Automated Processing Time | 703 seconds or less | Not measured | Pending |
-| Processing Time Reduction | At least 50% | Not measured | Pending |
-| Automated Onboarding Record Accuracy | 100% | Not measured | Pending |
+| Processing Time Reduction | At least 50% | Onboarding: 95.28% combined execution reduction; offboarding pending | In Progress |
+| Automated Onboarding Record Accuracy | 100% | Standard cohort: 100% following recovery | In Progress |
 | Automated Offboarding Accuracy | 100% | Not measured | Pending |
-| Automated Organizational Unit Placement | 100% | Not measured | Pending |
+| Automated Organizational Unit Placement | 100% | Standard cohort: 9 of 9 correct | In Progress |
 | Automated Account Retention | 100% | Not measured | Pending |
 | Automated Error-Handling Validation | Expected behavior achieved | Not tested | Pending |
 
@@ -694,6 +694,61 @@ The completion of manual benchmarking does not establish satisfaction of the aut
 
 
 
+### 10.10 Automated Onboarding Validation Status
+
+**Validation Date:** November 29, 2026
+
+| Validation Activity | Actual Result | Status |
+|---|---|---|
+| Source and deployed onboarding script syntax | Zero errors | Passed |
+| Normalized onboarding script SHA-256 comparison | Source and deployed content matched | Passed |
+| Initial WhatIf safety test | 9 previewed; 0 created; 0.94 seconds | Passed |
+| Initial batch completion reporting | Summary property missing | Failed |
+| Corrected WhatIf retest | 9 previewed; 0 created; batch completion N/A; 0.95 seconds | Passed |
+| Initial live onboarding execution | 9 reported successful; 99 of 99 internal checks; 38.62 seconds | Passed |
+| Initial independent verification | 8 of 9 accounts; 88 of 99 checks; 88.89% | Failed |
+| Targeted domain controller diagnostics | All five reported tests passed | Passed |
+| Recovery preview | 8 skipped; 1 previewed; 0 attempted; 1.37 seconds | Passed |
+| Live recovery | 8 skipped; 1 created; 11 of 11 checks; 15.56 seconds | Passed |
+| Final independent verification | 9 of 9 accounts; 99 of 99 checks; 100% | Passed |
+| Reusable verification script syntax | Zero errors | Passed |
+| Reusable verification script execution | 9 of 9; 99 of 99; zero missing, failed, or query errors | Passed |
+| Explicit Confirm parameter behavior | Not tested | Pending |
+| Mixed-record onboarding error handling | Not tested | Pending |
+| Automated offboarding | Not tested | Pending |
+
+#### Onboarding Performance Evaluation
+
+| Metric | Result |
+|---|---:|
+| Manual onboarding baseline | 1,148.00 seconds |
+| Maximum automated onboarding target | 574.00 seconds |
+| Initial automated execution | 38.62 seconds |
+| Initial execution time reduction | 96.64% |
+| Live recovery execution | 15.56 seconds |
+| Combined automation execution | 54.18 seconds |
+| Combined execution time saved | 1,093.82 seconds |
+| Combined execution time reduction | 95.28% |
+| Final standard-cohort employee accuracy | 100% |
+| Final standard-cohort attribute accuracy | 100% |
+
+The initial script reported nine successful account creations, but subsequent independent verification found EMP009 missing following a virtual machine restart. The cause was not conclusively established. Recovery created the missing account and skipped eight existing accounts. Both final independent verification and subsequent reusable verification confirmed all 99 configuration checks.
+
+Combined execution timing excludes the interruption, restart, troubleshooting, diagnostics, recovery preview, and independent verification. It is not an end-to-end recovery measurement. The measured onboarding execution target has been met, while overall lifecycle performance remains pending.
+
+The reusable verification script was functionally validated but not independently hash-verified against its source. Negative-path testing remains pending. Password-change configuration was verified through directory attributes, not interactive authentication. Long-term persistence remains unverified.
+
+The nine standard employee accounts remain enabled for automated offboarding. The additional valid onboarding request in the mixed-record dataset must still be tested before closing NFR-02 and AC-02.
+
+#### Supporting Evidence
+
+- [Onboarding Automation Script](../scripts/Invoke-EmployeeOnboarding.ps1)
+- [Reusable Onboarding Verification Script](../testing/Test-EmployeeOnboarding.ps1)
+- [Automated Onboarding Test Results](../testing/automated-onboarding-results.md)
+- [Automation Development Evidence](../screenshots/03-automation-development/README.md)
+- [Implementation Journal](implementation-journal.md)
+
+
 ## 11. Configuration Change History
 
 | Change ID | Date | Component | Original Configuration | Revised Configuration | Justification |
@@ -708,6 +763,7 @@ The completion of manual benchmarking does not establish satisfaction of the aut
 | CHG-08 | November 28, 2026 | Virtual Machine Memory | 3072 MB | 6144 MB | Increase guest memory allocation using the additional physical memory available on the desktop host. |
 | CHG-09 | November 28, 2026 | Virtual Machine Processor Allocation | 2 virtual CPUs | 4 virtual CPUs | Increase processing capacity available to Windows Server and Active Directory services. |
 | CHG-10 | November 28, 2026 | Virtual Machine Storage Capacity | 80 GB dynamic VDI | 100 GB dynamic VDI | Provide additional storage capacity for server services, automation development, and testing. |
+| CHG-11 | November 29, 2026 | Onboarding execution summary | BatchCompletionPercent omitted from summary object | BatchCompletionPercent included | Correct reporting discrepancy identified during WhatIf testing; retest passed. |
 
 All revised desktop virtual machine resource allocations were successfully implemented and validated on November 28, 2026.
 

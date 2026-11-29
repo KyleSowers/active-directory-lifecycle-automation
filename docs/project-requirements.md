@@ -500,8 +500,26 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | CHG-04 | November 26, 2026 | Host Startup Applications | Nonessential startup applications enabled | Selected nonessential startup applications disabled | Improve physical memory availability for virtualization. |
 | CHG-05 | November 27, 2026 | Host AC Power Mode | Best Power Efficiency | Balanced | Support consistent host performance during virtualization. |
 | CHG-06 | November 27, 2026 | Host AC Sleep Timeout | 10 minutes | Never | Reduce the risk of inactivity-related virtual machine interruptions. |
+| CHG-07 | November 28, 2026 | Virtualization Host | HP laptop with Intel Core i3-1125G4 and 8 GB RAM | Desktop workstation with Intel Core Ultra 5 225F and 16 GB RAM | Utilize a separately planned personal hardware upgrade to improve available processing, memory, and storage resources. |
+| CHG-08 | November 28, 2026 | Virtual Machine Memory | 3072 MB | 6144 MB | Increase guest memory allocation using the additional physical memory available on the desktop host. |
+| CHG-09 | November 28, 2026 | Virtual Machine Processor Allocation | 2 virtual CPUs | 4 virtual CPUs | Increase processing capacity available to Windows Server and Active Directory services. |
+| CHG-10 | November 28, 2026 | Virtual Machine Storage Capacity | 80 GB dynamic VDI | 100 GB dynamic VDI | Provide additional storage capacity for server services, automation development, and testing. |
+
+All revised desktop virtual machine resource allocations were successfully implemented and validated on November 28, 2026.
+
+The desktop workstation was acquired as part of a separately planned personal hardware upgrade and was not purchased specifically for the capstone project.
+
+Total direct additional project implementation cost remains $0.
 
 These configuration changes do not modify the project's business requirements, functional requirements, nonfunctional requirements, acceptance criteria, or functional scope.
+
+Historical configuration changes are retained to provide traceability throughout the project implementation lifecycle.
+
+Additional implementation details and supporting evidence are available in the following documents:
+
+- [Implementation Journal](implementation-journal.md)
+- [Original Infrastructure Evidence](../screenshots/01-infrastructure-setup/README.md)
+- [Desktop Infrastructure Evidence](../screenshots/02-desktop-infrastructure/README.md)
 
 Detailed configuration decisions, troubleshooting activities, and validation results are maintained in the [Implementation Journal](implementation-journal.md).
 

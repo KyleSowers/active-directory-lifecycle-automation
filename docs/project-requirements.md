@@ -87,11 +87,13 @@ Actual virtualization functionality and sustained workload performance remain pe
 | **Component** | **Configuration** |
 |---|---|
 | Hypervisor | Oracle VirtualBox |
-| Version | Pending installation |
-| Revision | Pending verification |
-| GUI Framework | Pending verification |
-| Installation Status | Pending |
-| Additional Software Cost | $0 |
+| Version | 7.2.22 |
+| Revision | r175245 |
+| Host Operating System | Windows 11 Home |
+| Hardware Virtualization | Enabled |
+| Installation Status | completed |
+| Command-Line Administration | Verified |
+| Licensing Cost | $0 |
 
 Oracle VirtualBox remains the selected virtualization platform.
 
@@ -100,51 +102,48 @@ The previous installation was successfully validated on the HP laptop. A new ins
 
 ### 5.3 Virtual Machine Environment
 
-| **Component** | **Planned Configuration** |
+| Component | Specification |
 |---|---|
 | Virtual Machine Name | DC01 |
-| Guest Hostname | DC01 |
-| Guest Operating System | Windows Server 2022 Standard Evaluation |
+| Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
+| OS Build | 20348 |
 | Architecture | x64 |
-| OS Build | Pending validation |
 | Virtual CPUs | 4 |
 | Virtual Memory | 6144 MB |
 | Virtual Disk Capacity | 100 GB |
 | Virtual Disk Format | VDI |
-| Storage Allocation | Dynamically allocated |
+| Storage Allocation | Dynamic |
 | Storage Controller | SATA |
-| Network Adapter | Intel PRO/1000 MT Desktop |
-| Network Mode | Internal Network |
-| Internal Network Name | CorpLab |
 | Graphics Controller | VBoxSVGA |
 | Video Memory | 128 MB |
 | EFI | Disabled |
+| Network Mode | Internal Network |
+| Internal Network Name | CorpLab |
+| Guest Additions | Installed |
+| Clipboard Sharing | Host to Guest |
 | Shared Folders | None |
+| Deployment Status | Completed |
+| Functional Validation | Passed |
 
-The revised virtual machine configuration increases allocated memory, virtual processor count, and storage capacity compared to the previous implementation.
+The virtual machine was successfully provisioned on the desktop workstation using the revised resource allocation.
 
-The configuration is intended to reduce resource constraints and improve the development environment for Active Directory administration and PowerShell automation.
+Windows Server installation, virtual hardware configuration, dynamic storage allocation, and guest integration were successfully validated.
 
-All proposed settings remain subject to implementation and validation on the new desktop host.
-
-Previous virtual machine configuration and validation results are retained in the implementation journal.
+Historical HP laptop configuration and infrastructure limitations are retained in the implementation journal and original infrastructure evidence directory.
 
 
-### 5.4 Required Server Roles and Administration Tools
+### 5.4 Required Server Roles
 
-| **Component** | **Purpose** | **Status** |
+| Component | Purpose | Implementation Status |
 |---|---|---|
-| Windows Server 2022 | Server operating system | Pending deployment |
-| Server Manager | Graphical server administration | Pending validation |
-| Windows PowerShell | Command-line administration and automation | Pending guest validation |
-| Active Directory Domain Services | Centralized identity and account management | Pending |
-| Domain Name System (DNS) | Active Directory name resolution | Pending |
-| Active Directory PowerShell Module | Programmatic Active Directory administration | Pending |
-| Active Directory Users and Computers | Graphical directory administration and manual testing | Pending |
-| VirtualBox Guest Additions | Virtual machine integration and usability | Pending |
-| Visual Studio Code | PowerShell script development | Pending |
-| Git | Local repository version control | Pending |
+| Windows Server 2022 | Server operating system | Installed and Validated |
+| Server Manager | Graphical server administration | Operational |
+| Windows PowerShell | Command-line administration and automation | Operational |
+| Active Directory Domain Services | Directory and identity management | Installed and Validated |
+| DNS Server | Domain name resolution and service discovery | Installed and Validated |
+| Active Directory PowerShell Module | Programmatic Active Directory administration | Installed and Validated |
+| Active Directory Users and Computers | Graphical directory administration | Installed and Validated |
 
 
 ### 5.5 Required Active Directory Configuration
@@ -163,6 +162,29 @@ The Active Directory environment must support the following:
 - Account status and organizational unit verification.
 
 
+#### Implemented Active Directory Configuration
+
+| Component | Verified Configuration |
+|---|---|
+| Forest Root Domain | corp.example.test |
+| NetBIOS Domain Name | CORP |
+| Domain Controller | DC01 |
+| Fully Qualified Domain Name | DC01.corp.example.test |
+| Forest Functional Level | Windows Server 2016 |
+| Domain Functional Level | Windows Server 2016 |
+| Global Catalog | Enabled |
+| Writable Domain Controller | Yes |
+| DNS Integration | Active Directory Integrated |
+| IT Organizational Unit | OU=IT,DC=corp,DC=example,DC=test |
+| HR Organizational Unit | OU=HR,DC=corp,DC=example,DC=test |
+| Sales Organizational Unit | OU=Sales,DC=corp,DC=example,DC=test |
+| Departmental OU Deletion Protection | Enabled |
+
+The Active Directory forest, domain controller, DNS services, and departmental organizational units have been successfully deployed and validated.
+
+Employee account creation, account deactivation, CSV processing, and automated account verification remain pending development and testing.
+
+
 ### 5.6 Network Requirements
 
 - Development and testing must occur within an isolated lab environment.
@@ -172,22 +194,37 @@ The Active Directory environment must support the following:
 - External network access must be limited to legitimate lab requirements, such as operating system updates.
 - Network configuration must be documented and validated before automation testing.
 
-The previous virtual machine was configured to use the VirtualBox Internal Network named CorpLab.
+#### Implemented Network Configuration
 
-The same isolated network architecture will be implemented on the new desktop environment.
-
-| **Network Component** | **Planned Configuration** |
+| **Network Component** | **Verified Configuration** |
 |---|---|
+| Network Mode | Internal Network |
 | Internal Network Name | CorpLab |
+| Network Adapter | Intel PRO/1000 MT Desktop |
 | Network Address | 192.168.50.0/24 |
 | Domain Controller IPv4 Address | 192.168.50.10 |
 | Subnet Mask | 255.255.255.0 |
 | Default Gateway | None |
 | Preferred DNS Server | 192.168.50.10 |
+| IPv4 DHCP | Disabled |
+| Promiscuous Mode | Deny |
 | Active Directory Domain | corp.example.test |
 | NetBIOS Domain Name | CORP |
+| External Network Connectivity | Not Configured |
 
-Network configuration and isolation remain pending implementation and validation on the new desktop host.
+Temporary NAT networking was used during initial virtual machine provisioning.
+
+The virtual machine was subsequently transitioned to the isolated VirtualBox Internal Network named CorpLab before Active Directory deployment.
+
+Static IPv4 addressing, DNS client configuration, DNS hostname resolution, and LDAP service discovery were successfully validated.
+
+The implemented network configuration satisfies the technical network prerequisites for employee lifecycle automation development and testing.
+
+#### Supporting Evidence
+
+- [Isolated Network Configuration](../screenshots/02-desktop-infrastructure/10-desktop-isolated-network-configuration.png)
+- [Static IP and DNS Validation](../screenshots/02-desktop-infrastructure/11-desktop-static-ip-and-dns-validation.png)
+- [DNS Server Validation](../screenshots/02-desktop-infrastructure/14-desktop-dns-server-validation.png)
 
 
 ## 6. Project Scope
@@ -353,7 +390,7 @@ Actual results will be compared against the established acceptance criteria to d
 | BR-03 | Pending | Account accuracy and consistency testing |
 | BR-04 | Pending | Employee account disabling and status verification |
 | BR-05 | Met to Date | Implementation cost tracking |
-| BR-06 | Pending | Active Directory and PowerShell compatibility testing |
+| BR-06 | Met to Date | Active Directory and PowerShell compatibility testing |
 
 
 ### 10.3 Functional Requirements Status
@@ -386,40 +423,46 @@ Actual results will be compared against the established acceptance criteria to d
 
 ### 10.5 Infrastructure Validation Status
 
-| **Validation Activity** | **Status** |
+| Validation Activity | Status |
 |---|---|
-| Desktop Hardware Identification | Passed |
-| Host Processor Compatibility | Passed |
-| Hardware Virtualization Availability | Passed |
-| Physical Memory Verification | Passed |
-| Storage Capacity Verification | Passed |
-| Storage Health Verification | Passed |
-| Host Operating System Verification | Passed |
-| VirtualBox Installation | Pending |
-| Virtual Machine Creation | Pending |
-| Dynamic Virtual Disk Allocation | Pending |
-| Virtual Disk Capacity | Pending |
-| Virtual Memory Configuration | Pending |
-| Virtual CPU Configuration | Pending |
-| Virtual Machine Startup | Pending |
-| Windows Server Installation | Pending |
-| Administrator Login | Pending |
-| Server Manager Accessibility | Pending |
-| PowerShell Availability | Pending |
-| Operating System Configuration Validation | Pending |
-| Guest Additions Installation | Pending |
-| Server Hostname Configuration | Pending |
-| Isolated Lab Network Configuration | Pending |
-| Static IP Configuration | Pending |
-| Active Directory Installation | Pending |
-| DNS Configuration | Pending |
-| Organizational Unit Configuration | Pending |
-| Active Directory PowerShell Module Validation | Pending |
-| Sustained Guest Performance | Pending |
+| Desktop Hardware Validation | Passed |
+| Hardware Virtualization | Passed |
+| VirtualBox Installation | Passed |
+| Virtual Machine Provisioning | Passed |
+| Dynamic Virtual Disk Allocation | Passed |
+| Windows Server Installation | Passed |
+| Virtual Machine Resource Configuration | Passed |
+| Guest Additions Installation | Passed |
+| Host-to-Guest Clipboard Functionality | Passed |
+| Server Hostname Configuration | Passed |
+| Isolated Network Configuration | Passed |
+| Static IPv4 Configuration | Passed |
+| DNS Client Configuration | Passed |
+| Active Directory Domain Services Installation | Passed |
+| Domain Controller Promotion | Passed |
+| Active Directory Forest and Domain Validation | Passed |
+| DNS Server Installation | Passed |
+| DNS Hostname Resolution | Passed |
+| LDAP Service Discovery | Passed |
+| Essential Domain Controller Services | Passed |
+| SYSVOL and NETLOGON Shares | Passed |
+| Domain Controller Connectivity | Passed |
+| Domain Controller Advertising | Passed |
+| SysVolCheck Diagnostic | Passed |
+| NetLogons Diagnostic | Passed |
+| Services Diagnostic | Passed |
+| Departmental Organizational Unit Creation | Passed |
+| Departmental OU Deletion Protection | Passed |
+| Active Directory PowerShell Module | Passed |
+| Active Directory Users and Computers | Passed |
+| Long-Term Infrastructure Stability | Pending |
+| Operating System Update Compliance | Not Evaluated |
 
-Infrastructure validation statuses reflect the current desktop implementation environment.
+All targeted infrastructure functional validation activities have passed.
 
-Previously completed infrastructure validation activities on the HP laptop are retained in the implementation journal and supporting evidence directory.
+The infrastructure is ready for employee lifecycle automation development.
+
+Historical HP laptop validation results and infrastructure limitations remain documented in the implementation journal and original infrastructure evidence directory.
 
 
 ### 10.6 Deliverable Status

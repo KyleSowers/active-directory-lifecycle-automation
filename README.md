@@ -10,21 +10,32 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 
 **Project Status:** In Development
 
-**Current Phase:** Desktop Infrastructure Deployment and Validation
+**Current Phase:** Employee Lifecycle Automation Development
+
+**Infrastructure Deployment:** Complete
+
+**Infrastructure Functional Validation:** Passed
 
 **Last Updated:** November 28, 2026
 
+---
+
 ## Project Highlights
 
-- Enterprise identity lifecycle management using Active Directory and PowerShell.
-- Windows Server 2022 infrastructure provisioning and virtualization.
-- Isolated enterprise lab network configuration.
-- Command-line system administration and configuration validation.
+- Enterprise Active Directory infrastructure deployment and administration.
+- Windows Server 2022 provisioning and virtualization.
+- PowerShell-based server configuration and administration.
+- Isolated enterprise lab network implementation.
+- Active Directory forest and domain controller deployment.
+- DNS administration and service discovery validation.
+- Departmental organizational unit implementation.
+- Domain controller health assessment and diagnostic testing.
 - Infrastructure resource planning and hardware transition management.
 - CSV-driven employee account provisioning and deactivation (Planned).
 - Automated account management validation and error handling (Planned).
 - Manual versus automated workflow performance analysis (Planned).
 
+---
 
 ## Project Overview
 
@@ -34,6 +45,9 @@ The solution is designed to reduce repetitive administrative tasks, improve acco
 
 The project encompasses infrastructure provisioning, Windows Server administration, Active Directory configuration, PowerShell automation, performance testing, troubleshooting, and technical documentation.
 
+The underlying Active Directory infrastructure has been successfully deployed and functionally validated. Employee lifecycle automation development and performance evaluation represent the next implementation milestones.
+
+---
 
 ## Business Problem
 
@@ -47,6 +61,7 @@ This project simulates a small business with approximately 50 employees across t
 
 The proposed solution uses CSV-driven PowerShell automation to standardize employee account creation, departmental organizational unit placement, and account deactivation.
 
+---
 
 ## Project Objectives
 
@@ -59,38 +74,58 @@ The proposed solution uses CSV-driven PowerShell automation to standardize emplo
 - Validate account management accuracy.
 - Maintain a zero-dollar additional implementation budget.
 
+---
 
-## Planned System Architecture
+## System Architecture
 
-The following diagram represents the intended lab architecture. Active Directory, DNS, and automation components remain pending implementation.
+The project uses an isolated virtualized Windows Server environment to simulate enterprise identity lifecycle management.
+
+The physical host, virtual machine, internal network, Active Directory forest, DNS services, and departmental organizational units have been implemented and validated.
 
 ```mermaid
 flowchart TD
-    A["HP Physical Host<br/>Windows 11 Home"]
-    B["Oracle VirtualBox"]
-    C["DC01 Virtual Machine<br/>Windows Server 2022"]
-    D["Active Directory Domain Services"]
-    E["DNS"]
-    F["PowerShell Automation"]
-    G["Employee CSV Data"]
+    A["Desktop Physical Host<br/>Windows 11 Home<br/>16 GB DDR5"]
+    B["Oracle VirtualBox 7.2.22"]
+    N["CorpLab Internal Network<br/>192.168.50.0/24"]
+    C["DC01 Virtual Machine<br/>Windows Server 2022<br/>192.168.50.10"]
+    D["Active Directory Domain Services<br/>corp.example.test"]
+    E["Active Directory-Integrated DNS"]
+    F["PowerShell Automation<br/>Planned"]
+    G["Employee CSV Data<br/>Planned"]
     H["IT Organizational Unit"]
     I["HR Organizational Unit"]
     J["Sales Organizational Unit"]
-    K["Operation Results and Validation"]
+    K["Operation Results and Validation<br/>Planned"]
 
     A --> B
     B --> C
+    B --> N
+    N --- C
     C --> D
     C --> E
-    C --> F
-    G --> F
-    F --> D
+    C -.-> F
+    G -.-> F
+    F -.-> D
     D --> H
     D --> I
     D --> J
-    F --> K
+    F -.-> K
+
+    classDef implemented fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef planned fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-dasharray:5 5
+
+    class A,B,N,C,D,E,H,I,J implemented
+    class F,G,K planned
 ```
 
+**Diagram Legend**
+
+- Green: Implemented and validated infrastructure.
+- Yellow: Planned automation components.
+
+The architecture diagram represents the intended complete solution. Infrastructure components are operational, while employee lifecycle automation components remain under development.
+
+---
 
 ## Planned Automation Workflow
 
@@ -119,52 +154,119 @@ flowchart TD
     H --> I
 ```
 
-These diagrams describe the planned solution rather than a completed production environment. Final architecture and workflow documentation will reflect the validated implementation.
+The automation workflow represents the planned employee onboarding and offboarding processes.
 
+Final workflow documentation will reflect the completed scripts and validated execution results.
+
+---
 
 ## Lab Environment
-
 
 ### Physical Host
 
 | Component | Specification |
 |---|---|
 | System | Desktop Workstation |
+| System Model | GamingPC |
 | Processor | Intel Core Ultra 5 225F |
+| Architecture | x64 |
 | Physical Cores | 10 |
 | Logical Processors | 10 |
+| Base Clock Speed | 3.30 GHz |
 | Memory | 16 GB DDR5 |
 | Memory Speed | 5600 MT/s |
+| Memory Slots Used | 1 of 4 |
 | Storage | 1 TB NVMe SSD |
+| Storage Model | ADATA LEGEND 860 |
 | Operating System | Windows 11 Home |
 | Hardware Virtualization | Enabled |
-
 
 ### Virtual Environment
 
 | Component | Configuration |
 |---|---|
 | Hypervisor | Oracle VirtualBox |
+| VirtualBox Version | 7.2.22 |
+| VirtualBox Revision | r175245 |
 | Virtual Machine | DC01 |
 | Operating System | Windows Server 2022 Standard Evaluation |
 | Installation Type | Desktop Experience |
+| OS Build | 20348 |
+| Architecture | x64 |
 | Virtual CPUs | 4 |
 | Virtual Memory | 6144 MB |
 | Virtual Disk | 100 GB Dynamic VDI |
+| Storage Controller | SATA |
+| Graphics Controller | VBoxSVGA |
+| Video Memory | 128 MB |
+| EFI | Disabled |
+| Guest Additions | Installed |
+| Clipboard Sharing | Host to Guest |
+| Shared Folders | None |
+
+### Network Configuration
+
+| Component | Configuration |
+|---|---|
 | Network Mode | Internal Network |
 | Network Name | CorpLab |
-| Static IPv4 Address | 192.168.50.10/24 |
+| Network Adapter | Intel PRO/1000 MT Desktop |
+| Network Address | 192.168.50.0/24 |
+| Static IPv4 Address | 192.168.50.10 |
+| Subnet Mask | 255.255.255.0 |
+| Default Gateway | None |
 | Preferred DNS | 192.168.50.10 |
-| Active Directory Domain | corp.example.test |
+| IPv4 DHCP | Disabled |
+| Promiscuous Mode | Deny |
+| External Network Connectivity | Not Configured |
+
+### Active Directory Environment
+
+| Component | Configuration |
+|---|---|
+| Forest Root Domain | corp.example.test |
+| NetBIOS Domain Name | CORP |
+| Domain Controller | DC01 |
+| Fully Qualified Domain Name | DC01.corp.example.test |
+| Forest Functional Level | Windows Server 2016 |
+| Domain Functional Level | Windows Server 2016 |
+| Global Catalog | Enabled |
+| Writable Domain Controller | Yes |
+| DNS Server | Installed and Running |
+| DNS Integration | Active Directory Integrated |
+| Active Directory PowerShell Module | Operational |
+| Active Directory Users and Computers | Operational |
+
+### Organizational Unit Structure
+
+```text
+corp.example.test
+├── IT
+├── HR
+└── Sales
+```
+
+| Department | Distinguished Name |
+|---|---|
+| Information Technology | OU=IT,DC=corp,DC=example,DC=test |
+| Human Resources | OU=HR,DC=corp,DC=example,DC=test |
+| Sales | OU=Sales,DC=corp,DC=example,DC=test |
+
+All three departmental organizational units are protected from accidental deletion.
+
+[View Active Directory Organizational Structure](screenshots/02-desktop-infrastructure/17-desktop-active-directory-ou-structure.png)
+
+### Infrastructure Transition
 
 The project transitioned from an HP laptop to a desktop workstation acquired through a separately planned personal hardware upgrade.
 
 The revised infrastructure configuration provides increased processing, memory, and storage capacity for continued project implementation.
 
-Virtual machine deployment and operational validation on the new host remain pending.
+Desktop virtual machine deployment, isolated networking, Active Directory configuration, DNS functionality, and targeted infrastructure diagnostics have been successfully validated.
 
 Direct additional project implementation costs remain $0.
 
+---
 
 ## Technologies
 
@@ -175,14 +277,17 @@ Direct additional project implementation costs remain $0.
 | VBoxManage | Command-line virtualization administration |
 | Windows PowerShell | System administration and automation |
 | Active Directory Domain Services | Centralized identity management |
-| DNS | Active Directory name resolution |
-| CSV | Structured employee account information |
+| Active Directory PowerShell Module | Programmatic directory administration |
+| Active Directory Users and Computers | Graphical directory administration |
+| DNS | Active Directory name resolution and service discovery |
+| DCDiag | Domain controller diagnostic testing |
+| CSV | Structured employee account information (Planned) |
 | Git and GitHub | Version control and technical documentation |
 | Windows Task Manager | Resource monitoring and performance assessment |
 | Server Manager | Server administration and health monitoring |
+| Windows Event Viewer | System event analysis and troubleshooting |
 
-Active Directory, DNS, and employee lifecycle automation remain pending implementation.
-
+---
 
 ## Project Methodology
 
@@ -195,21 +300,28 @@ This project follows a simplified Systems Development Life Cycle (SDLC):
 5. Testing
 6. Implementation and Evaluation
 
-
 Technical decisions, configuration changes, troubleshooting activities, and validation results are recorded throughout implementation.
 
+---
 
 ## Implementation Progress
 
+### Planning and Design
 
-### Infrastructure Deployment
-
+- [x] Define the business problem.
+- [x] Establish project objectives.
+- [x] Define functional and nonfunctional requirements.
+- [x] Establish project acceptance criteria.
+- [x] Define the proposed system architecture.
 - [x] Evaluate hardware and processor compatibility.
-- [x] Select virtualization host and hypervisor.
+- [x] Select virtualization platform.
 - [x] Establish GitHub repository and project documentation.
-- [x] Install Oracle VirtualBox.
+
+### Original Infrastructure Deployment
+
+- [x] Install Oracle VirtualBox on the HP laptop.
 - [x] Obtain Windows Server installation media.
-- [x] Provision virtual machine.
+- [x] Provision the initial virtual machine.
 - [x] Validate dynamic virtual storage.
 - [x] Assess and optimize host memory utilization.
 - [x] Adjust virtual hardware configuration.
@@ -218,42 +330,64 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [x] Configure the built-in Administrator account.
 - [x] Validate initial operating system functionality.
 - [x] Assess initial server service alerts.
-- [x] Review unexpected shutdown events.
+- [x] Investigate unexpected shutdown events.
 - [x] Validate operating system configuration using PowerShell.
-- [x] Review host power management settings.
-- [x] Investigate supported host sleep states and power events.
+- [x] Investigate host power management and supported sleep states.
 - [x] Optimize host power management configuration.
-- [x] Validate revised power settings using PowerShell.
+- [x] Validate revised power settings.
 - [x] Conduct controlled virtual machine stability testing.
 - [x] Validate unexpected shutdown event status.
-- [x] Document infrastructure operational acceptance.
-- [ ] Verify operating system update status.
-- [ ] Configure server hostname.
-- [ ] Configure and validate isolated lab networking.
-- [ ] Configure static IP addressing.
+- [x] Document initial infrastructure operational acceptance.
 
+### Desktop Infrastructure Deployment
+
+- [x] Assess desktop hardware and virtualization capabilities.
+- [x] Update technical requirements and resource allocation.
+- [x] Install and validate Oracle VirtualBox.
+- [x] Obtain Windows Server installation media.
+- [x] Provision DC01 virtual machine.
+- [x] Validate dynamic virtual storage.
+- [x] Install Windows Server 2022.
+- [x] Validate operating system and virtual hardware configuration.
+- [x] Install VirtualBox Guest Additions.
+- [x] Validate host-to-guest clipboard functionality.
+- [x] Configure and validate server hostname.
+- [x] Configure isolated CorpLab networking.
+- [x] Configure static IPv4 addressing.
+- [x] Configure DNS client settings.
 
 ### Active Directory Deployment
 
-- [ ] Install Active Directory Domain Services.
-- [ ] Configure DNS.
-- [ ] Promote Windows Server to a domain controller.
-- [ ] Create departmental organizational units.
-- [ ] Validate Active Directory functionality.
-- [ ] Validate Active Directory PowerShell module.
-- [ ] Assess server performance under Active Directory workloads.
-
+- [x] Install Active Directory Domain Services.
+- [x] Install Active Directory administration tools.
+- [x] Deploy Active Directory forest and domain.
+- [x] Promote Windows Server to a domain controller.
+- [x] Install and configure DNS.
+- [x] Validate domain and forest configuration.
+- [x] Validate DNS hostname resolution.
+- [x] Validate LDAP service discovery.
+- [x] Verify essential domain controller services.
+- [x] Verify SYSVOL and NETLOGON shares.
+- [x] Perform targeted domain controller diagnostics.
+- [x] Create departmental organizational units.
+- [x] Configure departmental OU deletion protection.
+- [x] Validate Active Directory PowerShell administration.
+- [x] Validate graphical Active Directory administration.
+- [x] Document infrastructure implementation evidence.
+- [ ] Assess sustained server performance under automation workloads.
 
 ### Automation Development
 
+- [ ] Establish the PowerShell development environment.
 - [ ] Create fictional employee CSV datasets.
+- [ ] Define employee account configuration standards.
 - [ ] Develop employee onboarding script.
 - [ ] Develop employee offboarding script.
+- [ ] Implement input validation.
 - [ ] Implement error handling.
 - [ ] Implement operation confirmation.
 - [ ] Implement account management validation.
 - [ ] Document script execution procedures.
-
 
 ### Testing and Evaluation
 
@@ -270,9 +404,60 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [ ] Evaluate project acceptance criteria.
 - [ ] Complete final technical documentation.
 
+---
+
+## Infrastructure Validation Results
+
+### Domain Controller Health
+
+Essential domain controller services were verified following Active Directory deployment.
+
+| Service | Status | Startup Type |
+|---|---|---|
+| Active Directory Domain Services | Running | Automatic |
+| DNS Server | Running | Automatic |
+| Netlogon | Running | Automatic |
+| Kerberos Key Distribution Center | Running | Automatic |
+| Active Directory Web Services | Running | Automatic |
+| DFS Replication | Running | Automatic |
+
+### Domain Controller Diagnostics
+
+Targeted diagnostic testing was performed using the native Windows Server DCDiag utility.
+
+| Diagnostic Test | Result |
+|---|---|
+| Connectivity | Passed |
+| Advertising | Passed |
+| Services | Passed |
+| SysVolCheck | Passed |
+| NetLogons | Passed |
+
+### Directory and DNS Validation
+
+| Validation Activity | Result |
+|---|---|
+| Forest and Domain Configuration | Passed |
+| Domain Controller Configuration | Passed |
+| DNS Server Functionality | Passed |
+| DNS Hostname Resolution | Passed |
+| LDAP Service Discovery | Passed |
+| SYSVOL Share Availability | Passed |
+| NETLOGON Share Availability | Passed |
+| Departmental OU Creation | Passed |
+| Departmental OU Deletion Protection | Passed |
+| Active Directory PowerShell Administration | Passed |
+| Graphical Active Directory Administration | Passed |
+
+All targeted infrastructure diagnostic tests passed.
+
+These results establish functional readiness for employee lifecycle automation development. They do not represent comprehensive enterprise health testing or long-term performance validation.
+
+[View Domain Controller Diagnostic Evidence](screenshots/02-desktop-infrastructure/15-desktop-domain-controller-health-validation.png)
+
+---
 
 ## Technical Challenges and Solutions
-
 
 ### Processor Architecture Compatibility
 
@@ -282,10 +467,9 @@ The intended x64 Windows Server installation would require processor emulation, 
 
 An existing x64 HP laptop was selected to support native virtualization without additional hardware purchases.
 
-
 ### Host Memory Constraints
 
-Initial host resource assessments identified elevated physical memory utilization.
+Initial HP laptop resource assessments identified elevated physical memory utilization.
 
 Nonessential startup applications were disabled, and host resource availability was reassessed.
 
@@ -295,10 +479,9 @@ The virtual machine memory allocation was subsequently reduced from 4096 MB to 3
 
 Windows Server installation and initial operation were successfully validated using the revised configuration.
 
-
 ### Server Health Assessment
 
-Initial Server Manager service alerts and critical system events were investigated before proceeding with Active Directory deployment.
+Initial Server Manager service alerts and critical system events were investigated on the original HP laptop infrastructure.
 
 Two historical Kernel-Power Event ID 41 entries and an Event ID 6008 entry were identified during the investigation.
 
@@ -312,10 +495,9 @@ The cause of the initial unexpected shutdown remains unconfirmed.
 
 Supporting evidence and detailed investigation results are maintained in the implementation journal.
 
-
 ### Host Power Management and Operational Stability
 
-The physical host was originally configured to enter sleep after 10 minutes of inactivity while connected to AC power.
+The original HP laptop was configured to enter sleep after 10 minutes of inactivity while connected to AC power.
 
 Windows power settings, supported sleep states, and historical system events were investigated using Windows Settings and PowerShell.
 
@@ -346,10 +528,40 @@ Additional Modern Standby events were identified during subsequent host event lo
 
 The underlying cause of the original unexpected shutdown remains unconfirmed.
 
-The infrastructure was accepted for continued implementation, with ongoing monitoring planned during Active Directory deployment and automation testing.
+The original infrastructure was accepted for continued implementation before the subsequent desktop transition.
 
+### Desktop Infrastructure Transition
 
-### Infrastructure Performance
+A separately planned personal desktop hardware upgrade provided an opportunity to improve the available virtualization resources.
+
+| Resource | Original HP Laptop | Desktop Workstation |
+|---|---|---|
+| Processor | Intel Core i3-1125G4 | Intel Core Ultra 5 225F |
+| Physical CPU Cores | 4 | 10 |
+| Logical Processors | 8 | 10 |
+| Physical Memory | 8 GB DDR4 | 16 GB DDR5 |
+| Memory Speed | 3200 MT/s | 5600 MT/s |
+| Storage Capacity | 256 GB NVMe SSD | 1 TB NVMe SSD |
+
+The increased host resource capacity supported the following virtual machine configuration changes:
+
+| Resource | Previous Allocation | Revised Allocation | Increase |
+|---|---|---|---|
+| Virtual CPUs | 2 | 4 | 100% |
+| Virtual Memory | 3072 MB | 6144 MB | 100% |
+| Virtual Disk Capacity | 80 GB | 100 GB | 25% |
+
+A new virtual machine was provisioned on the desktop host using the revised configuration.
+
+Windows Server, isolated networking, Active Directory Domain Services, DNS, and departmental organizational units were successfully deployed and validated.
+
+The infrastructure transition did not modify the project's business requirements, functional requirements, nonfunctional requirements, acceptance criteria, or functional scope.
+
+---
+
+## Infrastructure Performance
+
+### Historical HP Laptop Resource Assessment
 
 | Metric | Before VM Startup | After Windows Server Installation |
 |---|---|---|
@@ -360,8 +572,24 @@ The infrastructure was accepted for continued implementation, with ongoing monit
 
 These measurements represent individual observations rather than sustained performance benchmarks.
 
-Additional resource utilization and performance testing will be conducted following Active Directory deployment.
+### Desktop Host Resource Baseline
 
+| Metric | Initial Desktop Assessment |
+|---|---|
+| Physical Memory | 16 GB |
+| Memory In Use | 6.8 GB |
+| Available Memory | 8.9 GB |
+| Compressed Memory | 27.8 MB |
+| Physical Storage Capacity | 1 TB |
+| Available Storage | Approximately 937 GB |
+
+The desktop resource baseline was captured before virtual machine deployment.
+
+Increased hardware capacity has been verified. However, comparative workload performance improvements have not yet been formally measured.
+
+Additional resource utilization and performance testing will be conducted during employee lifecycle automation development and evaluation.
+
+---
 
 ## Success Criteria
 
@@ -376,59 +604,107 @@ Manual and automated processing times will be measured and compared under compar
 
 Initial test results, corrective actions, and retest results will be documented separately.
 
+Infrastructure validation does not constitute successful completion of the employee lifecycle automation acceptance criteria.
+
+---
 
 ## Security Considerations
 
-- Isolated virtual lab environment (pending final configuration and validation).
-- Fictional employee information.
-- No production systems or organizational data.
-- No credentials stored in the repository.
-- Controlled account creation and deactivation.
-- Validation of account management operations.
-- Restricted network exposure.
+### Implemented Controls
+
+- Isolated VirtualBox internal network.
+- No configured default gateway or external network connection.
+- Static domain controller IPv4 addressing.
+- Active Directory-integrated DNS.
+- Departmental organizational unit deletion protection.
+- Restricted virtual network promiscuous mode.
+- No configured host-to-guest shared folders.
 - Graceful server shutdown and restart procedures.
 
-The final isolated lab network configuration remains pending implementation and validation.
+### Project Security Requirements
 
+- Use fictional employee information.
+- Exclude production systems and organizational data.
+- Do not store credentials in the repository.
+- Implement controlled employee account creation and deactivation.
+- Validate account management operations.
+- Restrict unnecessary network exposure.
+- Review scripts and documentation for sensitive information.
+
+The isolated lab network configuration has been implemented and validated through configuration inspection.
+
+Employee account management security controls will be further evaluated during automation development and testing.
+
+A final repository security review remains pending.
+
+---
 
 ## Technical Competencies
 
-
 ### Demonstrated During Implementation
 
-- Infrastructure Provisioning
-- Virtualization Administration
-- Virtual Storage Management
-- Windows Server Installation
-- Windows PowerShell Administration
-- Capacity Planning
-- System Resource Monitoring
-- Technical Troubleshooting
-- Configuration Management
-- System Validation
-- Incident Investigation
-- Windows Event Log Analysis
-- Host Power Management
-- Operational Stability Testing
-- Infrastructure Configuration Verification
-- Risk Management
-- Technical Documentation
-- Version Control
+#### Infrastructure and Systems Administration
 
+- Infrastructure provisioning.
+- Virtualization administration.
+- Virtual storage management.
+- Windows Server installation and configuration.
+- Windows PowerShell administration.
+- Capacity planning.
+- System resource monitoring.
+- Virtual network configuration.
+- Static IPv4 addressing.
+- Configuration management.
+- System validation.
+
+#### Active Directory and Identity Administration
+
+- Active Directory Domain Services deployment.
+- Active Directory forest and domain configuration.
+- Domain controller promotion.
+- DNS server administration.
+- Active Directory-integrated DNS configuration.
+- DNS hostname resolution and service discovery.
+- Organizational unit administration.
+- Active Directory PowerShell module administration.
+- Active Directory Users and Computers administration.
+- Domain controller diagnostic testing.
+- Foundational identity and access management.
+
+#### Troubleshooting and Operational Support
+
+- Technical troubleshooting.
+- Incident investigation.
+- Windows Event Log analysis.
+- Host power management.
+- Operational stability testing.
+- Infrastructure configuration verification.
+- Risk management.
+
+#### Documentation and Version Control
+
+- Technical documentation.
+- Requirements management.
+- Implementation evidence collection.
+- Configuration change tracking.
+- GitHub repository management.
+- Version control through GitHub commits.
 
 ### Planned Through Remaining Implementation
 
-- Active Directory Administration
-- Identity and Access Management (IAM)
-- DNS Administration
-- Organizational Unit Management
-- PowerShell Scripting
-- Infrastructure Automation
-- Employee Identity Lifecycle Management
-- Functional Testing
-- Performance Benchmarking
-- Error Handling and Validation
+- PowerShell scripting.
+- CSV-driven automation.
+- Employee identity lifecycle management.
+- Automated account provisioning.
+- Automated account deactivation.
+- Infrastructure automation.
+- Input validation and error handling.
+- Functional testing.
+- Performance benchmarking.
+- Automation execution documentation.
+- Project acceptance evaluation.
 
+---
 
 ## Project Documentation and Implementation Evidence
 
@@ -436,19 +712,24 @@ The following resources document the project's technical requirements, implement
 
 | Resource | Description |
 |---|---|
-| [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, and acceptance criteria. |
+| [Project Requirements](docs/project-requirements.md) | Functional and technical requirements, project constraints, configuration history, and acceptance criteria. |
 | [Implementation Journal](docs/implementation-journal.md) | Chronological record of implementation activities, technical decisions, challenges, and validation results. |
-| [Infrastructure Setup Evidence](screenshots/01-infrastructure-setup/README.md) | Indexed collection of 31 screenshots documenting infrastructure provisioning, resource optimization, Windows Server deployment, system health assessment, host power management, and operational stability validation. |
-| [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/) | Evidence documenting the desktop hardware transition, system specifications, virtualization availability, and subsequent infrastructure deployment and validation. |
+| [Original Infrastructure Evidence](screenshots/01-infrastructure-setup/README.md) | Historical HP laptop infrastructure provisioning, resource optimization, Windows Server deployment, troubleshooting, and operational stability evidence. |
+| [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/README.md) | Desktop hardware assessment, virtualization deployment, Windows Server configuration, networking, Active Directory, DNS, and infrastructure validation evidence. |
 
 Historical implementation evidence is retained to demonstrate the project's development, infrastructure decisions, and configuration changes.
 
+### Implementation Evidence
 
-## Implementation Evidence
+A total of 48 screenshots have been captured and uploaded across the original and desktop infrastructure evidence directories.
 
-A total of 31 screenshots have been captured and uploaded to document infrastructure implementation and validation activities.
+| Evidence Collection | Screenshots |
+|---|---|
+| Original Infrastructure Setup | 31 |
+| Desktop Infrastructure Deployment | 17 |
+| **Total** | **48** |
 
-Evidence includes:
+#### Original Infrastructure Evidence
 
 - VirtualBox installation and configuration.
 - Virtual machine provisioning.
@@ -463,47 +744,93 @@ Evidence includes:
 - Controlled virtual machine stability testing.
 - Unexpected shutdown event validation.
 
-Screenshot numbering preserves the original implementation sequence. Screenshots 18 and 19 were not captured during installation and have not been recreated.
+Original screenshot numbering preserves the implementation sequence. Screenshots 18 and 19 were not captured during installation and have not been recreated.
 
-Sensitive information review and appropriate redaction were incorporated into the evidence preparation process.
+#### Desktop Infrastructure Evidence
+
+- Desktop hardware and resource validation.
+- Hardware virtualization verification.
+- VirtualBox installation.
+- Virtual machine provisioning.
+- Dynamic virtual disk validation.
+- Windows Server configuration.
+- Server hostname configuration.
+- Isolated virtual network implementation.
+- Static IPv4 and DNS configuration.
+- Active Directory Domain Services installation.
+- Active Directory forest and domain deployment.
+- DNS server functionality.
+- Domain controller diagnostic testing.
+- Departmental organizational unit creation.
+- Graphical Active Directory structure verification.
+
+Sensitive information review and appropriate redaction are incorporated into the evidence preparation process.
 
 Additional architecture diagrams, automation scripts, sample datasets, and testing documentation will be added throughout implementation.
 
+---
 
 ## Project Cost
 
-| Component | Additional Cost |
+| Component | Additional Project Cost |
 |---|---|
-| Existing Physical Host | $0 |
+| Physical Virtualization Host | $0 |
 | Oracle VirtualBox | $0 |
 | Windows Server Evaluation | $0 |
 | Windows PowerShell | $0 |
 | GitHub Repository | $0 |
-| Additional Hardware Purchases | $0 |
-| Total Additional Implementation Cost | $0 |
+| Project-Specific Hardware Purchases | $0 |
+| **Total Additional Implementation Cost** | **$0** |
+
+The desktop workstation was acquired as part of a separately planned personal hardware upgrade and was not purchased specifically for this project.
 
 The project currently remains within its original zero-dollar additional implementation budget.
 
+---
 
 ## Current Project Status
 
-**In Development — Infrastructure Deployment and Validation**
+**In Development — Employee Lifecycle Automation Development**
 
-Windows Server has been successfully installed, and its initial operating system configuration has been validated.
+### Completed Milestones
 
-Host resource optimization, power management configuration, system event investigation, and controlled operational stability testing have been completed.
+- Desktop infrastructure deployment.
+- Windows Server 2022 installation and configuration.
+- Isolated enterprise lab networking.
+- Static IPv4 and DNS client configuration.
+- Active Directory forest and domain deployment.
+- Domain controller promotion.
+- DNS server configuration and validation.
+- Targeted domain controller health diagnostics.
+- Departmental organizational unit implementation.
+- Infrastructure documentation and evidence collection.
 
-The infrastructure has been accepted for continued server configuration.
+The infrastructure satisfies the targeted functional prerequisites for employee lifecycle automation development.
 
-The next implementation activities include:
+### Next Implementation Activities
 
-- Server hostname configuration.
-- Operating system update verification.
-- Isolated lab network configuration.
-- Static IP address configuration.
-- Active Directory Domain Services deployment.
-- DNS configuration.
-- Organizational unit configuration.
+1. Establish the PowerShell development environment.
+2. Define fictional employee account data and CSV structure.
+3. Establish manual employee onboarding and offboarding performance baselines.
+4. Develop the employee onboarding PowerShell script.
+5. Develop the employee offboarding PowerShell script.
+6. Implement input validation, error handling, and operation confirmation.
+7. Perform functional and performance testing.
+8. Evaluate results against the established acceptance criteria.
+
+Sustained infrastructure performance, operating system update compliance, automation functionality, and project acceptance criteria remain pending formal evaluation.
+
+Automation scripts, finalized architecture diagrams, testing results, and final project evaluation will be added as the project progresses.
+
+---
+
+## Disclaimer
+
+This project is implemented within an isolated, simulated enterprise lab environment for educational and professional portfolio purposes.
+
+All employee information used during development and testing will be fictional. No production infrastructure or organizational data is used.
+
+The project demonstrates lab-based systems administration, Active Directory administration, and infrastructure automation capabilities rather than production enterprise deployment experience.
 
 Sustained infrastructure performance under Active Directory and automation workloads remains pending validation.
 

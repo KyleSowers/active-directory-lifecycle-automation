@@ -3593,3 +3593,263 @@ Development — Employee Lifecycle Automation
 
 
 ---
+
+
+## November 29, 2026 — Final Functional Testing and Laboratory Validation
+
+**SDLC Phase:** Testing
+
+### 1. Implementation Objectives
+
+- Validate mixed valid and invalid employee lifecycle requests.
+- Verify continued processing following rejected or skipped requests.
+- Validate execution previews and administrator confirmation safeguards.
+- Independently verify valid employee account configurations.
+- Confirm preservation of the benchmark employee population.
+- Remove temporary safety testing objects and validate the final laboratory environment.
+- Consolidate technical results for final project evaluation.
+
+### 2. Initial Environment Validation
+
+The standard offboarding development milestone was committed and synchronized with GitHub before final functional testing began.
+
+| Repository Property | Result |
+|---|---|
+| Branch | main |
+| Commit | fb915e4 |
+| Working Tree | Clean |
+| Remote Synchronization | Up to date with origin/main |
+
+The ADWS, DNS, and NTDS services were confirmed running on DC01. All 18 benchmark employee accounts were retrieved and confirmed disabled. The original pre-offboarding configuration snapshot remained available.
+
+### 3. Mixed-Record Dataset Deployment
+
+The two previously prepared error-handling CSV datasets were deployed to the laboratory execution directory and imported using Windows PowerShell.
+
+| Dataset | Records | Validation |
+|---|---:|---|
+| employees-onboarding-errors.csv | 5 | Imported successfully |
+| employees-offboarding-errors.csv | 5 | Imported successfully |
+
+The intentionally invalid records were retained to evaluate rejection, duplicate detection, identity matching, and continued processing. EMP022 was the valid employee request in both datasets.
+
+### 4. Mixed-Record Onboarding Preview
+
+The onboarding script was executed with WhatIf before live processing.
+
+| Employee | Scenario | Expected | Actual |
+|---|---|---|---|
+| EMP019 | Invalid department | Rejected | Rejected |
+| EMP020 | Missing username | Rejected | Rejected |
+| EMP021 | Missing job title | Rejected | Rejected |
+| EMP001 | Existing account | Skipped | Skipped |
+| EMP022 | Valid new employee | Preview | Preview |
+
+All five request outcomes matched expectations. No account creation was attempted. Execution completed in 0.88 seconds. Independent validation confirmed preservation of the expected benchmark population and enabled states.
+
+### 5. Live Mixed-Record Onboarding
+
+The onboarding script was executed without WhatIf after successful preview validation.
+
+| Metric | Result |
+|---|---:|
+| Requests | 5 |
+| Rejected | 3 |
+| Skipped | 1 |
+| Successful | 1 |
+| Unexpected failures | 0 |
+| Verification failures | 0 |
+| Attempted account creations | 1 |
+| Passed attribute checks | 11/11 |
+| Employee accuracy | 100% |
+| Attribute accuracy | 100% |
+| Batch completion | 20% |
+| Execution time | 18.97 seconds |
+
+The 20% batch completion rate was expected because only one request represented a valid new account. All five outcomes matched expectations. The valid employee, Laura Anderson (EMP022, landerson), was created in the Sales organizational unit.
+
+### 6. Independent Mixed-Record Onboarding Verification
+
+The reusable onboarding verification script was used to evaluate the valid employee separately from the intentionally invalid records. All 11 configuration checks passed. The employee population increased from 18 to 19, with the original 18 benchmark accounts remaining disabled and the new employee enabled.
+
+Population checks establish the tested identities, counts, and enabled states rather than preservation of every attribute of every existing account.
+
+### 7. Mixed-Record Offboarding Preparation
+
+A separate pre-offboarding configuration snapshot was captured for EMP022 while the account was enabled. Validation confirmed one snapshot account, employee ID EMP022, username landerson, and Enabled=True. The original benchmark snapshot remained available and was not overwritten.
+
+### 8. Mixed-Record Offboarding Preview and Execution
+
+| Scenario | Preview Result | Live Result |
+|---|---|---|
+| Nonexistent account | Rejected | Rejected |
+| Missing username | Rejected | Rejected |
+| Employee ID mismatch | Rejected | Rejected |
+| Already-disabled account | Skipped | Skipped |
+| Valid active employee | Preview | Success |
+
+All five outcomes matched expectations in each execution. Independent preview validation confirmed preservation of the expected account population and enabled states. Live processing successfully disabled EMP022. No unexpected execution or verification failures were reported.
+
+### 9. Independent Mixed-Record Offboarding Verification
+
+The reusable offboarding verification script evaluated EMP022 against its separate pre-deactivation snapshot. All 15 defined configuration checks passed, including the disabled account state and preservation of the other checked properties.
+
+Following execution, all 19 expected employee accounts remained present and disabled. The original and mixed-record configuration snapshots were retained locally.
+
+### 10. Unauthorized Organizational Unit Safeguard
+
+A temporary SafetyTesting organizational unit and fictional account (EMP023, safetytest) were established to evaluate the offboarding script's authorized OU restriction. The account had a valid IT department value but was located outside the authorized employee OUs.
+
+During test preparation, an existing-account conflict and password policy errors were encountered. The existing temporary account was retained and successfully enabled using a compliant password before testing. No password was recorded in project documentation.
+
+The live offboarding request was rejected because the account was outside the authorized organizational units. Independent verification confirmed that the account remained enabled and in its original location.
+
+The safeguard is an application-level control, not an independently enforced Active Directory permissions boundary. Concurrent modifications and the later modification-stage OU recheck were not separately exercised.
+
+### 11. Explicit Administrator Confirmation Testing
+
+The temporary safety account was moved into the authorized IT organizational unit to isolate the confirmation behavior from the unauthorized OU restriction.
+
+| Test | Administrator Decision | Expected Result | Observed Result |
+|---|---|---|---|
+| Offboarding EMP023 | No | Declined; account remains enabled | Passed |
+| Onboarding EMP024 | No | Declined; account not created | Passed |
+
+Independent verification confirmed the existing safety account remained enabled and the proposed onboarding account was not created. These tests establish the declined confirmation path; separate affirmative confirmation and Yes to All behavior were not specifically evaluated.
+
+### 12. Final Laboratory Cleanup and Validation
+
+The temporary safety account and SafetyTesting organizational unit were removed through separate administrative cleanup procedures. Permanent account deletion was not introduced into either lifecycle automation script.
+
+| Validation | Final Result |
+|---|---|
+| Expected employee accounts | 19 |
+| Enabled employee accounts | 0 |
+| Disabled employee accounts | 19 |
+| Temporary safety accounts | 0 |
+| SafetyTesting OU | Removed |
+| Required departmental OUs | Present |
+| Original and mixed-record snapshots | Retained |
+| ADWS, DNS, NTDS | Running |
+
+The final environment retained the original manual and automated benchmark populations and the additional valid mixed-record employee. Service validation represents the observed state at the time of inspection rather than a guarantee of long-term availability.
+
+### 13. Consolidated Functional Test Results
+
+| Test | Expected Outcomes Achieved |
+|---|---:|
+| Mixed onboarding preview | 5/5 |
+| Mixed onboarding live execution | 5/5 |
+| Mixed offboarding preview | 5/5 |
+| Mixed offboarding live execution | 5/5 |
+| Unauthorized OU rejection | 1/1 |
+| Offboarding confirmation decline | 1/1 |
+| Onboarding confirmation decline | 1/1 |
+| Total | 23/23 |
+
+All 20 internal error-handling and safety acceptance criteria were recorded as passed. The 23 request outcomes include repeated preview and live requests and do not represent 23 unique employees or successful account modifications.
+
+### 14. Consolidated Independent Accuracy Results
+
+| Verification | Standard | Mixed Record | Final Total |
+|---|---:|---:|---:|
+| Automated onboarding employees | 9/9 | 1/1 | 10/10 |
+| Automated offboarding employees | 9/9 | 1/1 | 10/10 |
+| Onboarding configuration checks | 99/99 | 11/11 | 110/110 |
+| Offboarding configuration checks | 135/135 | 15/15 | 150/150 |
+| Combined configuration checks | 234/234 | 26/26 | 260/260 |
+
+Final independently verified automated employee accuracy was 100% for both operations. The 260 checks represent configuration checks across onboarding and offboarding operations, not unique employee accounts.
+
+The initial standard onboarding independent verification identified only eight of nine expected accounts despite the script reporting nine successful creations. The missing account was created during recovery and subsequently verified. The initial 8/9 result remains part of the project record and the underlying cause was not conclusively established.
+
+### 15. Consolidated Performance Results
+
+| Operation | Manual Time (Seconds) | Automated Execution (Seconds) | Measured Reduction |
+|---|---:|---:|---:|
+| Onboarding, including recovery execution | 1148.00 | 54.18 | 95.28% |
+| Offboarding | 258.00 | 1.33 | 99.48% |
+| Combined | 1406.00 | 55.51 | 96.05% |
+
+The measured script execution duration was 1,350.49 seconds less than the recorded manual processing duration. These measurements exceed the numerical 50% reduction target, but the timing boundaries differ: manual timing included final verification, whereas automated timing excluded separate independent verification and recovery troubleshooting overhead. A strictly equivalent end-to-end reduction was not established.
+
+Mixed-record and safety execution durations were excluded from the standard performance comparison. The original manual onboarding record accuracy of 88.89% is retained; the post-benchmark dataset revision does not retroactively eliminate the discrepancy.
+
+### 16. Scope and Budget Assessment
+
+The final functional tests evaluated existing requirements for input validation, identity matching, account accuracy, safe processing, and continued execution. Temporary safety objects were used only for testing and did not introduce new production functionality.
+
+No additional automation features are required for the planned capstone implementation. Total direct additional project expenditure remains $0. The separately planned personal desktop purchase remains outside direct project expenditure, as documented in the November 28 hardware transition entry.
+
+### 17. Technical Competencies Demonstrated
+
+- PowerShell input validation and structured error handling.
+- CSV-driven account lifecycle processing.
+- Active Directory identity matching and organizational unit safeguards.
+- WhatIf and administrator confirmation controls.
+- Independent account configuration verification.
+- Configuration snapshot management.
+- Negative test design and execution.
+- Controlled laboratory cleanup.
+- Quantitative results analysis and technical documentation.
+
+### 18. Supporting Evidence
+
+Detailed test procedures and results are maintained in [Error-Handling Results](../testing/error-handling-results.md). Screenshot evidence is indexed in the [Automation Development Evidence Index](../screenshots/03-automation-development/README.md).
+
+| Screenshot Range | Evidence |
+|---|---|
+| 26–30 | Mixed-record onboarding preview, execution, verification, and preservation |
+| 31–35 | Mixed-record offboarding preview, execution, verification, and preservation |
+| 36–38 | Unauthorized OU safeguard |
+| 39–40 | Explicit offboarding confirmation decline |
+| 41–42 | Explicit onboarding confirmation decline |
+| 43 | Final laboratory environment validation |
+
+| Evidence Category | Count |
+|---|---:|
+| Original infrastructure setup | 31 |
+| Desktop infrastructure deployment | 17 |
+| Automation development and testing | 43 |
+| Manual performance baseline | 10 |
+| Total | 101 |
+
+The final inventory listed 43 automation development screenshots with nonzero file sizes and reported 101 total project screenshots. File inventory alone does not establish the accuracy of every screenshot's contents.
+
+### 19. Remaining Evaluation Limitations
+
+- Testing used a small fictional dataset in an isolated single-domain-controller laboratory.
+- Enterprise-scale performance, concurrent directory changes, replication, and long-term stability were not established.
+- Offboarding verification covers selected properties, direct group memberships, and password last-set timestamps rather than every attribute, effective membership, or password contents.
+- Account deactivation does not establish immediate termination of existing authenticated sessions.
+- The OU restriction is not an Active Directory permissions boundary.
+- The initial onboarding discrepancy was recovered, but its root cause remains unknown.
+- Manual and automated performance measurements have different timing boundaries.
+
+These limitations will be retained in the final project evaluation and academic report.
+
+### 20. Milestone Outcome and Next Activities
+
+Technical implementation and planned functional testing are complete. The final test results demonstrate successful account provisioning, departmental placement, account deactivation, error handling, execution previews, declined confirmation handling, and independent verification within the defined laboratory scope.
+
+Remaining activities:
+
+1. Complete project requirements and acceptance criteria documentation.
+2. Update the root repository README.
+3. Validate, commit, and push the final technical documentation checkpoint.
+4. Evaluate the results against the original project objectives and acceptance criteria.
+5. Complete the Task 3 academic report and supporting artifacts.
+
+### Current Project Status
+
+**Technical Implementation: Complete**
+
+**Planned Functional and Safety Testing: Passed**
+
+**Final Independent Automated Employee Accuracy: 100%**
+
+**Measured Script Execution Time Reduction: 96.05% (timing limitations apply)**
+
+**Overall Project Acceptance and Academic Report: Pending Final Evaluation**
+
+---

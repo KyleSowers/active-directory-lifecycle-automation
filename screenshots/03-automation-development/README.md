@@ -11,13 +11,13 @@ The screenshots document dataset preparation, PowerShell script validation, depl
 |---|---|
 | Project | Active Directory Lifecycle Automation |
 | Author | Kyle Sowers |
-| SDLC Phase | Development |
+| SDLC Phase | Development and Testing |
 | Evidence Date | November 29, 2026 |
 | Development Environment | Visual Studio Code |
 | Execution Environment | DC01 |
 | Operating System | Windows Server 2022 |
 | Active Directory Domain | corp.example.test |
-| Total Screenshots | 25 |
+| Total Screenshots | 43 |
 
 ## 2. Employee Dataset Preparation
 
@@ -218,7 +218,7 @@ The WhatIf safety test demonstrated that standard preview execution did not deac
 
 Independent preview verification confirmed account status preservation but did not compare every configuration property against the saved snapshot.
 
-Unauthorized OU rejection and explicit confirmation testing remain pending.
+Unauthorized OU rejection and explicit confirmation testing were subsequently completed; see Section 18.
 
 ## 10. Automated Offboarding Benchmark
 
@@ -417,10 +417,11 @@ The manual and automated measurements do not represent identical end-to-end oper
 | Reusable offboarding verification script execution | Passed |
 | Standard measured performance targets | Passed |
 | Standard final employee accuracy targets | Passed |
-| Onboarding invalid input testing | Pending |
-| Offboarding mixed request testing | Pending |
-| Unauthorized OU rejection testing | Pending |
-| Explicit Confirm parameter testing | Pending |
+| Onboarding invalid input testing | Passed |
+| Offboarding mixed request testing | Passed |
+| Unauthorized OU rejection testing | Passed |
+| Explicit Confirm parameter testing | Passed (declined operations) |
+| Final environment validation | Passed |
 | Final project acceptance | Pending |
 
 ## 14. Evidence Inventory Summary
@@ -439,7 +440,12 @@ The manual and automated measurements do not represent identical end-to-end oper
 | Offboarding WhatIf safety testing | 20-21 | 2 |
 | Automated offboarding benchmark | 22 | 1 |
 | Independent offboarding verification | 23-25 | 3 |
-| **Total** | **01-25** | **25** |
+| Mixed-record onboarding | 26-30 | 5 |
+| Mixed-record offboarding | 31-35 | 5 |
+| Unauthorized OU safeguard | 36-38 | 3 |
+| Explicit confirmation testing | 39-42 | 4 |
+| Final environment validation | 43 | 1 |
+| **Total** | **01-43** | **43** |
 
 ### 14.2 Project Evidence Inventory
 
@@ -447,11 +453,11 @@ The manual and automated measurements do not represent identical end-to-end oper
 |---|---:|
 | 01-infrastructure-setup | 31 |
 | 02-desktop-infrastructure | 17 |
-| 03-automation-development | 25 |
+| 03-automation-development | 43 |
 | 04-manual-baseline | 10 |
-| **Total Project Screenshots** | **83** |
+| **Total Project Screenshots** | **101** |
 
-The current inventory validation confirmed all 25 automation development screenshot filenames and nonzero file sizes, together with a total project screenshot count of 83.
+The current inventory validation confirmed all 43 automation development screenshot files and nonzero file sizes, together with a total project screenshot count of 101.
 
 Individual counts for the other evidence directories are carried forward from the previous evidence inventory.
 
@@ -468,6 +474,7 @@ Individual counts for the other evidence directories are carried forward from th
 - [Manual Benchmark Results](../../testing/manual-baseline-results.md)
 - [Automated Onboarding Test Results](../../testing/automated-onboarding-results.md)
 - [Automated Offboarding Test Results](../../testing/automated-offboarding-results.md)
+- [Error Handling and Safety Test Results](../../testing/error-handling-results.md)
 
 ## 16. Evidence Management
 
@@ -501,11 +508,76 @@ The following limitations apply to the automation development evidence:
 - Password last-set verification does not independently verify password contents.
 - Authorized organizational unit restrictions are application-level safeguards rather than replacements for Active Directory permissions.
 - Concurrent account modifications and multi-domain environments were not evaluated.
-- Mixed valid and invalid request testing remains pending.
-- Unauthorized organizational unit rejection testing remains pending.
-- Explicit confirmation and declined operation testing remain pending.
+- Mixed-record testing covers the defined fictional scenarios, not all possible invalid inputs.
+- The unauthorized OU test exercises the initial application-level guard, not concurrent modification behavior.
+- Explicit confirmation testing covers declined operations, not every confirmation response.
 
-## 18. Conclusion
+## 18. Final Error Handling and Safety Evidence
+
+| ID | Screenshot | Description |
+|---|---|---|
+| 26 | [onboarding-mixed-record-whatif-execution](26-onboarding-mixed-record-whatif-execution.png) | Mixed onboarding preview: three rejected, one skipped, one previewed; zero attempts. |
+| 27 | [onboarding-mixed-record-whatif-verification](27-onboarding-mixed-record-whatif-verification.png) | Independent inventory: 18 disabled employees, no unexpected accounts. |
+| 28 | [onboarding-mixed-record-execution](28-onboarding-mixed-record-execution.png) | Live mixed onboarding: one success, three rejected, one skipped; 11/11 checks. |
+| 29 | [onboarding-mixed-record-independent-verification](29-onboarding-mixed-record-independent-verification.png) | EMP022 independently verified: 11/11 checks. |
+| 30 | [onboarding-mixed-record-account-preservation](30-onboarding-mixed-record-account-preservation.png) | 19 employees; 18 benchmark accounts disabled and one valid new account enabled. |
+| 31 | [offboarding-mixed-record-whatif-execution](31-offboarding-mixed-record-whatif-execution.png) | Mixed offboarding preview: three rejected, one skipped, one previewed; zero attempts. |
+| 32 | [offboarding-mixed-record-whatif-verification](32-offboarding-mixed-record-whatif-verification.png) | EMP022 remains enabled; 18 benchmark accounts remain disabled. |
+| 33 | [offboarding-mixed-record-execution](33-offboarding-mixed-record-execution.png) | Live mixed offboarding: one success, three rejected, one skipped; 15/15 checks. |
+| 34 | [offboarding-mixed-record-independent-verification](34-offboarding-mixed-record-independent-verification.png) | EMP022 disabled and configuration verified: 15/15 checks. |
+| 35 | [offboarding-mixed-record-account-preservation](35-offboarding-mixed-record-account-preservation.png) | 19 disabled employees, no rejected accounts found, both snapshots present. |
+| 36 | [offboarding-unauthorized-ou-test-account](36-offboarding-unauthorized-ou-test-account.png) | Enabled EMP023 in temporary SafetyTesting OU. |
+| 37 | [offboarding-unauthorized-ou-rejection](37-offboarding-unauthorized-ou-rejection.png) | Unauthorized OU request rejected with zero deactivation attempts. |
+| 38 | [offboarding-unauthorized-ou-independent-verification](38-offboarding-unauthorized-ou-independent-verification.png) | EMP023 remains enabled in original OU. |
+| 39 | [offboarding-explicit-confirmation-declined](39-offboarding-explicit-confirmation-declined.png) | Administrator declines deactivation; zero attempts. |
+| 40 | [offboarding-explicit-confirmation-verification](40-offboarding-explicit-confirmation-verification.png) | EMP023 remains enabled in authorized IT OU. |
+| 41 | [onboarding-explicit-confirmation-declined](41-onboarding-explicit-confirmation-declined.png) | Administrator declines creation of EMP024; zero attempts. |
+| 42 | [onboarding-explicit-confirmation-verification](42-onboarding-explicit-confirmation-verification.png) | EMP024 absent; expected 20 accounts including temporary EMP023. |
+| 43 | [final-lab-environment-validation](43-final-lab-environment-validation.png) | 19 disabled employees, temporary objects removed, snapshots present, required OUs and services available. |
+
+### 18.1 Consolidated Functional Results
+
+| Test | Expected outcomes achieved | Execution time (seconds) |
+|---|---:|---:|
+| Mixed onboarding preview | 5/5 | 0.88 |
+| Mixed onboarding live | 5/5 | 18.97 |
+| Mixed offboarding preview | 5/5 | 0.80 |
+| Mixed offboarding live | 5/5 | 0.31 |
+| Unauthorized OU rejection | 1/1 | 0.72 |
+| Offboarding confirmation decline | 1/1 | 26.26 |
+| Onboarding confirmation decline | 1/1 | 21.93 |
+| Total | 23/23 | Not aggregated |
+
+All 20 defined error-handling and safety acceptance criteria passed. The 23 outcomes include repeated requests, not 23 unique employees. Mixed live batches each completed 20% of requests because only one request per batch required modification. All other outcomes matched expectations. These durations are excluded from the standard performance benchmark.
+
+### 18.2 Final Independent Accuracy
+
+| Operation | Standard benchmark | Mixed record | Final total |
+|---|---:|---:|---:|
+| Onboarding employees | 9/9 | 1/1 | 10/10 |
+| Offboarding employees | 9/9 | 1/1 | 10/10 |
+| Onboarding checks | 99/99 | 11/11 | 110/110 |
+| Offboarding checks | 135/135 | 15/15 | 150/150 |
+| Combined checks | 234/234 | 26/26 | 260/260 |
+
+Final accuracy was 100% for the tested valid requests after onboarding recovery. The initial independent onboarding result of 8/9 remains part of the historical evidence. The combined measured script execution reduction remains 96.05%, subject to the timing limitations in Section 12.
+
+### 18.3 Final Environment
+
+| Validation | Result |
+|---|---|
+| Employee accounts | 19 |
+| Enabled employee accounts | 0 |
+| Disabled employee accounts | 19 |
+| Temporary accounts found | 0 |
+| SafetyTesting OU exists | False |
+| Original and mixed snapshots exist | True |
+| Domain Controllers, IT, HR, Sales OUs | Present |
+| ADWS, DNS, NTDS | Running |
+
+Temporary objects were removed using separate administrative cleanup commands, not the automation scripts. Final inventory is not a comprehensive health assessment. No further functional development is planned. See [Error Handling and Safety Test Results](../../testing/error-handling-results.md) for detailed results and limitations.
+
+## 19. Conclusion
 
 The employee onboarding automation development milestone demonstrated successful CSV-driven account provisioning, departmental organizational unit assignment, non-destructive execution previews, duplicate account prevention, automated recovery, and independent configuration verification.
 
@@ -523,8 +595,8 @@ Independent configuration verification and subsequent reusable verification scri
 
 The combined standard employee lifecycle benchmarks demonstrated a measured processing time reduction of 96.05%.
 
-Standard valid-record onboarding and offboarding functionality has been successfully demonstrated. Additional error handling, organizational unit restriction, and confirmation testing remain pending.
+Standard valid-record onboarding and offboarding functionality has been successfully demonstrated. Additional error handling, organizational unit restriction, and declined confirmation testing passed.
 
 The nine standard automated benchmark employee accounts remain disabled following successful offboarding verification.
 
-**Current Milestone Status: Standard Onboarding Passed Following Recovery; Standard Offboarding Passed; Additional Safety and Error Handling Testing Pending.**
+**Current Milestone Status: Planned Functional Testing Complete; Final Project Evaluation Pending.**

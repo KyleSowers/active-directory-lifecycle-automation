@@ -28,13 +28,27 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 
 **Valid-Record Automated Onboarding:** Passed following recovery
 
-**Automated Offboarding:** Pending
+**Valid-Record Automated Offboarding:** Passed
+
+**Additional Safety and Error-Handling Testing:** Pending
 
 **Last Updated:** November 29, 2026
 
 ---
 
-## Measured Onboarding Results
+## Measured Lifecycle Results
+
+| Operation | Manual (seconds) | Automated execution (seconds) | Reduction |
+|---|---:|---:|---:|
+| Onboarding (including recovery) | 1,148 | 54.18 | 95.28% |
+| Offboarding | 258 | 1.33 | 99.48% |
+| **Combined** | **1,406** | **55.51** | **96.05%** |
+
+Final independent verification: 9/9 employees for each operation, 234/234 checks across 18 account-operation verifications. The nine automated employees are the same cohort for both operations. Timing boundaries differ: manual timing includes final verification; automated timing excludes separate independent verification and interruption overhead.
+
+[Offboarding script](scripts/Invoke-EmployeeOffboarding.ps1) | [Offboarding verification](testing/Test-EmployeeOffboarding.ps1) | [Offboarding results](testing/automated-offboarding-results.md)
+
+### Measured Onboarding Results
 
 | Metric | Result |
 |---|---:|
@@ -47,7 +61,7 @@ PowerShell-based identity lifecycle automation for employee onboarding and offbo
 | Final configuration accuracy | 100% |
 | Direct additional project cost | $0 |
 
-Initial independent verification identified one missing account despite the script reporting nine successful creations. Selective recovery and subsequent independent verification passed. Combined execution timing excludes restart, troubleshooting, previews and independent verification; it is not end-to-end elapsed time. Offboarding and mixed-record testing remain pending.
+Initial independent verification identified one missing account despite the script reporting nine successful creations. Selective recovery and subsequent independent verification passed. Combined execution timing excludes restart, troubleshooting, previews and independent verification; it is not end-to-end elapsed time. Standard offboarding has since passed; mixed-record testing remains pending.
 
 [Onboarding script](scripts/Invoke-EmployeeOnboarding.ps1) | [Independent verification script](testing/Test-EmployeeOnboarding.ps1) | [Detailed test results](testing/automated-onboarding-results.md)
 
@@ -73,7 +87,9 @@ Initial independent verification identified one missing account despite the scri
 - Secure interactive password entry, WhatIf previews and duplicate account prevention.
 - Selective account recovery and repeatable independent configuration verification.
 - Measured onboarding execution performance and documented initial failure and retest.
-- Automated offboarding and mixed-record error handling validation (Pending).
+- CSV-driven account deactivation, identity matching, authorized OU safeguards and configuration preservation.
+- Persistent pre-offboarding XML snapshot and reusable read-only verification.
+- Mixed-record error handling and additional safety validation (Pending).
 
 ---
 
@@ -85,7 +101,7 @@ The solution is designed to reduce repetitive administrative tasks, improve acco
 
 The project encompasses infrastructure provisioning, Windows Server administration, Active Directory configuration, PowerShell automation, performance testing, troubleshooting, and technical documentation.
 
-The underlying Active Directory infrastructure has been successfully deployed and functionally validated. The development environment and employee datasets are complete. Manual onboarding and offboarding benchmarks are complete. Valid-record onboarding automation has been developed and independently verified following recovery. Offboarding development, mixed-record testing and overall acceptance evaluation remain outstanding.
+The underlying Active Directory infrastructure has been successfully deployed and functionally validated. The development environment and employee datasets are complete. Manual onboarding and offboarding benchmarks are complete. Valid-record onboarding automation has been developed and independently verified following recovery. Standard offboarding automation has also been developed and independently verified. Mixed-record testing, unauthorized OU rejection, explicit confirmation and overall acceptance evaluation remain outstanding.
 
 ---
 
@@ -136,7 +152,8 @@ flowchart TD
     I["HR Organizational Unit"]
     J["Sales Organizational Unit"]
     K["Onboarding Results and Verification<br/>Implemented"]
-    L["PowerShell Offboarding<br/>Planned"]
+    L["PowerShell Offboarding<br/>Implemented"]
+    M["Offboarding Results and Verification<br/>Implemented"]
 
     A --> B
     B --> C
@@ -147,26 +164,25 @@ flowchart TD
     C --> F
     G --> F
     F --> D
-    G -.-> L
-    L -.-> D
+    G --> L
+    C --> L
+    L --> D
+    L --> M
     D --> H
     D --> I
     D --> J
     F --> K
 
     classDef implemented fill:#dcfce7,stroke:#15803d,color:#14532d
-    classDef planned fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-dasharray:5 5
 
-    class A,B,N,C,D,E,H,I,J,G,F,K implemented
-    class L planned
+    class A,B,N,C,D,E,H,I,J,G,F,K,L,M implemented
 ```
 
 **Diagram Legend**
 
-- Green: Implemented infrastructure, prepared data or demonstrated onboarding functionality.
-- Yellow: Planned automation components.
+- Green: Implemented infrastructure, prepared data or demonstrated standard automation functionality.
 
-The architecture diagram represents the intended complete solution. Infrastructure and valid-record onboarding components are operational; offboarding remains planned and additional onboarding tests are pending.
+The architecture diagram represents the intended complete solution. Infrastructure and both valid-record automation components are operational; additional safety and mixed-record tests are pending.
 
 ---
 
@@ -179,7 +195,14 @@ flowchart TD
     C{"Lifecycle Operation"}
     D["Create Employee Account"]
     E["Assign Departmental OU"]
-    F["Locate Existing Account"]
+    F["Locate Account and Validate Identity / OU"]
+    P{"ShouldProcess permits modification?"}
+    Q["Preview or decline; report result"]
+    R{"Already disabled?"}
+    S["Skip and report"]
+    T{"Identity and OU valid?"}
+    U{"Existing account conflict?"}
+    V{"ShouldProcess permits creation?"}
     G["Disable Employee Account"]
     H["Verify Account Configuration"]
     I["Report Operation Results"]
@@ -188,16 +211,26 @@ flowchart TD
     A --> B
     B -->|Valid| C
     B -->|Invalid| J
-    C -->|Onboarding| D
+    C -->|Onboarding| U
+    U -->|Yes| S
+    U -->|No| V
+    V -->|Yes| D
+    V -->|No| Q
     D --> E
     E --> H
     C -->|Offboarding| F
-    F --> G
+    F --> T
+    T -->|No| J
+    T -->|Yes| R
+    R -->|Yes| S
+    R -->|No| P
+    P -->|Yes| G
+    P -->|No| Q
     G --> H
     H --> I
 ```
 
-The diagram represents the high-level lifecycle design. Valid-record onboarding is implemented; the offboarding branch remains planned. The implemented onboarding script additionally checks for duplicates and supports WhatIf previews before provisioning.
+The diagram represents the high-level lifecycle design. Both valid-record branches are implemented. The diagram summarizes intended control flow, including duplicate detection, identity and OU checks, and ShouldProcess. Negative-path and explicit confirmation tests remain pending.
 
 Final workflow documentation will reflect the completed scripts and validated execution results.
 
@@ -350,7 +383,7 @@ Direct additional project implementation costs remain $0.
 | Repository Clone and Initial Synchronization | Passed |
 | GitHub Push Validation | Passed |
 
-Windows PowerShell 5.1 is the script compatibility target. Onboarding and independent verification scripts executed successfully on DC01 using Windows PowerShell 5.1.20348.558. Offboarding compatibility testing remains pending.
+Windows PowerShell 5.1 is the script compatibility target. Both automation scripts and their independent verification scripts executed successfully on DC01 using Windows PowerShell 5.1.20348.558 for the standard datasets.
 
 ## Employee Test Datasets
 
@@ -489,12 +522,14 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [x] Implement onboarding input validation, error handling and ShouldProcess support.
 - [x] Validate onboarding syntax, deployment integrity and WhatIf behavior.
 - [x] Develop reusable independent onboarding verification script.
-- [ ] Develop employee offboarding script.
-- [ ] Implement input validation.
-- [ ] Implement error handling.
-- [ ] Implement operation confirmation.
-- [ ] Implement account management validation.
-- [ ] Document script execution procedures.
+- [x] Develop employee offboarding script.
+- [x] Validate offboarding syntax, deployment integrity and WhatIf behavior.
+- [x] Develop reusable independent offboarding verification script.
+- [x] Implement input validation.
+- [x] Implement error handling.
+- [x] Implement operation confirmation.
+- [x] Implement account management validation.
+- [x] Document script execution procedures.
 
 ### Testing and Evaluation
 
@@ -504,13 +539,15 @@ Technical decisions, configuration changes, troubleshooting activities, and vali
 - [x] Recover missing account and independently verify all nine accounts.
 - [x] Compare measured onboarding execution time against manual baseline.
 - [ ] Test mixed-record onboarding and explicit Confirm behavior.
-- [ ] Test automated offboarding.
+- [x] Test automated offboarding.
 - [x] Validate standard account creation accuracy following recovery.
 - [x] Validate standard onboarding organizational unit placement.
-- [ ] Validate account deactivation accuracy.
-- [ ] Perform error handling tests.
+- [x] Validate account deactivation accuracy.
+- [ ] Perform mixed-record error handling tests.
+- [ ] Test unauthorized OU rejection and previously disabled account handling.
+- [ ] Test explicit offboarding confirmation and declined operations.
 - [x] Document onboarding corrective actions and retest results.
-- [ ] Compare manual and automated performance.
+- [x] Compare manual and automated performance.
 - [ ] Evaluate project acceptance criteria.
 - [ ] Complete final technical documentation.
 
@@ -713,7 +750,7 @@ Additional resource utilization and performance testing will be conducted during
 
 **Benchmark Date:** November 29, 2026
 
-Nine fictional employees (EMP010–EMP018) were manually provisioned and subsequently disabled using Active Directory Users and Computers (ADUC). PowerShell was used for final verification. The automated cohort (EMP001–EMP009) has since been provisioned and independently verified; it remains available for automated offboarding.
+Nine fictional employees (EMP010–EMP018) were manually provisioned and subsequently disabled using Active Directory Users and Computers (ADUC). PowerShell was used for final verification. The automated cohort (EMP001–EMP009) has since been provisioned and independently verified; it has since been successfully disabled and independently verified. Both standard cohorts remain disabled.
 
 | Metric | Onboarding | Offboarding | Combined |
 |---|---:|---:|---:|
@@ -735,7 +772,7 @@ Original onboarding record accuracy was 88.89% based on the reported verificatio
 | Offboarding | 258 | 129 | 50% |
 | Combined | 1,406 | 703 | 50% |
 
-Timing includes request processing, account configuration and final verification, but excludes tool preparation, screenshots and documentation. Each manual benchmark was a single stopwatch-measured execution. The post-benchmark EMP014 correction time was not measured. Automated onboarding execution results are documented below; automated offboarding remains pending.
+Timing includes request processing, account configuration and final verification, but excludes tool preparation, screenshots and documentation. Each manual benchmark was a single stopwatch-measured execution. The post-benchmark EMP014 correction time was not measured. Both automated execution results are documented below.
 
 [Detailed benchmark results](testing/manual-baseline-results.md) | [Manual benchmark evidence](screenshots/04-manual-baseline/README.md)
 
@@ -796,16 +833,117 @@ Recovery execution took 15.56 seconds. Both measured execution durations are bel
 
 ---
 
+## Automated Employee Offboarding Results
+
+**Validation date:** November 29, 2026
+
+### Implemented Functionality
+
+The [offboarding script](scripts/Invoke-EmployeeOffboarding.ps1) validates CSV requests, matches employee IDs and usernames, restricts processing to direct members of the IT, HR and Sales OUs, detects already-disabled accounts, supports WhatIf and Confirm, and disables accounts using Disable-ADAccount. It verifies fifteen configuration checks per employee and returns structured results and timing measurements. Unauthorized OU rejection and explicit confirmation behavior still require negative testing.
+
+### Execution Instructions
+
+The following sequence documents the completed standard benchmark and is intended for a fresh, authorized lab cohort that is enabled before offboarding. Do not rerun the live benchmark or overwrite the original snapshot in the current lab. Deploy the scripts and fictional dataset first. Use Windows PowerShell 5.1 on DC01 with appropriate AD permissions.
+
+```powershell
+Set-Location "C:\ADLifecycle"
+Import-Module ActiveDirectory
+$Requests = Import-Csv ".\data\employees-offboarding.csv"
+$PreOffboardingAccounts = foreach ($Request in $Requests) {
+    $Account = Get-ADUser -Identity $Request.Username -Server DC01 `
+        -Properties EmployeeID,Department,Title,DisplayName,UserPrincipalName,MemberOf,pwdLastSet -ErrorAction Stop
+    if ($Account.EmployeeID -cne $Request.EmployeeID -or
+        $Account.SamAccountName -cne $Request.Username -or -not $Account.Enabled) {
+        throw "Unexpected identity or account state: $($Request.Username)"
+    }
+    $Account
+}
+if (@($PreOffboardingAccounts).Count -ne 9) { throw "Unexpected cohort size" }
+$SnapshotPath = ".\logs\pre-offboarding-configuration.xml"
+if (Test-Path -LiteralPath $SnapshotPath) { throw "Snapshot already exists; preserve it." }
+$PreOffboardingAccounts | Select-Object EmployeeID,SamAccountName,Enabled,ObjectGUID,SID,DistinguishedName,GivenName,Surname,DisplayName,UserPrincipalName,Department,Title,MemberOf,pwdLastSet,Name |
+    Export-Clixml -LiteralPath $SnapshotPath -Depth 5
+$OffboardingPreview = .\scripts\Invoke-EmployeeOffboarding.ps1 -CsvPath ".\data\employees-offboarding.csv" -WhatIf -Verbose
+```
+
+Review the preview, confirm all nine accounts remain enabled and validate the saved snapshot before proceeding. Only in the authorized fresh lab cohort, run:
+
+```powershell
+$OffboardingResults = .\scripts\Invoke-EmployeeOffboarding.ps1 -CsvPath ".\data\employees-offboarding.csv"
+$IndependentOffboardingVerification = .\testing\Test-EmployeeOffboarding.ps1 -CsvPath ".\data\employees-offboarding.csv" -SnapshotPath ".\logs\pre-offboarding-configuration.xml"
+```
+
+The verifier is read-only. Raw snapshots remain local and are excluded from GitHub. The example is a documented lab procedure, not a production deployment guide.
+
+### Validation Results
+
+| Test | Actual result | Status |
+|---|---|---|
+| Source and deployed script syntax | Zero errors | Passed |
+| Normalized script and dataset SHA-256 | Source and deployed content matched | Passed |
+| Pre-deactivation validation | 9 enabled accounts | Passed |
+| Persistent snapshot | 9 enabled accounts; 49,808 bytes | Passed |
+| WhatIf preview | 9 previewed; 0 attempted; 1.42 seconds | Passed |
+| Independent preview verification | 9 enabled; 0 disabled | Passed |
+| Live offboarding | 9 successful; 135/135 internal checks | Passed |
+| Independent account verification | 9 retained and disabled | Passed |
+| Independent configuration verification | 135/135 checks | Passed |
+| Reusable verification script | 9/9 employees; 135/135 checks | Passed |
+| Mixed requests, unauthorized OU and explicit Confirm | Not tested | Pending |
+
+The fifteen checks cover disabled status and preservation of fourteen selected properties: object GUID, employee ID, SAM account name, distinguished name, given name, surname, display name, UPN, department, title, direct group membership, pwdLastSet, account name and SID. Direct group membership does not establish effective or nested membership; pwdLastSet does not establish password contents. The exact verifier hash and separate server parser output were not retained.
+
+### Performance Comparison
+
+| Metric | Result |
+|---|---:|
+| Manual baseline | 258.00 seconds |
+| Automated execution | 1.33 seconds |
+| Execution time saved | 256.67 seconds |
+| Execution time reduction | 99.48% |
+| Final employee accuracy | 100% |
+| Final configuration accuracy | 100% |
+
+No corrective offboarding execution was required. Account disabling does not establish immediate termination of existing authenticated sessions. OU safeguards are application-level controls, not permission boundaries. The single-run laboratory results do not establish enterprise-scale performance or equivalent end-to-end timing.
+
+[Detailed offboarding results](testing/automated-offboarding-results.md) | [Benchmark evidence](screenshots/03-automation-development/22-offboarding-benchmark-execution.png) | [Independent verification](screenshots/03-automation-development/24-offboarding-independent-configuration-verification.png) | [Reusable verification evidence](screenshots/03-automation-development/25-offboarding-reusable-verification-execution.png)
+
+---
+
+## Repository Structure
+
+```text
+active-directory-lifecycle-automation/
+├── README.md
+├── .gitignore
+├── data/                  # Six fictional CSV datasets and documentation
+├── docs/                  # Requirements and implementation journal
+├── scripts/
+│   ├── Invoke-EmployeeOnboarding.ps1
+│   └── Invoke-EmployeeOffboarding.ps1
+├── testing/
+│   ├── Test-EmployeeOnboarding.ps1
+│   ├── Test-EmployeeOffboarding.ps1
+│   ├── manual-baseline-results.md
+│   ├── automated-onboarding-results.md
+│   └── automated-offboarding-results.md
+└── screenshots/           # Four evidence directories
+```
+
+Local logs and raw snapshots are excluded from version control.
+
+---
+
 ## Success Criteria
 
 | Metric | Target | Actual Result | Status |
 |---|---|---|---|
-| Account Management Processing Time Reduction | At least 50% | Onboarding: 95.28% combined execution reduction; offboarding pending | In Progress |
+| Account Management Processing Time Reduction | At least 50% | Onboarding 95.28%; offboarding 99.48%; combined 96.05% measured execution reduction | In Progress |
 | Employee Account Creation Accuracy | 100% | Standard cohort: 9/9 after recovery | In Progress — mixed-record test pending |
 | Departmental OU Placement Accuracy | 100% | Standard cohort: 9/9 | Passed for standard cohort |
-| Employee Account Deactivation Accuracy | 100% | Not measured | Pending |
+| Employee Account Deactivation Accuracy | 100% | Standard cohort: 9/9 | In Progress — mixed-record test pending |
 
-Manual processing times and automated onboarding execution times have been measured. Overall performance evaluation awaits automated offboarding and must account for the timing scope differences described above.
+Manual and automated execution times have been measured for both operations. Final performance acceptance remains open because timing boundaries differ; mixed-record accuracy testing also remains outstanding.
 
 Initial test results, corrective actions, and retest results will be documented separately.
 
@@ -840,7 +978,7 @@ Infrastructure validation does not constitute successful completion of the emplo
 
 The isolated lab network configuration has been implemented and validated through configuration inspection.
 
-Onboarding uses secure interactive password entry, duplicate checks and WhatIf previews. No password is embedded in the script or dataset. Offboarding identity checks, explicit confirmation behavior and mixed-record error handling remain to be validated.
+Onboarding uses secure interactive password entry, duplicate checks and WhatIf previews. No password is embedded in the script or dataset. Offboarding identity and OU checks are implemented and standard deactivation passed. Unauthorized OU rejection, explicit confirmation behavior and mixed-record error handling remain to be validated.
 
 A final repository security review remains pending.
 
@@ -922,10 +1060,12 @@ A final repository security review remains pending.
 - Syntax validation and normalized SHA-256 deployment integrity checks.
 - Structured results, execution timing and accuracy calculations.
 - Read-only independent verification and documented retesting.
+- GUID-based account deactivation and identity/OU validation.
+- XML configuration snapshots, selected attribute preservation and independent comparison.
 
 ### Planned Through Remaining Implementation
 
-- Automated account deactivation and independent offboarding verification.
+- Unauthorized OU rejection and already-disabled account handling tests.
 - Mixed-record error handling and explicit confirmation testing.
 - Overall performance comparison and project acceptance evaluation.
 - Final automation execution documentation.
@@ -944,25 +1084,28 @@ The following resources document the project's technical requirements, implement
 | [Manual Benchmark Results](testing/manual-baseline-results.md) | Measured manual processing times, accuracy observation, methodology, limitations and automation targets. |
 | [Manual Benchmark Evidence](screenshots/04-manual-baseline/README.md) | Ten screenshots supporting manual provisioning, deactivation and verification. |
 | [Employee Test Datasets](data/README.md) | CSV schemas, benchmark design, error scenarios, and data integrity results. |
-| [Automation Development Evidence](screenshots/03-automation-development/README.md) | Dataset, onboarding deployment, benchmark, recovery and verification evidence. |
+| [Automation Development Evidence](screenshots/03-automation-development/README.md) | Dataset, onboarding and offboarding deployment, benchmarks, recovery and verification evidence. |
 | [Onboarding Automation](scripts/Invoke-EmployeeOnboarding.ps1) | CSV-driven employee account provisioning script. |
 | [Independent Onboarding Verification](testing/Test-EmployeeOnboarding.ps1) | Reusable read-only configuration validation script. |
 | [Automated Onboarding Results](testing/automated-onboarding-results.md) | Initial results, discrepancy, recovery, performance and final verification. |
+| [Offboarding Automation](scripts/Invoke-EmployeeOffboarding.ps1) | CSV-driven account deactivation script. |
+| [Independent Offboarding Verification](testing/Test-EmployeeOffboarding.ps1) | Read-only snapshot comparison script. |
+| [Automated Offboarding Results](testing/automated-offboarding-results.md) | Safety, benchmark, configuration preservation and verification results. |
 | [Desktop Infrastructure Evidence](screenshots/02-desktop-infrastructure/README.md) | Desktop hardware assessment, virtualization deployment, Windows Server configuration, networking, Active Directory, DNS, and infrastructure validation evidence. |
 
 Historical implementation evidence is retained to demonstrate the project's development, infrastructure decisions, and configuration changes.
 
 ### Implementation Evidence
 
-A total of 74 screenshots have been collected across four evidence directories. The onboarding evidence is prepared for the next repository commit.
+A total of 83 screenshots have been collected across four evidence directories. The nine new offboarding screenshots are prepared for the next repository commit. The latest inventory confirmed all 25 automation screenshots and their nonzero file sizes; other directory counts are carried forward.
 
 | Evidence Collection | Screenshots |
 |---|---|
 | Original Infrastructure Setup | 31 |
 | Desktop Infrastructure Deployment | 17 |
-| Automation Development | 16 |
+| Automation Development | 25 |
 | Manual Benchmarking | 10 |
-| **Total** | **74** |
+| **Total** | **83** |
 
 #### Original Infrastructure Evidence
 
@@ -1008,6 +1151,10 @@ Original screenshot numbering preserves the implementation sequence. Screenshots
 - Automated onboarding benchmark and account configuration evidence.
 - Missing account discrepancy, recovery preview and live recovery.
 - Final independent verification and reusable verification execution.
+- Offboarding syntax, deployment and pre-deactivation validation.
+- Offboarding WhatIf preview and independent safety verification.
+- Live offboarding benchmark and independent account/configuration verification.
+- Reusable offboarding verification execution.
 
 #### Manual Benchmark Evidence
 
@@ -1072,20 +1219,23 @@ The project currently remains within its original zero-dollar additional impleme
 - WhatIf safety testing and reporting correction.
 - Standard automated onboarding benchmark and selective recovery.
 - Final independent verification and reusable verification script execution.
+- Offboarding script development, deployment integrity and WhatIf validation.
+- Standard automated offboarding benchmark and independent verification of 135 checks.
+- Reusable offboarding verification and consolidated measured performance comparison.
 
 The infrastructure satisfies the targeted functional prerequisites for employee lifecycle automation development.
 
 ### Next Implementation Activities
 
-1. Review, commit and push the onboarding development checkpoint.
-2. Develop the employee offboarding PowerShell script.
-3. Perform automated offboarding safety, performance and independent verification testing.
-4. Conduct mixed-record onboarding and offboarding error handling tests and explicit confirmation testing.
-5. Compare overall results against the manual baseline and evaluate acceptance criteria.
+1. Review, commit and push the offboarding development checkpoint.
+2. Deploy and test mixed-record onboarding requests.
+3. Test mixed-record offboarding requests, including already-disabled accounts.
+4. Test unauthorized OU rejection and explicit confirmation/declined operations.
+5. Independently verify results and evaluate final acceptance criteria, including timing limitations.
 
 Sustained infrastructure performance, operating system update compliance, remaining automation functionality and overall project acceptance remain pending formal evaluation.
 
-Additional offboarding scripts, finalized workflow diagrams, remaining testing results and final project evaluation will be added as the project progresses.
+Remaining testing results, finalized workflow diagrams and final project evaluation will be added as the project progresses.
 
 ---
 
@@ -1099,4 +1249,4 @@ The project demonstrates lab-based systems administration, Active Directory admi
 
 Sustained infrastructure performance under Active Directory and automation workloads remains pending validation.
 
-Additional offboarding scripts, finalized workflow diagrams, remaining testing results and final project evaluation will be added as the project progresses.
+Remaining testing results, finalized workflow diagrams and final project evaluation will be added as the project progresses.

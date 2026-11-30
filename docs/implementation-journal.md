@@ -2612,3 +2612,984 @@ Development — Employee Lifecycle Automation
 
 
 ---
+
+
+## November 29, 2026 — Employee Offboarding Automation Development and Validation
+
+**SDLC Phase:** Development — Employee Lifecycle Automation
+
+### Implementation Objectives
+
+The objectives of this implementation milestone were to:
+
+- Develop a reusable PowerShell employee offboarding automation script.
+- Implement CSV-driven employee account deactivation.
+- Validate employee identities before modifying Active Directory accounts.
+- Restrict account processing to authorized departmental organizational units.
+- Prevent unintended account modifications through non-destructive execution previews.
+- Detect previously disabled employee accounts.
+- Preserve existing employee account configuration during deactivation.
+- Measure automated offboarding execution performance.
+- Evaluate automated offboarding accuracy against project acceptance criteria.
+- Develop a reusable independent configuration verification script.
+- Collect supporting implementation and testing evidence.
+
+### 1. Development Environment
+
+The existing PowerShell development environment and isolated Active Directory laboratory were utilized for employee offboarding automation development.
+
+| Component | Configuration |
+|---|---|
+| Development Host | Windows 11 Home |
+| Development Editor | Visual Studio Code |
+| Host PowerShell Version | 5.1.26100.9818 |
+| Target Server | DC01 |
+| Server Operating System | Windows Server 2022 Standard Evaluation |
+| Server PowerShell Version | 5.1.20348.558 |
+| Active Directory Domain | corp.example.test |
+| Domain Distinguished Name | DC=corp,DC=example,DC=test |
+| Required PowerShell Module | ActiveDirectory |
+| Authorized Organizational Units | IT, HR, Sales |
+| Deployment Directory | C:\ADLifecycle |
+| Standard Employee Population | EMP001–EMP009 |
+
+The employee accounts successfully provisioned and independently verified during the preceding onboarding development milestone were retained for automated offboarding testing.
+
+No additional infrastructure changes were required.
+
+### 2. Employee Offboarding Script Development
+
+The following PowerShell automation script was developed:
+
+` scripts/Invoke-EmployeeOffboarding.ps1 `
+
+The script was designed to process employee offboarding requests using structured CSV input and native Active Directory PowerShell administration commands.
+
+#### 2.1 CSV Input Requirements
+
+The offboarding automation requires the following employee request attributes:
+
+| Attribute | Purpose |
+|---|---|
+| EmployeeID | Employee identity verification |
+| Username | Active Directory account identification |
+| Reason | Offboarding request context and execution reporting |
+
+The standard offboarding dataset contains nine employee requests corresponding to the previously provisioned automated onboarding population.
+
+#### 2.2 Implemented Functionality
+
+The script implements the following capabilities:
+
+- Active Directory environment validation.
+- Required PowerShell module validation.
+- CSV file existence and content validation.
+- Required CSV column validation.
+- Employee record completeness validation.
+- Employee identifier format validation.
+- Username format validation.
+- Active Directory account lookup.
+- Employee identity matching.
+- Authorized organizational unit validation.
+- Previously disabled account detection.
+- ShouldProcess support.
+- WhatIf execution previews.
+- Explicit Confirm parameter support.
+- Account deactivation using Disable-ADAccount.
+- Post-deactivation configuration verification.
+- Per-employee exception handling.
+- Continued batch processing following individual request failures.
+- Execution time measurement.
+- Structured employee processing results.
+- Employee accuracy calculations.
+- Configuration accuracy calculations.
+- Batch completion reporting.
+
+The script was designed to disable employee accounts rather than permanently delete them.
+
+#### 2.3 Account Processing Workflow
+
+The implemented offboarding workflow consists of the following activities:
+
+1. Validate the Active Directory environment.
+2. Import and validate the employee offboarding CSV.
+3. Validate the individual employee request.
+4. Locate the corresponding Active Directory account.
+5. Verify the employee identifier and username.
+6. Verify direct membership within an authorized employee organizational unit.
+7. Determine whether the account is already disabled.
+8. Evaluate ShouldProcess authorization.
+9. Retain the original employee account configuration.
+10. Revalidate the target account before modification.
+11. Disable the employee account.
+12. Retrieve and verify the resulting account configuration.
+13. Record the employee processing outcome.
+14. Continue processing remaining employee requests.
+15. Generate the execution summary.
+
+#### 2.4 Structured Processing Outcomes
+
+| Processing Status | Description |
+|---|---|
+| Success | Account successfully disabled and configuration verification passed |
+| Rejected | Employee request failed validation or identity requirements |
+| Skipped | Account was already disabled |
+| Failed | An exception prevented successful processing |
+| VerificationFailed | Account modification occurred but required verification did not pass |
+| Preview | Proposed account modification displayed without execution |
+| Declined | Account modification was not authorized through confirmation |
+
+The script distinguishes attempted account modifications from rejected, skipped, previewed, and declined requests.
+
+This distinction supports more accurate interpretation of execution results and prevents non-executed operations from being incorrectly counted as successful deactivations.
+
+The standard benchmark demonstrated successful processing and preview behavior. Remaining processing outcomes require additional functional testing.
+
+### 3. Code Review and Safety Improvements
+
+Before deployment, the offboarding script was reviewed to strengthen employee identity validation and account modification safeguards.
+
+| Improvement | Implementation Purpose |
+|---|---|
+| Authorized organizational unit list | Restrict processing to designated employee organizational units |
+| Case-sensitive employee ID format validation | Enforce the defined employee identifier format |
+| Direct organizational unit membership validation | Prevent processing accounts outside the authorized employee structure |
+| Case-sensitive identity comparisons | Require exact employee identifier and username matches |
+| Pre-modification account revalidation | Recheck account identity and authorized OU membership before deactivation |
+| Explicit WhatIf propagation | Preserve non-destructive execution behavior when invoking Disable-ADAccount |
+
+The authorized employee organizational units were defined as:
+
+- OU=IT,DC=corp,DC=example,DC=test
+- OU=HR,DC=corp,DC=example,DC=test
+- OU=Sales,DC=corp,DC=example,DC=test
+
+The organizational unit validation function evaluates direct membership within the authorized employee organizational units.
+
+The implemented safeguards are application-level controls and do not replace Active Directory access control permissions or delegated administrative privileges.
+
+Negative testing of unauthorized organizational unit processing remains pending.
+
+### 4. Host-Side PowerShell Syntax Validation
+
+The completed offboarding script was evaluated using the Windows PowerShell parser before deployment.
+
+| Validation Measurement | Result |
+|---|---|
+| Script | Invoke-EmployeeOffboarding.ps1 |
+| PowerShell Version | 5.1.26100.9818 |
+| Detected Syntax Errors | 0 |
+| Syntax Validation | Passed |
+
+Successful syntax validation established that the script could be parsed by the selected development compatibility environment.
+
+Syntax validation alone does not establish complete functional correctness.
+
+Supporting evidence:
+
+[17 - Offboarding Script Syntax Validation](../screenshots/03-automation-development/17-offboarding-script-syntax-validation.png)
+
+### 5. Script Deployment and Integrity Validation
+
+The offboarding script and standard employee offboarding dataset were transferred from the physical development host to DC01 using the established host-to-guest clipboard transfer procedure.
+
+#### 5.1 Deployment Configuration
+
+| Component | Deployment Location |
+|---|---|
+| Employee Offboarding Script | C:\ADLifecycle\scripts\Invoke-EmployeeOffboarding.ps1 |
+| Standard Offboarding Dataset | C:\ADLifecycle\data\employees-offboarding.csv |
+| Verification Directory | C:\ADLifecycle\testing |
+| Local Configuration Snapshot Directory | C:\ADLifecycle\logs |
+
+The deployed offboarding script had a recorded file size of 32,520 bytes.
+
+#### 5.2 Deployment Integrity Verification
+
+Normalized SHA-256 hashes were calculated for the source and deployed script and dataset.
+
+Normalization included:
+
+- Converting CRLF line endings to LF.
+- Removing trailing whitespace at the end of the document.
+- Encoding the normalized content using UTF-8.
+
+| Component | Normalized SHA-256 |
+|---|---|
+| Employee Offboarding Script | A8AA33F1C6627B4EE5DB1F9C2930029AE5EE593CC7B7834C3F9048D0278075EA |
+| Standard Offboarding Dataset | AE3F46F52522D997EF7BFD62DFB768CB25FCB95F7D84646DBF80BE366DE8F77D |
+
+The source and deployed normalized hashes matched for both components.
+
+The recorded hashes establish normalized content equivalence at the time of deployment validation rather than byte-for-byte file equality.
+
+#### 5.3 Server-Side Deployment Validation
+
+| Validation Activity | Result |
+|---|---|
+| Offboarding Script Availability | Passed |
+| Offboarding Dataset Availability | Passed |
+| Script Integrity Verification | Passed |
+| Dataset Integrity Verification | Passed |
+| Server PowerShell Compatibility | Passed |
+| Server-Side Syntax Errors | 0 |
+| Imported Employee Requests | 9 |
+| Active Directory Domain Services | Running |
+| DNS Server | Running |
+| Active Directory Web Services | Running |
+| Overall Deployment Validation | Passed |
+
+Supporting evidence:
+
+[18 - Offboarding Deployment Validation](../screenshots/03-automation-development/18-offboarding-deployment-validation.png)
+
+### 6. Pre-Deactivation Account Validation
+
+Before automated offboarding, the nine target employee accounts were independently retrieved from Active Directory.
+
+The validation confirmed employee account existence, employee identifiers, usernames, departmental attributes, and enabled account status.
+
+| Employee ID | Username | Department | Enabled |
+|---|---|---|---|
+| EMP001 | jmitchell | IT | True |
+| EMP002 | sbennett | IT | True |
+| EMP003 | mreed | IT | True |
+| EMP004 | ecarter | HR | True |
+| EMP005 | dbrooks | HR | True |
+| EMP006 | jmorgan | HR | True |
+| EMP007 | dturner | Sales | True |
+| EMP008 | acollins | Sales | True |
+| EMP009 | rhayes | Sales | True |
+
+#### Pre-Deactivation Validation Results
+
+| Measurement | Expected | Actual | Status |
+|---|---:|---:|---|
+| Employee Accounts | 9 | 9 | Passed |
+| Retrieved Accounts | 9 | 9 | Passed |
+| Enabled Accounts | 9 | 9 | Passed |
+| Disabled Accounts | 0 | 0 | Passed |
+
+The results established that all nine standard employee accounts were eligible for automated deactivation.
+
+Supporting evidence:
+
+[19 - Offboarding Pre-Deactivation Validation](../screenshots/03-automation-development/19-offboarding-pre-deactivation-validation.png)
+
+### 7. Persistent Pre-Offboarding Configuration Snapshot
+
+A persistent configuration snapshot was created before executing the automated offboarding benchmark.
+
+The snapshot was intended to provide an independent reference for evaluating account configuration preservation following deactivation.
+
+The selected employee account properties were exported using the PowerShell Export-Clixml cmdlet.
+
+Snapshot location:
+
+` C:\ADLifecycle\logs\pre-offboarding-configuration.xml `
+
+#### 7.1 Snapshot Configuration Properties
+
+The snapshot retained the following properties:
+
+- EmployeeID
+- SamAccountName
+- Enabled
+- ObjectGUID
+- SID
+- DistinguishedName
+- GivenName
+- Surname
+- DisplayName
+- UserPrincipalName
+- Department
+- Title
+- MemberOf
+- pwdLastSet
+- Name
+
+#### 7.2 Snapshot Validation
+
+| Measurement | Result |
+|---|---|
+| Snapshot File Exists | True |
+| Saved Employee Accounts | 9 |
+| Enabled Employee Accounts | 9 |
+| Snapshot File Size | 49,808 bytes |
+| Snapshot Import Validation | Passed |
+
+The configuration snapshot was successfully imported and validated before automated offboarding execution.
+
+The original snapshot was retained without modification to preserve the pre-deactivation configuration reference.
+
+The raw XML snapshot remains within the isolated laboratory environment and is excluded from the GitHub repository.
+
+No separate screenshot was collected for snapshot creation. The validation results were recorded in the automated offboarding test documentation.
+
+### 8. Offboarding WhatIf Safety Testing
+
+Before performing actual employee account deactivation, the offboarding script was executed using the WhatIf and Verbose parameters.
+
+#### 8.1 Preview Execution
+
+```powershell
+$OffboardingPreview = .\scripts\Invoke-EmployeeOffboarding.ps1 `
+    -CsvPath ".\data\employees-offboarding.csv" `
+    -WhatIf `
+    -Verbose
+```
+
+The purpose of this test was to verify that the automation could evaluate valid employee requests and display proposed account modifications without disabling employee accounts.
+
+#### 8.2 Preview Execution Results
+
+| Measurement | Actual Result |
+|---|---:|
+| Total Requests | 9 |
+| Successful Accounts | 0 |
+| Rejected Accounts | 0 |
+| Skipped Accounts | 0 |
+| Failed Accounts | 0 |
+| Verification Failures | 0 |
+| Previewed Accounts | 9 |
+| Declined Accounts | 0 |
+| Attempted Accounts | 0 |
+| Total Attribute Checks | 0 |
+| Passed Attribute Checks | 0 |
+| Employee Accuracy | N/A |
+| Attribute Accuracy | N/A |
+| Batch Completion | N/A |
+| Elapsed Time | 1.42 seconds |
+| Average Processing Time | 0.16 seconds |
+
+All nine employee requests returned a Preview status.
+
+No employee account deactivations were attempted.
+
+Accuracy and batch completion measurements were reported as not applicable because no account modifications occurred.
+
+Supporting evidence:
+
+[20 - Offboarding WhatIf Execution](../screenshots/03-automation-development/20-offboarding-whatif-execution.png)
+
+#### 8.3 Independent WhatIf Verification
+
+Following preview execution, Active Directory was independently queried to determine whether any employee account status had changed.
+
+| Measurement | Expected | Actual | Status |
+|---|---:|---:|---|
+| Retrieved Accounts | 9 | 9 | Passed |
+| Enabled Accounts | 9 | 9 | Passed |
+| Disabled Accounts | 0 | 0 | Passed |
+
+All nine employee accounts remained enabled following preview execution.
+
+The standard WhatIf safety test passed.
+
+This independent verification established account status preservation but did not compare every configuration property against the original snapshot.
+
+Supporting evidence:
+
+[21 - Offboarding WhatIf Verification](../screenshots/03-automation-development/21-offboarding-whatif-verification.png)
+
+### 9. Automated Employee Offboarding Benchmark
+
+Following successful deployment validation and WhatIf safety testing, the standard employee offboarding benchmark was executed.
+
+#### 9.1 Benchmark Execution
+
+```powershell
+$OffboardingResults = .\scripts\Invoke-EmployeeOffboarding.ps1 `
+    -CsvPath ".\data\employees-offboarding.csv"
+```
+
+The script was executed without WhatIf, Verbose, or explicit Confirm parameters.
+
+Execution duration was measured using the script's internal stopwatch.
+
+#### 9.2 Benchmark Processing Results
+
+| Measurement | Actual Result |
+|---|---:|
+| Total Requests | 9 |
+| Successful Accounts | 9 |
+| Rejected Accounts | 0 |
+| Skipped Accounts | 0 |
+| Failed Accounts | 0 |
+| Verification Failures | 0 |
+| Previewed Accounts | 0 |
+| Declined Accounts | 0 |
+| Attempted Accounts | 9 |
+| Total Attribute Checks | 135 |
+| Passed Attribute Checks | 135 |
+| Employee Accuracy | 100% |
+| Attribute Accuracy | 100% |
+| Batch Completion | 100% |
+| Elapsed Time | 1.33 seconds |
+| Average Processing Time | 0.15 seconds |
+
+All nine employee accounts were successfully disabled during the initial automated offboarding benchmark.
+
+All internal configuration verification checks passed.
+
+No corrective benchmark execution was required.
+
+Supporting evidence:
+
+[22 - Offboarding Benchmark Execution](../screenshots/03-automation-development/22-offboarding-benchmark-execution.png)
+
+### 10. Automated Offboarding Performance Evaluation
+
+The automated benchmark was compared against the previously established manual employee offboarding baseline.
+
+#### 10.1 Manual and Automated Performance Comparison
+
+| Performance Metric | Manual | Automated |
+|---|---:|---:|
+| Employee Requests | 9 | 9 |
+| Successfully Disabled Accounts | 9 | 9 |
+| Employee Accuracy | 100% | 100% |
+| Total Processing Duration | 258.00 seconds | 1.33 seconds |
+| Average Processing Duration | 28.67 seconds | 0.15 seconds |
+
+#### 10.2 Processing Time Reduction
+
+The measured processing time reduction was calculated using the following formula:
+
+```text
+Time Reduction (%) =
+((Manual Time - Automated Time) / Manual Time) x 100
+```
+
+Calculation:
+
+```text
+((258.00 - 1.33) / 258.00) x 100 = 99.48%
+```
+
+#### 10.3 Processing Time Saved
+
+```text
+258.00 - 1.33 = 256.67 seconds
+```
+
+The automated offboarding benchmark demonstrated a measured processing time savings of 4 minutes and 16.67 seconds.
+
+#### 10.4 Performance Acceptance Evaluation
+
+| Acceptance Measurement | Required | Actual | Status |
+|---|---:|---:|---|
+| Minimum Processing Time Reduction | 50% | 99.48% | Passed |
+| Maximum Automated Execution Duration | 129 seconds | 1.33 seconds | Passed |
+| Employee Offboarding Accuracy | 100% | 100% | Passed |
+| Internal Configuration Accuracy | 100% | 100% | Passed |
+| Batch Completion | 100% | 100% | Passed |
+
+The automated offboarding benchmark exceeded the measured processing time reduction target by 49.48 percentage points.
+
+The recorded performance improvement represents measured script execution performance rather than a fully equivalent end-to-end operational comparison.
+
+The manual benchmark included final account verification activities, while the automated benchmark included internal verification but excluded separate independent verification activities.
+
+### 11. Independent Post-Offboarding Account Verification
+
+Following automated offboarding execution, Active Directory was independently queried to verify that all nine employee accounts remained present and were disabled.
+
+| Employee ID | Username | Department | Enabled |
+|---|---|---|---|
+| EMP001 | jmitchell | IT | False |
+| EMP002 | sbennett | IT | False |
+| EMP003 | mreed | IT | False |
+| EMP004 | ecarter | HR | False |
+| EMP005 | dbrooks | HR | False |
+| EMP006 | jmorgan | HR | False |
+| EMP007 | dturner | Sales | False |
+| EMP008 | acollins | Sales | False |
+| EMP009 | rhayes | Sales | False |
+
+#### Independent Account Verification Results
+
+| Measurement | Expected | Actual | Status |
+|---|---:|---:|---|
+| Employee Accounts | 9 | 9 | Passed |
+| Retrieved Accounts | 9 | 9 | Passed |
+| Enabled Accounts | 0 | 0 | Passed |
+| Disabled Accounts | 9 | 9 | Passed |
+| Employee Deactivation Accuracy | 100% | 100% | Passed |
+
+The independent verification confirmed successful account deactivation for all nine standard employee requests.
+
+Supporting evidence:
+
+[23 - Offboarding Independent Account Verification](../screenshots/03-automation-development/23-offboarding-independent-account-verification.png)
+
+### 12. Independent Configuration Preservation Verification
+
+Account deactivation alone was not considered sufficient to establish complete offboarding accuracy.
+
+The current employee account configurations were independently compared against the persistent pre-offboarding configuration snapshot.
+
+The original snapshot was imported using the PowerShell Import-Clixml cmdlet.
+
+Employee accounts were retrieved using their original object GUIDs to verify persistent account identity.
+
+#### 12.1 Configuration Verification Criteria
+
+| Verification ID | Configuration Property | Expected Result |
+|---|---|---|
+| OFF-V01 | Object GUID | Unchanged |
+| OFF-V02 | Employee ID | Unchanged |
+| OFF-V03 | SAM Account Name | Unchanged |
+| OFF-V04 | Enabled Status | False |
+| OFF-V05 | Distinguished Name | Unchanged |
+| OFF-V06 | Given Name | Unchanged |
+| OFF-V07 | Surname | Unchanged |
+| OFF-V08 | Display Name | Unchanged |
+| OFF-V09 | User Principal Name | Unchanged |
+| OFF-V10 | Department | Unchanged |
+| OFF-V11 | Job Title | Unchanged |
+| OFF-V12 | Direct Group Membership | Unchanged |
+| OFF-V13 | Password Last-Set Attribute | Unchanged |
+| OFF-V14 | Account Name | Unchanged |
+| OFF-V15 | Security Identifier | Unchanged |
+
+Fifteen configuration checks were performed for each employee account, resulting in 135 expected verification checks.
+
+#### 12.2 Independent Configuration Results
+
+| Employee ID | Username | Passed Checks | Total Checks | Status |
+|---|---|---:|---:|---|
+| EMP001 | jmitchell | 15 | 15 | Passed |
+| EMP002 | sbennett | 15 | 15 | Passed |
+| EMP003 | mreed | 15 | 15 | Passed |
+| EMP004 | ecarter | 15 | 15 | Passed |
+| EMP005 | dbrooks | 15 | 15 | Passed |
+| EMP006 | jmorgan | 15 | 15 | Passed |
+| EMP007 | dturner | 15 | 15 | Passed |
+| EMP008 | acollins | 15 | 15 | Passed |
+| EMP009 | rhayes | 15 | 15 | Passed |
+| Total | | 135 | 135 | Passed |
+
+#### 12.3 Configuration Verification Summary
+
+| Measurement | Result |
+|---|---:|
+| Expected Accounts | 9 |
+| Verified Accounts | 9 |
+| Passed Accounts | 9 |
+| Failed Accounts | 0 |
+| Total Configuration Checks | 135 |
+| Passed Configuration Checks | 135 |
+| Employee Accuracy | 100% |
+| Configuration Accuracy | 100% |
+
+All fourteen selected account configuration properties were preserved for each employee account while the enabled status was intentionally changed to False.
+
+The verification established preservation of the selected account properties rather than every possible Active Directory attribute.
+
+Supporting evidence:
+
+[24 - Offboarding Independent Configuration Verification](../screenshots/03-automation-development/24-offboarding-independent-configuration-verification.png)
+
+### 13. Reusable Independent Offboarding Verification Script
+
+A dedicated read-only PowerShell verification script was developed to improve the reproducibility and maintainability of independent offboarding configuration testing.
+
+Repository location:
+
+` testing/Test-EmployeeOffboarding.ps1 `
+
+Server deployment location:
+
+` C:\ADLifecycle\testing\Test-EmployeeOffboarding.ps1 `
+
+#### 13.1 Verification Script Functionality
+
+The reusable verification script implements:
+
+- Active Directory environment validation.
+- Required CSV column validation.
+- Employee identity format validation.
+- Duplicate employee identifier detection.
+- Duplicate username detection.
+- Configuration snapshot validation.
+- Duplicate snapshot object GUID detection.
+- CSV and snapshot identity matching.
+- Persistent account lookup using object GUIDs.
+- Independent employee account status verification.
+- Independent configuration preservation verification.
+- Missing account detection.
+- Per-employee exception handling.
+- Structured verification results.
+- Employee accuracy calculations.
+- Configuration accuracy calculations.
+- Overall verification status reporting.
+
+The verification script does not create, disable, enable, delete, relocate, or otherwise modify employee accounts.
+
+#### 13.2 Verification Script Deployment
+
+| Validation Activity | Result |
+|---|---|
+| Verification Script Development | Complete |
+| Host PowerShell Version | 5.1.26100.9818 |
+| Host-Side Syntax Errors | 0 |
+| Server Deployment | Complete |
+| Normalized Source and Deployed Hashes | Matching |
+| Functional Execution | Passed |
+
+The normalized source and deployed hashes were confirmed to match.
+
+The exact normalized verification script hash and separate server-side parser output were not retained in the recorded test results.
+
+#### 13.3 Reusable Verification Execution
+
+```powershell
+$IndependentOffboardingVerification = `
+    .\testing\Test-EmployeeOffboarding.ps1 `
+    -CsvPath ".\data\employees-offboarding.csv" `
+    -SnapshotPath ".\logs\pre-offboarding-configuration.xml"
+```
+
+The verification script successfully validated the Active Directory environment, employee CSV, configuration snapshot, and matching employee identities.
+
+#### 13.4 Reusable Verification Results
+
+| Measurement | Expected | Actual | Status |
+|---|---:|---:|---|
+| Expected Accounts | 9 | 9 | Passed |
+| Verified Accounts | 9 | 9 | Passed |
+| Existing Accounts | 9 | 9 | Passed |
+| Missing Accounts | 0 | 0 | Passed |
+| Unknown Accounts | 0 | 0 | Passed |
+| Enabled Accounts | 0 | 0 | Passed |
+| Disabled Accounts | 9 | 9 | Passed |
+| Passed Accounts | 9 | 9 | Passed |
+| Failed Accounts | 0 | 0 | Passed |
+| Total Configuration Checks | 135 | 135 | Passed |
+| Passed Configuration Checks | 135 | 135 | Passed |
+| Employee Accuracy | 100% | 100% | Passed |
+| Configuration Accuracy | 100% | 100% | Passed |
+| Overall Status | Passed | Passed | Passed |
+
+The reusable verification script independently reproduced the successful configuration preservation results.
+
+Supporting evidence:
+
+[25 - Offboarding Reusable Verification Execution](../screenshots/03-automation-development/25-offboarding-reusable-verification-execution.png)
+
+### 14. Consolidated Employee Lifecycle Performance Evaluation
+
+Following completion of the standard onboarding and offboarding benchmarks, the measured results were consolidated to evaluate overall employee lifecycle automation performance.
+
+#### 14.1 Processing Duration Comparison
+
+| Operation | Manual Duration | Automated Duration | Time Reduction |
+|---|---:|---:|---:|
+| Employee Onboarding | 1,148.00 seconds | 54.18 seconds | 95.28% |
+| Employee Offboarding | 258.00 seconds | 1.33 seconds | 99.48% |
+| Combined Employee Lifecycle | 1,406.00 seconds | 55.51 seconds | 96.05% |
+
+The automated onboarding duration includes the initial 38.62-second execution and subsequent 15.56-second recovery execution.
+
+The automated offboarding duration represents the initial successful execution without corrective processing.
+
+#### 14.2 Combined Processing Time Reduction
+
+```text
+((1406.00 - 55.51) / 1406.00) x 100 = 96.05%
+```
+
+#### 14.3 Combined Processing Time Saved
+
+```text
+1406.00 - 55.51 = 1350.49 seconds
+```
+
+The combined measured processing time savings was 22 minutes and 30.49 seconds.
+
+#### 14.4 Combined Performance Acceptance
+
+| Measurement | Required | Actual | Status |
+|---|---:|---:|---|
+| Onboarding Execution Duration | Maximum 574 seconds | 54.18 seconds | Passed |
+| Offboarding Execution Duration | Maximum 129 seconds | 1.33 seconds | Passed |
+| Combined Execution Duration | Maximum 703 seconds | 55.51 seconds | Passed |
+| Combined Measured Time Reduction | Minimum 50% | 96.05% | Passed |
+
+The combined standard employee lifecycle benchmarks exceeded the measured processing time reduction target by 46.05 percentage points.
+
+#### 14.5 Employee Accuracy Comparison
+
+| Operation | Manual Accuracy | Final Automated Accuracy |
+|---|---:|---:|
+| Employee Onboarding | 88.89% | 100% |
+| Employee Offboarding | 100% | 100% |
+
+The original manual onboarding accuracy reflects the identified EMP014 spelling and username discrepancy before the subsequent dataset correction.
+
+The final automated onboarding accuracy reflects successful recovery and independent verification following the missing EMP009 account discrepancy.
+
+The original automated onboarding verification failure remains documented separately from the successful recovery results.
+
+#### 14.6 Independent Configuration Verification Summary
+
+| Operation | Verified Employees | Passed Checks | Total Checks | Accuracy |
+|---|---:|---:|---:|---:|
+| Final Onboarding Verification | 9 | 99 | 99 | 100% |
+| Offboarding Verification | 9 | 135 | 135 | 100% |
+| Combined Configuration Checks | 18 account-operation verifications | 234 | 234 | 100% |
+
+The combined verification count represents 18 account-operation verifications across nine unique automated benchmark employee accounts.
+
+The onboarding and offboarding checks represent different configuration requirements and are retained as separate acceptance measurements.
+
+The consolidated execution durations exclude independent verification, deployment, documentation, screenshot collection, and onboarding interruption recovery overhead.
+
+The measured results therefore establish substantial script execution improvements but do not independently establish an equivalent end-to-end operational time reduction.
+
+### 15. Security and Operational Considerations
+
+The following security and operational practices were incorporated during offboarding development:
+
+- Fictional employee data was used throughout testing.
+- All account modifications occurred within the isolated laboratory.
+- Employee identifiers and usernames were validated before account modification.
+- Authorized organizational unit membership was evaluated before deactivation.
+- Target account identity was revalidated before modification.
+- Employee accounts were disabled rather than permanently deleted.
+- Existing account configuration was retained for independent verification.
+- Non-destructive execution previews were performed before live processing.
+- Raw configuration snapshots were retained locally.
+- Authentication credentials were excluded from repository documentation.
+- Independent verification scripts performed read-only operations.
+
+The offboarding script does not intentionally remove group memberships, reset passwords, relocate accounts, or delete employee objects.
+
+Account deactivation does not establish immediate termination of existing authenticated sessions.
+
+The organizational unit safeguards do not replace properly configured Active Directory permissions or delegated administrative access.
+
+### 16. Technical Competencies Demonstrated
+
+This implementation milestone demonstrated the following competencies:
+
+- Windows PowerShell automation development.
+- Active Directory employee lifecycle administration.
+- CSV-driven batch account processing.
+- Employee identity and attribute validation.
+- Active Directory organizational unit administration.
+- Account deactivation using native administration cmdlets.
+- PowerShell advanced functions.
+- ShouldProcess implementation.
+- WhatIf and Confirm parameter implementation.
+- Structured exception handling.
+- Per-record processing and result classification.
+- PowerShell syntax validation.
+- SHA-256 deployment integrity verification.
+- Persistent configuration snapshot creation.
+- XML serialization and deserialization.
+- Object GUID and security identifier verification.
+- Direct group membership comparison.
+- Independent account configuration verification.
+- Read-only verification script development.
+- Automated execution time measurement.
+- Quantitative performance evaluation.
+- Accuracy and acceptance criteria analysis.
+- Technical documentation and evidence management.
+
+Explicit confirmation behavior, unauthorized organizational unit rejection, and mixed-request error handling require subsequent functional validation.
+
+### 17. Project Scope and Budget Assessment
+
+The employee offboarding automation milestone maintained the original project scope and intended deliverables.
+
+The implementation utilized the existing Windows Server laboratory, Active Directory PowerShell module, development environment, and fictional employee datasets.
+
+The reusable verification script and persistent configuration snapshot were introduced to improve testing reproducibility and provide stronger evidence of configuration preservation.
+
+These additions support the original accuracy and evaluation objectives without introducing external systems or expanding the functional scope into production identity management.
+
+| Cost Category | Additional Project Cost |
+|---|---:|
+| PowerShell Development Tools | $0.00 |
+| Active Directory Administration Tools | $0.00 |
+| Additional Software | $0.00 |
+| Additional Project Hardware | $0.00 |
+| Configuration Snapshot Storage | $0.00 |
+| Verification Script Development | $0.00 |
+| Documentation and Evidence Collection | $0.00 |
+| Total Additional Milestone Cost | $0.00 |
+| Cumulative Direct Project Cost | $0.00 |
+
+The previously documented personal desktop purchase remains outside the direct project budget.
+
+### 18. Requirements Progress
+
+| Requirement Area | Current Status |
+|---|---|
+| CSV-Driven Employee Onboarding | Standard Dataset Passed Following Recovery |
+| CSV-Driven Employee Offboarding | Standard Dataset Passed |
+| Automated Employee Account Creation | Passed Following Recovery |
+| Departmental Organizational Unit Assignment | Passed |
+| Existing Employee Account Detection | Demonstrated During Onboarding Recovery |
+| Duplicate Account Prevention | Passed During Onboarding Recovery |
+| Employee Identity Matching | Standard Offboarding Passed |
+| Authorized Organizational Unit Validation | Implemented; Negative Testing Pending |
+| Previously Disabled Account Detection | Implemented; Functional Testing Pending |
+| Automated Employee Account Deactivation | Passed |
+| Account Configuration Preservation | Passed for Selected Properties |
+| Onboarding WhatIf Safety Functionality | Passed |
+| Offboarding WhatIf Safety Functionality | Passed |
+| Explicit Confirm Parameter Testing | Pending |
+| Standard Onboarding Configuration Accuracy | 100% Following Recovery |
+| Standard Offboarding Configuration Accuracy | 100% |
+| Onboarding Execution Performance | Measured Execution Target Exceeded |
+| Offboarding Execution Performance | Measured Execution Target Exceeded |
+| Combined Lifecycle Execution Performance | Measured Execution Target Exceeded |
+| Structured Execution Reporting | Standard Benchmarks Passed |
+| Independent Onboarding Verification | Passed Following Recovery |
+| Independent Offboarding Verification | Passed |
+| Reusable Onboarding Verification Script | Standard Dataset Passed |
+| Reusable Offboarding Verification Script | Standard Dataset Passed |
+| Mixed-Record Input Validation | Implemented; Functional Testing Pending |
+| Overall Employee Lifecycle Acceptance Testing | Pending |
+
+The standard valid-record automation functionality has been demonstrated for both employee lifecycle operations.
+
+Final acceptance remains dependent on successful completion of the outstanding error handling and safety tests.
+
+### 19. Supporting Documentation and Evidence
+
+The following repository resources support this implementation milestone:
+
+- [Employee Onboarding Automation Script](../scripts/Invoke-EmployeeOnboarding.ps1)
+- [Employee Offboarding Automation Script](../scripts/Invoke-EmployeeOffboarding.ps1)
+- [Independent Onboarding Verification Script](../testing/Test-EmployeeOnboarding.ps1)
+- [Independent Offboarding Verification Script](../testing/Test-EmployeeOffboarding.ps1)
+- [Standard Employee Offboarding Dataset](../data/employees-offboarding.csv)
+- [Employee Dataset Documentation](../data/README.md)
+- [Manual Benchmark Results](../testing/manual-baseline-results.md)
+- [Automated Onboarding Test Results](../testing/automated-onboarding-results.md)
+- [Automated Offboarding Test Results](../testing/automated-offboarding-results.md)
+- [Automation Development Screenshot Evidence](../screenshots/03-automation-development/README.md)
+
+#### 19.1 Offboarding Evidence Inventory
+
+| Evidence ID | Screenshot |
+|---|---|
+| 17 | [Offboarding Script Syntax Validation](../screenshots/03-automation-development/17-offboarding-script-syntax-validation.png) |
+| 18 | [Offboarding Deployment Validation](../screenshots/03-automation-development/18-offboarding-deployment-validation.png) |
+| 19 | [Offboarding Pre-Deactivation Validation](../screenshots/03-automation-development/19-offboarding-pre-deactivation-validation.png) |
+| 20 | [Offboarding WhatIf Execution](../screenshots/03-automation-development/20-offboarding-whatif-execution.png) |
+| 21 | [Offboarding WhatIf Verification](../screenshots/03-automation-development/21-offboarding-whatif-verification.png) |
+| 22 | [Offboarding Benchmark Execution](../screenshots/03-automation-development/22-offboarding-benchmark-execution.png) |
+| 23 | [Offboarding Independent Account Verification](../screenshots/03-automation-development/23-offboarding-independent-account-verification.png) |
+| 24 | [Offboarding Independent Configuration Verification](../screenshots/03-automation-development/24-offboarding-independent-configuration-verification.png) |
+| 25 | [Offboarding Reusable Verification Execution](../screenshots/03-automation-development/25-offboarding-reusable-verification-execution.png) |
+
+#### 19.2 Consolidated Evidence Inventory
+
+| Evidence Category | Screenshot Count |
+|---|---:|
+| Initial Infrastructure Setup | 31 |
+| Desktop Infrastructure | 17 |
+| Automation Development | 25 |
+| Manual Baseline | 10 |
+| Total Project Screenshots | 83 |
+
+The current screenshot inventory validation confirmed the presence of all 25 automation development screenshots, including the nine new offboarding screenshots.
+
+All 25 automation development screenshots had nonzero file sizes.
+
+The total project screenshot count was independently confirmed as 83 through a recursive repository inventory.
+
+Individual counts for the remaining evidence directories were carried forward from the previous inventory.
+
+### 20. Limitations and Outstanding Risks
+
+The following limitations apply to the completed offboarding development milestone:
+
+- The standard automated offboarding benchmark contained nine fictional employee accounts.
+- Only one standard live automated offboarding benchmark was performed.
+- The results do not establish performance at enterprise scale.
+- The manual and automated timing boundaries are not fully equivalent.
+- Automated execution timing excludes separate independent verification.
+- The combined automation duration excludes onboarding interruption and recovery troubleshooting overhead.
+- Long-term infrastructure stability and account persistence have not been formally established.
+- Configuration preservation verification covers selected properties rather than every Active Directory attribute.
+- Direct group membership verification does not establish preservation of primary, nested, or effective group memberships.
+- Password last-set verification does not independently establish preservation of password contents.
+- Account deactivation does not establish immediate termination of existing authenticated sessions.
+- Organizational unit restrictions are application-level safeguards rather than Active Directory permission boundaries.
+- Concurrent account modifications were not evaluated.
+- Multi-domain and production Active Directory environments were not evaluated.
+- The exact normalized hash of the reusable offboarding verification script was not retained.
+- Mixed valid and invalid request handling remains pending.
+- Previously disabled account handling requires functional validation.
+- Unauthorized organizational unit rejection requires functional validation.
+- Explicit Confirm parameter and declined operation behavior require functional validation.
+- Overall project acceptance remains pending.
+
+These limitations will be considered during final project evaluation.
+
+### 21. Milestone Outcome
+
+The standard employee offboarding automation was successfully developed, deployed, and functionally verified within the isolated Active Directory laboratory.
+
+The automation successfully disabled all nine employee accounts during the initial live benchmark.
+
+The automated offboarding benchmark completed in 1.33 seconds compared with the manual processing baseline of 258 seconds, demonstrating a measured processing time reduction of 99.48%.
+
+Independent account verification confirmed that all nine employee accounts remained present and were disabled.
+
+Independent configuration preservation verification confirmed that all 135 required configuration checks passed.
+
+The reusable independent offboarding verification script subsequently reproduced the successful verification results.
+
+The combined standard employee lifecycle benchmarks demonstrated a measured processing time reduction of 96.05%, with final independent verification confirming 100% employee accuracy for both standard automated operations.
+
+The nine standard automated benchmark accounts remain disabled following successful offboarding verification.
+
+The nine manual benchmark employee accounts also remain disabled following the previously completed manual offboarding milestone.
+
+The project has demonstrated standard CSV-driven employee account provisioning, departmental organizational unit assignment, account deactivation, configuration preservation, execution previews, performance measurement, and independent verification.
+
+The remaining negative and confirmation tests must be completed before final project acceptance.
+
+### 22. Next Planned Activities
+
+1. Complete the offboarding development documentation checkpoint.
+2. Update project requirements and acceptance criteria tracking.
+3. Update the main repository README.
+4. Validate repository changes.
+5. Commit and push the offboarding development milestone to GitHub.
+6. Deploy the prepared onboarding and offboarding error-handling datasets.
+7. Conduct mixed-record employee onboarding testing.
+8. Conduct mixed-record employee offboarding testing.
+9. Validate previously disabled account handling.
+10. Validate unauthorized organizational unit rejection.
+11. Validate explicit confirmation and declined operation behavior.
+12. Independently verify resulting employee account configurations.
+13. Complete overall employee lifecycle acceptance testing.
+14. Evaluate final project results against the established requirements.
+15. Complete final implementation and evaluation documentation.
+
+### Current Project Status
+
+Development — Employee Lifecycle Automation
+
+**Valid-Record Onboarding Milestone: Passed Following Recovery**
+
+**Valid-Record Offboarding Milestone: Passed**
+
+**Standard Measured Execution Performance: Passed**
+
+**Final Standard Employee Accuracy: 100%**
+
+**Mixed-Record and Additional Safety Testing: Pending**
+
+**Overall Project Acceptance: Pending**
+
+
+---

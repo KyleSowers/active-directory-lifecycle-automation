@@ -188,7 +188,7 @@ The Active Directory environment must support the following:
 
 The Active Directory forest, domain controller, DNS services, and departmental organizational units have been successfully deployed and validated.
 
-CSV-driven onboarding, account creation, departmental placement, and independent configuration verification have been demonstrated for the standard nine-employee cohort following recovery. Automated offboarding and mixed-record testing remain pending.
+CSV-driven onboarding, account creation, departmental placement, and independent configuration verification have been demonstrated for the standard nine-employee cohort following recovery. Standard automated offboarding has also passed independent verification. Mixed-record and additional safety testing remain pending.
 
 
 ### 5.6 Network Requirements
@@ -477,9 +477,9 @@ Actual results will be compared against the established acceptance criteria to d
 | ID | Status | Validation Method |
 |---|---|---|
 | BR-01 | Passed | Initial execution reduction 96.64%; combined execution reduction 95.28% |
-| BR-02 | Pending | Manual versus automated offboarding time comparison |
-| BR-03 | In Progress | Account accuracy and consistency testing |
-| BR-04 | Pending | Employee account disabling and status verification |
+| BR-02 | Passed | Standard offboarding execution reduction: 99.48% |
+| BR-03 | In Progress | Both standard cohorts verified at 100%; mixed-record testing pending |
+| BR-04 | Passed | Nine standard accounts independently verified disabled; existing session termination not evaluated |
 | BR-05 | Met to Date | Implementation cost tracking |
 | BR-06 | Met to Date | Active Directory and PowerShell compatibility testing |
 
@@ -488,26 +488,26 @@ Actual results will be compared against the established acceptance criteria to d
 
 | ID | Status | Validation Method |
 |---|---|---|
-| FR-01 | In Progress | Standard onboarding CSV import passed; offboarding pending |
+| FR-01 | Passed | Standard onboarding and offboarding CSV imports passed |
 | FR-02 | Passed | Nine standard accounts created and independently verified following recovery |
 | FR-03 | Passed | Nine of nine standard accounts in correct departmental OUs |
-| FR-04 | In Progress | Onboarding duplicate lookup and independent username lookup passed; offboarding pending |
-| FR-05 | Pending | Account disabling testing |
-| FR-06 | In Progress | Onboarding structured success reporting demonstrated; offboarding pending |
+| FR-04 | Passed | Onboarding duplicate detection and standard offboarding identity lookup passed |
+| FR-05 | Passed | Nine standard accounts independently verified disabled |
+| FR-06 | Passed | Structured success reporting demonstrated for both standard operations |
 | FR-07 | In Progress | Exception handling implemented; mixed-record testing pending |
-| FR-08 | In Progress | Onboarding 99 of 99 configuration checks passed following recovery; offboarding pending |
+| FR-08 | Passed | Final onboarding 99 of 99 and offboarding 135 of 135 independent checks passed |
 
 
 ### 10.4 Nonfunctional Requirements Status
 
 | ID | Status | Validation Method |
 |---|---|---|
-| NFR-01 | In Progress | Onboarding execution reduction 95.28% including live recovery; offboarding and combined lifecycle evaluation pending |
+| NFR-01 | In Progress | Measured execution reduction 95.28% onboarding, 99.48% offboarding, 96.05% combined; timing boundaries differ |
 | NFR-02 | In Progress | Standard cohort 100% after recovery; additional valid mixed-record request pending |
-| NFR-03 | Pending | Offboarding accuracy calculation |
+| NFR-03 | In Progress | Standard cohort 100%; valid mixed-record request pending |
 | NFR-04 | In Progress | Repository and credential exposure review |
-| NFR-05 | In Progress | Onboarding and verification scripts reviewed; offboarding pending |
-| NFR-06 | In Progress | Onboarding execution and results demonstrated; full lifecycle instructions pending |
+| NFR-05 | In Progress | Both automation and verification scripts developed and functionally validated; final review pending |
+| NFR-06 | In Progress | Both standard operations and results demonstrated; final lifecycle instructions pending |
 | NFR-07 | Met to Date | Implementation cost tracking |
 | NFR-08 | In Progress | Technical documentation and configuration review |
 
@@ -551,7 +551,7 @@ Actual results will be compared against the established acceptance criteria to d
 
 All targeted infrastructure functional validation activities have passed.
 
-The infrastructure has supported standard onboarding and recovery testing. Targeted diagnostics passed after the interruption; the cause of the missing account and long-term stability remain unresolved.
+The infrastructure has supported standard onboarding, recovery, and offboarding testing. Targeted diagnostics passed after the interruption; the cause of the missing account and long-term stability remain unresolved.
 
 Historical HP laptop validation results and infrastructure limitations remain documented in the implementation journal and original infrastructure evidence directory.
 
@@ -563,7 +563,7 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | D-01 | Passed |
 | D-02 | Passed |
 | D-03 | In Progress |
-| D-04 | Pending |
+| D-04 | In Progress |
 | D-05 | Passed |
 | D-06 | In Progress |
 | D-07 | In Progress |
@@ -576,9 +576,9 @@ Historical HP laptop validation results and infrastructure limitations remain do
 
 | ID | Target | Actual Result | Status |
 |---|---|---|---|
-| AC-01 | At least 50% | Onboarding: 96.64% initial; 95.28% combined execution; offboarding pending | In Progress |
+| AC-01 | At least 50% | Onboarding 95.28% including recovery; offboarding 99.48%; combined 96.05%; timing boundaries differ | In Progress |
 | AC-02 | 100% | Standard cohort: 9 of 9 following recovery; mixed-record valid request pending | In Progress |
-| AC-03 | 100% | Not measured | Pending |
+| AC-03 | 100% | Standard cohort: 9 of 9; valid mixed-record request pending | In Progress |
 
 
 ### 10.8 Development Environment and Dataset Validation Status
@@ -608,7 +608,7 @@ Historical HP laptop validation results and infrastructure limitations remain do
 | Manual onboarding benchmark | Passed |
 | Manual offboarding benchmark | Passed |
 | Automated onboarding execution | Passed |
-| Automated offboarding execution | Pending |
+| Automated offboarding execution | Passed |
 | PowerShell script compatibility testing | In Progress |
 | Performance improvement validation | In Progress |
 
@@ -616,7 +616,7 @@ Historical HP laptop validation results and infrastructure limitations remain do
 
 Development environment configuration and standard employee dataset validation have been completed successfully.
 
-Standard onboarding functionality and Windows PowerShell 5.1 compatibility have been demonstrated. Overall lifecycle reliability, error handling, and performance evaluation remain in progress.
+Standard onboarding and offboarding functionality and Windows PowerShell 5.1 compatibility have been demonstrated. Mixed-record reliability, error handling, and final performance evaluation remain in progress.
 
 Supporting evidence:
 
@@ -672,13 +672,13 @@ The post-benchmark dataset revision does not retroactively change the original o
 | Evaluation Criterion | Required Result | Actual Result | Status |
 |---|---|---|---|
 | Automated Onboarding Processing Time | 574 seconds or less | 38.62 seconds initial; 54.18 seconds combined execution | Passed |
-| Automated Offboarding Processing Time | 129 seconds or less | Not measured | Pending |
-| Combined Automated Processing Time | 703 seconds or less | Not measured | Pending |
-| Processing Time Reduction | At least 50% | Onboarding: 95.28% combined execution reduction; offboarding pending | In Progress |
+| Automated Offboarding Processing Time | 129 seconds or less | 1.33 seconds | Passed |
+| Combined Automated Processing Time | 703 seconds or less | 55.51 seconds | Passed |
+| Processing Time Reduction | At least 50% | Onboarding 95.28%; offboarding 99.48%; combined 96.05% (execution comparison) | In Progress |
 | Automated Onboarding Record Accuracy | 100% | Standard cohort: 100% following recovery | In Progress |
-| Automated Offboarding Accuracy | 100% | Not measured | Pending |
+| Automated Offboarding Accuracy | 100% | Standard cohort: 100% | In Progress |
 | Automated Organizational Unit Placement | 100% | Standard cohort: 9 of 9 correct | In Progress |
-| Automated Account Retention | 100% | Not measured | Pending |
+| Automated Account Retention | 100% | Standard cohort: 9 of 9 retained | In Progress |
 | Automated Error-Handling Validation | Expected behavior achieved | Not tested | Pending |
 
 The manual benchmark results establish the baseline for subsequent comparative performance evaluation.
@@ -715,7 +715,7 @@ The completion of manual benchmarking does not establish satisfaction of the aut
 | Reusable verification script execution | 9 of 9; 99 of 99; zero missing, failed, or query errors | Passed |
 | Explicit Confirm parameter behavior | Not tested | Pending |
 | Mixed-record onboarding error handling | Not tested | Pending |
-| Automated offboarding | Not tested | Pending |
+| Automated offboarding | Standard cohort passed; see section 10.11 | Passed |
 
 #### Onboarding Performance Evaluation
 
@@ -734,11 +734,11 @@ The completion of manual benchmarking does not establish satisfaction of the aut
 
 The initial script reported nine successful account creations, but subsequent independent verification found EMP009 missing following a virtual machine restart. The cause was not conclusively established. Recovery created the missing account and skipped eight existing accounts. Both final independent verification and subsequent reusable verification confirmed all 99 configuration checks.
 
-Combined execution timing excludes the interruption, restart, troubleshooting, diagnostics, recovery preview, and independent verification. It is not an end-to-end recovery measurement. The measured onboarding execution target has been met, while overall lifecycle performance remains pending.
+Combined execution timing excludes the interruption, restart, troubleshooting, diagnostics, recovery preview, and independent verification. It is not an end-to-end recovery measurement. The measured onboarding execution target has been met, and the consolidated execution comparison is recorded in section 10.12. Final acceptance remains open because timing boundaries differ.
 
 The reusable verification script was functionally validated but not independently hash-verified against its source. Negative-path testing remains pending. Password-change configuration was verified through directory attributes, not interactive authentication. Long-term persistence remains unverified.
 
-The nine standard employee accounts remain enabled for automated offboarding. The additional valid onboarding request in the mixed-record dataset must still be tested before closing NFR-02 and AC-02.
+The nine standard employee accounts were subsequently disabled and independently verified during automated offboarding. The additional valid onboarding request in the mixed-record dataset must still be tested before closing NFR-02 and AC-02.
 
 #### Supporting Evidence
 
@@ -748,6 +748,78 @@ The nine standard employee accounts remain enabled for automated offboarding. Th
 - [Automation Development Evidence](../screenshots/03-automation-development/README.md)
 - [Implementation Journal](implementation-journal.md)
 
+
+### 10.11 Automated Offboarding Validation Status
+
+**Validation Date:** November 29, 2026
+
+| Validation Activity | Actual Result | Status |
+|---|---|---|
+| Source and deployed offboarding script syntax | Zero errors | Passed |
+| Normalized script and CSV SHA-256 comparison | Source and deployed content matched | Passed |
+| Pre-deactivation account validation | 9 present; 9 enabled | Passed |
+| Persistent configuration snapshot | 9 enabled accounts; 49,808 bytes | Passed |
+| WhatIf safety test | 9 previewed; 0 attempted; 1.42 seconds | Passed |
+| Independent WhatIf verification | 9 enabled; 0 disabled | Passed |
+| Live offboarding execution | 9 successful; 135 of 135 internal checks; 1.33 seconds | Passed |
+| Independent account verification | 9 retained; 9 disabled | Passed |
+| Independent configuration verification | 135 of 135 checks; 100% | Passed |
+| Reusable verification script host syntax | Zero errors | Passed |
+| Reusable verification script normalized hash comparison | Matching hashes reported | Passed |
+| Reusable verification script execution | 9 of 9; 135 of 135; 100%; overall Passed | Passed |
+| Mixed-record offboarding error handling | Not tested | Pending |
+| Already-disabled account handling | Not tested | Pending |
+| Unauthorized OU rejection | Not tested | Pending |
+| Explicit Confirm and declined operation behavior | Not tested | Pending |
+
+#### Offboarding Performance Evaluation
+
+| Metric | Result |
+|---|---:|
+| Manual offboarding baseline | 258.00 seconds |
+| Maximum automated offboarding target | 129.00 seconds |
+| Automated execution | 1.33 seconds |
+| Execution time saved | 256.67 seconds |
+| Execution time reduction | 99.48% |
+| Standard employee accuracy | 100% |
+| Standard configuration accuracy | 100% |
+
+All nine standard accounts remain present and disabled. Independent verification confirmed the intended status change and preservation of fourteen selected configuration properties per account. No corrective live offboarding execution was required.
+
+The pre-offboarding XML snapshot is retained locally and excluded from the repository. The reusable verifier's exact normalized hash and separate server-side parser output were not retained in the recorded results. WhatIf verification confirmed account status, not every configuration property.
+
+Configuration checks do not establish preservation of every directory attribute, effective group membership, password contents, or immediate termination of existing authenticated sessions. Authorized OU checks are application-level safeguards, not directory permission boundaries. Negative testing remains pending, including the additional valid mixed-record request required before closing NFR-03 and AC-03.
+
+#### Supporting Evidence
+
+- [Offboarding Automation Script](../scripts/Invoke-EmployeeOffboarding.ps1)
+- [Reusable Offboarding Verification Script](../testing/Test-EmployeeOffboarding.ps1)
+- [Automated Offboarding Test Results](../testing/automated-offboarding-results.md)
+- [Automation Development Evidence](../screenshots/03-automation-development/README.md)
+- [Implementation Journal](implementation-journal.md)
+
+### 10.12 Consolidated Lifecycle Evaluation
+
+| Operation | Manual Time (Seconds) | Automated Execution (Seconds) | Reduction |
+|---|---:|---:|---:|
+| Onboarding | 1148.00 | 54.18 | 95.28% |
+| Offboarding | 258.00 | 1.33 | 99.48% |
+| Combined | 1406.00 | 55.51 | 96.05% |
+
+Measured execution time saved: 1,350.49 seconds. The combined execution target of 703 seconds or less was met.
+
+| Accuracy Measurement | Manual | Final Automated |
+|---|---:|---:|
+| Onboarding employee record accuracy | 88.89% | 100% |
+| Offboarding employee accuracy | 100% | 100% |
+
+Final independent verification passed 99 onboarding checks and 135 offboarding checks, totaling 234 of 234 checks across 18 account-operation verifications involving nine unique automated employee accounts. The original onboarding discrepancy and recovery remain separately documented.
+
+The manual benchmark includes final verification, whereas automated execution includes internal verification but excludes separate independent verification. Onboarding execution includes the live recovery but excludes interruption, troubleshooting, diagnostics, and recovery preview time. The measured execution comparison exceeds the 50% target, but does not establish an equivalent end-to-end reduction. NFR-01 and AC-01 remain open for final evaluation of this limitation.
+
+Standard valid-record functionality has passed. Mixed-record tests, unauthorized OU rejection, explicit confirmation, final documentation, and overall acceptance remain pending. Direct additional project cost remains $0.
+
+---
 
 ## 11. Configuration Change History
 
@@ -764,6 +836,8 @@ The nine standard employee accounts remain enabled for automated offboarding. Th
 | CHG-09 | November 28, 2026 | Virtual Machine Processor Allocation | 2 virtual CPUs | 4 virtual CPUs | Increase processing capacity available to Windows Server and Active Directory services. |
 | CHG-10 | November 28, 2026 | Virtual Machine Storage Capacity | 80 GB dynamic VDI | 100 GB dynamic VDI | Provide additional storage capacity for server services, automation development, and testing. |
 | CHG-11 | November 29, 2026 | Onboarding execution summary | BatchCompletionPercent omitted from summary object | BatchCompletionPercent included | Correct reporting discrepancy identified during WhatIf testing; retest passed. |
+
+| CHG-12 | November 29, 2026 | Offboarding validation safeguards | Initial script design | Authorized direct OU checks, exact identity comparisons, pre-modification revalidation, explicit WhatIf propagation | Strengthen account targeting and preview safeguards before deployment; negative tests pending. |
 
 All revised desktop virtual machine resource allocations were successfully implemented and validated on November 28, 2026.
 
